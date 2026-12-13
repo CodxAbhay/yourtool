@@ -1,67 +1,330 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import FAQ from '../components/FAQ.astro';
+import { supabase } from '../lib/supabase';
+
+interface FeaturedTool {
+	id: string;
+	title: string;
+	description?: string;
+	url: string;
+	favicon_url?: string;
+	upvotes?: number;
+	category?: string;
+	category_id?: string;
+}
+
+let featuredTools: FeaturedTool[] = [];
+try {
+	const [{ data: tools }, { data: cats }] = await Promise.all([
+		supabase.from('tools_directory').select('*').order('upvotes', { ascending: false }).limit(6),
+		supabase.from('categories').select('id, name').is('user_id', null)
+	]);
+	const catMap = Object.fromEntries((cats || []).map((c: any) => [c.id, c.name]));
+	featuredTools = (tools || []).map((t: any) => ({
+		...t,
+		category: catMap[t.category_id] || t.category || 'General'
+	}));
+} catch {
+	featuredTools = [];
+}
+
+const quickCategories = [
+	{
+		label: 'Developer Tools',
+		query: '💻 Developer Tools & Hosting',
+		tint: 'bg-[#006AFF]/10 text-[#006AFF] dark:text-[#2E85FF]',
+		icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4'
+	},
+	{
+		label: 'Design & UI/UX',
+		query: '🎨 Design & UI/UX',
+		tint: 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
+		icon: 'M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01'
+	},
+	{
+		label: 'AI & Video',
+		query: '🤖 AI Video & Animation',
+		tint: 'bg-sky-500/10 text-sky-600 dark:text-sky-400',
+		icon: 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z'
+	},
+	{
+		label: 'Productivity',
+		query: '🧠 Productivity & Mind Mapping',
+		tint: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+		icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4'
+	},
+	{
+		label: 'Automation',
+		query: '🛠️ No-Code & Automation',
+		tint: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+		icon: 'M13 10V3L4 14h7v7l9-11h-7z'
+	},
+	{
+		label: 'Founders',
+		query: '🚀 Startup & Founders',
+		tint: 'bg-rose-500/10 text-rose-600 dark:text-rose-400',
+		icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6'
+	}
+];
+
+const cardAccents = [
+	'from-[#006AFF]/15 to-indigo-500/10',
+	'from-emerald-500/15 to-teal-400/10',
+	'from-amber-400/20 to-orange-400/10',
+	'from-violet-500/15 to-fuchsia-500/10',
+	'from-sky-400/20 to-blue-500/10',
+	'from-rose-400/15 to-pink-500/10'
+];
 ---
 
 <Layout>
 	<!-- Hero Section -->
-	<section class="relative overflow-hidden pt-20 pb-32 sm:pt-32 sm:pb-40">
-		<!-- Mesh Gradient Background -->
-		<div class="absolute top-0 left-1/2 -z-10 h-[1000px] w-[1000px] -translate-x-1/2 [mask-image:radial-gradient(closest-side,white,transparent)] sm:-top-80">
-			<div class="absolute inset-0 bg-gradient-to-r from-cyan-400 via-blue-500 to-magenta-500 opacity-20 blur-3xl"></div>
-			<div class="absolute top-1/4 right-1/4 h-64 w-64 bg-amber-400 opacity-20 blur-3xl"></div>
-		</div>
+	<section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+				<!-- Left Copy -->
+				<div class="lg:col-span-7 text-center lg:text-left">
+					<div class="inline-flex items-center gap-2 rounded-full bg-white/90 dark:bg-[#141132] px-4 py-1.5 text-xs font-bold text-[#006AFF] dark:text-[#2E85FF] shadow-[0_6px_20px_rgba(10,5,35,0.04)] ring-1 ring-[#ABAAB2]/20 dark:ring-white/10 mb-6">
+						<span class="h-2 w-2 rounded-full bg-[#006AFF] dark:bg-[#2E85FF]"></span>
+						Curated Directory &amp; Personal Workspace
+					</div>
 
-		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-			<h1 class="text-4xl font-extrabold tracking-tight text-black dark:text-white sm:text-7xl">
-				All your websites and links <br />
-				<span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">in one place.</span>
-			</h1>
-			<p class="mt-6 mx-auto max-w-2xl text-lg text-gray-600 dark:text-zinc-400 sm:text-xl">
-				Stop losing links and keeping endless tabs open. Save, organize, and access all your favorite websites. <br class="hidden sm:block" />
-				<span class="font-semibold text-black dark:text-white">100% Free. Unlimited links. No restrictions.</span>
-			</p>
-			<div class="mt-10 flex flex-wrap items-center justify-center gap-4">
-				<a href="/my-tools" class="rounded-full bg-black dark:bg-white px-8 py-3 text-sm font-semibold text-white dark:text-black shadow-sm hover:bg-gray-800 dark:hover:bg-zinc-200 transition-all transform hover:scale-105">
-					Go to My Workspace
-				</a>
-				<a href="/directory" class="rounded-full bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 px-8 py-3 text-sm font-semibold text-gray-900 dark:text-zinc-100 shadow-sm hover:bg-gray-50 dark:hover:bg-zinc-800 transition-all">
-					Explore Hidden Gems
-				</a>
+					<h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-[-0.025em] leading-[1.06] text-[#0A0523] dark:text-[#F5F5FC]">
+						All your websites and tools,{' '}
+						<span class="text-[#006AFF] dark:text-[#2E85FF]">in one calm place.</span>
+					</h1>
+
+					<p class="mt-6 max-w-2xl mx-auto lg:mx-0 text-lg sm:text-[1.25rem] leading-[1.5] text-[#56526E] dark:text-[#A4A1BD]">
+						Stop losing links and keeping endless tabs open. Organize your daily bookmarks in collections and discover community-curated hidden gems.{' '}
+						<span class="font-semibold text-[#0A0523] dark:text-[#F5F5FC]">100% Free. Unlimited links.</span>
+					</p>
+
+					<div class="mt-9 flex flex-wrap items-center justify-center lg:justify-start gap-4">
+						<a href="/my-tools" class="toools-pill-btn inline-flex items-center gap-2 px-8 py-3.5 text-sm sm:text-base">
+							Go to My Workspace
+							<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+							</svg>
+						</a>
+						<a href="/directory" class="toools-surface-btn inline-flex items-center gap-2 px-7 py-3.5 text-sm sm:text-base">
+							Explore Hidden Gems
+						</a>
+					</div>
+				</div>
+
+				<!-- Right Floating Tool Constellation -->
+				<div class="lg:col-span-5 relative flex items-center justify-center min-h-[290px] sm:min-h-[360px]" aria-hidden="true">
+					<div class="relative w-full max-w-[420px] h-[300px] sm:h-[360px]">
+						<!-- Soft ambient lavender halo -->
+						<div class="absolute inset-6 rounded-full bg-gradient-to-tr from-[#006AFF]/12 via-violet-400/12 to-sky-300/15 blur-2xl"></div>
+
+						<!-- Center focal workspace tile -->
+						<div class="toools-card absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 sm:w-32 sm:h-32 flex flex-col items-center justify-center gap-2 z-20">
+							<div class="h-12 w-12 rounded-2xl bg-[#006AFF] text-white flex items-center justify-center shadow-[0_10px_24px_rgba(0,106,255,0.32)]">
+								<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+								</svg>
+							</div>
+							<span class="text-xs font-bold text-[#0A0523] dark:text-[#F5F5FC]">Workspace</span>
+						</div>
+
+						<!-- Top-left floating orb -->
+						<div class="toools-card absolute top-4 left-4 sm:left-2 w-20 h-20 rounded-full flex items-center justify-center z-10 hover-lift">
+							<div class="h-11 w-11 rounded-full bg-gradient-to-br from-violet-500 to-indigo-600 text-white flex items-center justify-center shadow-sm">
+								<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+								</svg>
+							</div>
+						</div>
+
+						<!-- Top-right floating orb -->
+						<div class="toools-card absolute top-2 right-4 sm:right-2 w-22 h-22 rounded-full flex items-center justify-center z-10 hover-lift">
+							<div class="h-12 w-12 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 text-white flex items-center justify-center shadow-sm">
+								<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+								</svg>
+							</div>
+						</div>
+
+						<!-- Bottom-left floating pill card -->
+						<div class="toools-card absolute bottom-6 left-2 sm:left-0 px-4 py-3 flex items-center gap-2.5 z-30 hover-lift">
+							<span class="h-8 w-8 rounded-xl bg-amber-400/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+								<svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+									<path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z" />
+								</svg>
+							</span>
+							<div class="text-left">
+								<div class="text-xs font-bold text-[#0A0523] dark:text-[#F5F5FC]">Hidden Gems</div>
+								<div class="text-[10px] text-[#56526E] dark:text-[#A4A1BD]">Community Upvoted</div>
+							</div>
+						</div>
+
+						<!-- Bottom-right floating orb -->
+						<div class="toools-card absolute bottom-4 right-4 sm:right-2 w-20 h-20 rounded-full flex items-center justify-center z-10 hover-lift">
+							<div class="h-11 w-11 rounded-full bg-gradient-to-br from-rose-500 to-orange-500 text-white flex items-center justify-center shadow-sm">
+								<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+								</svg>
+							</div>
+						</div>
+
+						<!-- Mid-right floating mini dot -->
+						<div class="toools-card absolute top-1/2 -translate-y-1/2 right-0 w-14 h-14 rounded-full flex items-center justify-center z-10">
+							<div class="h-8 w-8 rounded-full bg-sky-500/15 text-[#006AFF] dark:text-[#2E85FF] flex items-center justify-center">
+								<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+								</svg>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</div>
 	</section>
 
+	<!-- 6-Column Category Grid (toools.design signature) -->
+	<section class="py-10 sm:py-14">
+		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+			<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+				<div>
+					<h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.015em] text-[#0A0523] dark:text-[#F5F5FC]">
+						Browse by Category
+					</h2>
+					<p class="mt-1.5 text-sm sm:text-base text-[#56526E] dark:text-[#A4A1BD]">
+						Jump straight into curated tools hand-picked by makers.
+					</p>
+				</div>
+				<a href="/directory" class="text-sm font-bold text-[#006AFF] dark:text-[#2E85FF] hover:underline underline-offset-4 inline-flex items-center gap-1.5">
+					View all categories
+					<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+					</svg>
+				</a>
+			</div>
+
+			<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+				{quickCategories.map((cat) => (
+					<a
+						href={`/directory?category=${encodeURIComponent(cat.query)}`}
+						class="toools-card toools-card-hover group flex flex-col items-center justify-center text-center px-4 py-6 min-h-[124px]"
+					>
+						<div class={`h-11 w-11 rounded-xl ${cat.tint} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}>
+							<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+								<path stroke-linecap="round" stroke-linejoin="round" d={cat.icon} />
+							</svg>
+						</div>
+						<span class="text-sm sm:text-[15px] font-bold text-[#0A0523] dark:text-[#F5F5FC] group-hover:text-[#006AFF] dark:group-hover:text-[#2E85FF] transition-colors">
+							{cat.label}
+						</span>
+					</a>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Featured Hidden Gems Horizontal Showcase -->
+	{featuredTools.length > 0 && (
+		<section class="py-10 sm:py-14">
+			<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+				<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+					<div>
+						<h2 class="font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.015em] text-[#0A0523] dark:text-[#F5F5FC]">
+							Top Hidden Gems
+						</h2>
+						<p class="mt-1.5 text-sm sm:text-base text-[#56526E] dark:text-[#A4A1BD]">
+							Most upvoted software, resources, and utilities in the directory.
+						</p>
+					</div>
+					<a href="/submit" class="text-sm font-bold text-[#006AFF] dark:text-[#2E85FF] hover:underline underline-offset-4">
+						+ Submit a gem
+					</a>
+				</div>
+
+				<div class="flex lg:grid lg:grid-cols-3 gap-5 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 snap-x snap-mandatory">
+					{featuredTools.map((tool, index) => (
+						<a
+							href={`/directory?q=${encodeURIComponent(tool.title)}`}
+							class="toools-card-secondary toools-card-hover group min-w-[280px] sm:min-w-[320px] lg:min-w-0 snap-start p-5 pb-7 flex flex-col justify-between"
+						>
+							<div>
+								<div class={`h-24 w-full rounded-xl bg-gradient-to-br ${cardAccents[index % cardAccents.length]} flex items-center justify-between px-5 mb-5`}>
+									<div class="h-12 w-12 rounded-xl bg-white dark:bg-[#141132] p-2.5 shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+										{tool.favicon_url ? (
+											<img src={tool.favicon_url} alt={tool.title} class="h-full w-full object-contain" loading="lazy" />
+										) : (
+											<div class="h-5 w-5 rounded-full bg-[#006AFF]/20"></div>
+										)}
+									</div>
+									<span class="inline-flex items-center gap-1.5 rounded-full bg-white/90 dark:bg-[#141132]/90 px-3 py-1 text-xs font-bold text-[#0A0523] dark:text-[#F5F5FC] shadow-xs">
+										<svg class="h-3.5 w-3.5 text-orange-500" fill="currentColor" viewBox="0 0 24 24">
+											<path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z" />
+										</svg>
+										{tool.upvotes || 0}
+									</span>
+								</div>
+
+								<h3 class="font-display text-xl font-bold text-[#0A0523] dark:text-[#F5F5FC] group-hover:text-[#006AFF] dark:group-hover:text-[#2E85FF] transition-colors truncate">
+									{tool.title}
+								</h3>
+								<p class="mt-2 text-sm text-[#56526E] dark:text-[#A4A1BD] line-clamp-2 leading-relaxed">
+									{tool.description || 'Curated tool discovered by the community.'}
+								</p>
+							</div>
+
+							<div class="mt-5 flex items-center justify-between">
+								<span class="inline-flex items-center rounded-full bg-[#F3F4FD] dark:bg-white/5 px-3 py-1 text-[11px] font-semibold text-[#160D3D] dark:text-[#E2E0F5]">
+									{tool.category || 'General'}
+								</span>
+								<span class="text-xs font-bold text-[#006AFF] dark:text-[#2E85FF] opacity-80 group-hover:opacity-100">
+									Explore &rarr;
+								</span>
+							</div>
+						</a>
+					))}
+				</div>
+			</div>
+		</section>
+	)}
+
 	<!-- Features Grid -->
-	<section class="py-24 bg-gray-50/50 dark:bg-zinc-900/50">
-		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-			<div class="grid grid-cols-1 gap-12 sm:grid-cols-3">
-				<div class="space-y-4">
-					<div class="h-10 w-10 rounded-lg bg-blue-600 flex items-center justify-center">
-						<svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+	<section class="py-12 sm:py-16">
+		<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+			<div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+				<div class="toools-card-secondary toools-card-hover p-7 sm:p-8 space-y-4">
+					<div class="h-12 w-12 rounded-xl bg-[#006AFF] text-white flex items-center justify-center shadow-[0_8px_20px_rgba(0,106,255,0.28)]">
+						<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
 						</svg>
 					</div>
-					<h3 class="text-xl font-bold text-black dark:text-white">Unlimited Link Storage</h3>
-					<p class="text-gray-600 dark:text-zinc-400">Add as many websites as you want for free. Keep everything organized so you never lose a link again.</p>
+					<h3 class="font-display text-xl font-bold text-[#0A0523] dark:text-[#F5F5FC]">Unlimited Link Storage</h3>
+					<p class="text-[#56526E] dark:text-[#A4A1BD] leading-relaxed">
+						Add as many websites as you want for free. Keep everything organized in collections so you never lose a link again.
+					</p>
 				</div>
-				<div class="space-y-4">
-					<div class="h-10 w-10 rounded-lg bg-black dark:bg-white flex items-center justify-center">
-						<svg class="h-6 w-6 text-white dark:text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+
+				<div class="toools-card-secondary toools-card-hover p-7 sm:p-8 space-y-4">
+					<div class="h-12 w-12 rounded-xl bg-[#0A0523] dark:bg-[#F5F5FC] text-white dark:text-[#0A0523] flex items-center justify-center shadow-sm">
+						<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
 						</svg>
 					</div>
-					<h3 class="text-xl font-bold text-black dark:text-white">Guest Mode</h3>
-					<p class="text-gray-600 dark:text-zinc-400">Start using it instantly. Your data is saved locally and syncs to your account when you sign up.</p>
+					<h3 class="font-display text-xl font-bold text-[#0A0523] dark:text-[#F5F5FC]">Instant Guest Mode</h3>
+					<p class="text-[#56526E] dark:text-[#A4A1BD] leading-relaxed">
+						Start organizing right away without signing up. Your collections stay saved locally and sync to your profile when you log in.
+					</p>
 				</div>
-				<div class="space-y-4">
-					<div class="h-10 w-10 rounded-lg bg-cyan-500 flex items-center justify-center">
-						<svg class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+
+				<div class="toools-card-secondary toools-card-hover p-7 sm:p-8 space-y-4">
+					<div class="h-12 w-12 rounded-xl bg-[#006AFF]/12 text-[#006AFF] dark:text-[#2E85FF] flex items-center justify-center">
+						<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
 						</svg>
 					</div>
-					<h3 class="text-xl font-bold text-black dark:text-white">Hidden Gems</h3>
-					<p class="text-gray-600 dark:text-zinc-400">Discover the best tools, libraries, and resources curated by the community. Upvote your favorites.</p>
+					<h3 class="font-display text-xl font-bold text-[#0A0523] dark:text-[#F5F5FC]">Hidden Gems</h3>
+					<p class="text-[#56526E] dark:text-[#A4A1BD] leading-relaxed">
+						Discover standout tools, libraries, and resources curated by the community. Upvote your favorites and share your own picks.
+					</p>
 				</div>
 			</div>
 		</div>

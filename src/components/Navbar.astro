@@ -1,71 +1,120 @@
 ---
+const currentPath = Astro.url.pathname;
+const isActive = (path: string) => currentPath === path || (path !== '/' && currentPath.startsWith(path));
 ---
-<nav class="sticky top-0 z-50 w-full border-b border-gray-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md">
-  <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center gap-8">
-      <a href="/" class="flex items-center gap-2">
-        <span class="text-xl font-bold tracking-tight text-black dark:text-white">yourtool<span class="text-blue-600">.in</span></span>
+<header class="sticky top-0 z-50 w-full px-4 sm:px-6 lg:px-10 pt-4 pb-2 pointer-events-none">
+  <nav class="toools-nav pointer-events-auto mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+    <div class="flex items-center gap-7 lg:gap-9">
+      <a href="/" class="flex items-center gap-2.5 group">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-[#006AFF] text-white shadow-[0_6px_16px_rgba(0,106,255,0.28)] group-hover:scale-105 transition-transform">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+          </svg>
+        </span>
+        <span class="font-display text-xl font-extrabold tracking-tight text-[#0A0523] dark:text-[#F5F5FC]">yourtool<span class="text-[#006AFF] dark:text-[#2E85FF]">.in</span></span>
       </a>
-      <div class="hidden md:flex md:items-center md:gap-6">
-        <a href="/directory" class="text-sm font-medium text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">Hidden Gems</a>
-        <a href="/my-tools" class="text-sm font-medium text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">My Workspace</a>
-        <a href="/about-us" class="text-sm font-medium text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">About</a>
-        <a href="/how-to-use" class="text-sm font-medium px-3 py-1.5 rounded-md border border-gray-200 dark:border-zinc-800 bg-gray-50/50 dark:bg-zinc-900/50 text-gray-900 dark:text-zinc-100 hover:bg-gray-100 dark:hover:bg-zinc-800 transition-all">How To Use</a>
+
+      <div class="hidden md:flex md:items-center md:gap-1 lg:gap-2">
+        <a
+          href="/directory"
+          class={`px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${isActive('/directory') ? 'bg-[#006AFF]/10 text-[#006AFF] dark:text-[#2E85FF] font-semibold' : 'text-[#56526E] dark:text-[#A4A1BD] hover:text-[#0A0523] dark:hover:text-[#F5F5FC] hover:bg-[#F3F4FD]/80 dark:hover:bg-white/5'}`}
+        >
+          Hidden Gems
+        </a>
+        <a
+          href="/my-tools"
+          class={`px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${isActive('/my-tools') ? 'bg-[#006AFF]/10 text-[#006AFF] dark:text-[#2E85FF] font-semibold' : 'text-[#56526E] dark:text-[#A4A1BD] hover:text-[#0A0523] dark:hover:text-[#F5F5FC] hover:bg-[#F3F4FD]/80 dark:hover:bg-white/5'}`}
+        >
+          My Workspace
+        </a>
+        <a
+          href="/about-us"
+          class={`px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${isActive('/about-us') ? 'bg-[#006AFF]/10 text-[#006AFF] dark:text-[#2E85FF] font-semibold' : 'text-[#56526E] dark:text-[#A4A1BD] hover:text-[#0A0523] dark:hover:text-[#F5F5FC] hover:bg-[#F3F4FD]/80 dark:hover:bg-white/5'}`}
+        >
+          About
+        </a>
+        <a
+          href="/how-to-use"
+          class={`px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${isActive('/how-to-use') ? 'bg-[#006AFF]/10 text-[#006AFF] dark:text-[#2E85FF] font-semibold' : 'text-[#56526E] dark:text-[#A4A1BD] hover:text-[#0A0523] dark:hover:text-[#F5F5FC] hover:bg-[#F3F4FD]/80 dark:hover:bg-white/5'}`}
+        >
+          How To Use
+        </a>
       </div>
     </div>
-    <div class="flex items-center gap-4">
-      <!-- Theme Toggle -->
-      <button id="theme-toggle" class="flex h-9 w-9 items-center justify-center rounded-full border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-all shadow-sm">
-        <svg id="sun-icon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <!-- Quick Directory Search Icon -->
+      <a
+        href="/directory"
+        aria-label="Search Hidden Gems"
+        title="Search Directory"
+        class="hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-[#FBFAFF] dark:bg-white/5 text-[#56526E] dark:text-[#A4A1BD] hover:text-[#006AFF] dark:hover:text-[#2E85FF] border border-[#ABAAB2]/25 dark:border-white/10 transition-all"
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-        <svg id="moon-icon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+      </a>
+
+      <!-- Theme Toggle -->
+      <button
+        id="theme-toggle"
+        aria-label="Toggle color theme"
+        class="flex h-10 w-10 items-center justify-center rounded-full bg-[#FBFAFF] dark:bg-white/5 text-[#56526E] dark:text-[#A4A1BD] hover:text-[#0A0523] dark:hover:text-[#F5F5FC] border border-[#ABAAB2]/25 dark:border-white/10 transition-all cursor-pointer"
+      >
+        <svg id="sun-icon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+        </svg>
+        <svg id="moon-icon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
         </svg>
       </button>
 
-      <a href="/submit" class="hidden sm:inline-flex items-center justify-center rounded-md bg-black dark:bg-white px-4 py-2 text-sm font-medium text-white dark:text-black hover:bg-gray-800 dark:hover:bg-zinc-200 transition-colors">
+      <a href="/submit" class="toools-pill-btn hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm">
         Submit a Tool
       </a>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="flex md:hidden h-9 w-9 items-center justify-center rounded-full border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-all shadow-sm">
-        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      <button
+        id="mobile-menu-btn"
+        aria-label="Toggle mobile menu"
+        class="flex md:hidden h-10 w-10 items-center justify-center rounded-full bg-[#FBFAFF] dark:bg-white/5 text-[#0A0523] dark:text-[#F5F5FC] border border-[#ABAAB2]/25 dark:border-white/10 transition-all cursor-pointer"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
 
       <div id="auth-buttons" class="hidden md:flex items-center gap-2">
         <div id="logged-out-view" class="flex items-center gap-2">
-          <a href="/login" class="text-sm font-medium text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white px-3 py-2">Login</a>
+          <a href="/login" class="px-4 py-2 rounded-full text-sm font-semibold text-[#0A0523] dark:text-[#F5F5FC] hover:text-[#006AFF] dark:hover:text-[#2E85FF] transition-colors">Login</a>
         </div>
-        <div id="logged-in-view" class="hidden items-center gap-4">
-          <span id="user-email" class="hidden lg:inline text-xs text-gray-500 truncate max-w-[150px]"></span>
-          <button id="logout-btn" class="text-sm font-medium text-gray-600 dark:text-zinc-400 hover:text-red-600 px-3 py-2 transition-colors">Logout</button>
+        <div id="logged-in-view" class="hidden items-center gap-3">
+          <span id="user-email" class="hidden lg:inline text-xs font-medium text-[#56526E] dark:text-[#A4A1BD] truncate max-w-[140px]"></span>
+          <button id="logout-btn" class="px-3.5 py-2 rounded-full text-sm font-medium text-[#56526E] dark:text-[#A4A1BD] hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer">Logout</button>
         </div>
       </div>
     </div>
-  </div>
+  </nav>
 
   <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 py-6 space-y-4">
-    <div class="flex flex-col gap-4">
-      <a href="/directory" class="text-lg font-medium text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">Hidden Gems</a>
-      <a href="/my-tools" class="text-lg font-medium text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">My Workspace</a>
-      <a href="/about-us" class="text-lg font-medium text-gray-600 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors">About</a>
-      <a href="/how-to-use" class="text-lg font-medium px-4 py-3 rounded-lg border border-gray-100 dark:border-zinc-800 bg-gray-50 dark:bg-zinc-900 text-black dark:text-white hover:bg-gray-100 dark:hover:bg-zinc-800 transition-all text-center">How To Use</a>
+  <div id="mobile-menu" class="hidden md:hidden pointer-events-auto mt-2 mx-auto max-w-7xl toools-card px-5 py-6 space-y-4">
+    <div class="flex flex-col gap-2">
+      <a href="/directory" class="px-4 py-3 rounded-2xl text-base font-semibold text-[#0A0523] dark:text-[#F5F5FC] hover:bg-[#F3F4FD] dark:hover:bg-white/5 transition-colors">Hidden Gems</a>
+      <a href="/my-tools" class="px-4 py-3 rounded-2xl text-base font-semibold text-[#0A0523] dark:text-[#F5F5FC] hover:bg-[#F3F4FD] dark:hover:bg-white/5 transition-colors">My Workspace</a>
+      <a href="/about-us" class="px-4 py-3 rounded-2xl text-base font-semibold text-[#0A0523] dark:text-[#F5F5FC] hover:bg-[#F3F4FD] dark:hover:bg-white/5 transition-colors">About</a>
+      <a href="/how-to-use" class="px-4 py-3 rounded-2xl text-base font-semibold text-[#0A0523] dark:text-[#F5F5FC] bg-[#F3F4FD] dark:bg-white/5 hover:bg-[#006AFF]/10 hover:text-[#006AFF] transition-colors">How To Use</a>
     </div>
-    <div class="pt-4 border-t border-gray-100 dark:border-zinc-800 flex flex-col gap-4">
-       <a href="/submit" class="flex items-center justify-center rounded-lg bg-black dark:bg-white px-4 py-3 text-sm font-bold text-white dark:text-black">
+    <div class="pt-4 border-t border-[#ABAAB2]/20 dark:border-white/10 flex flex-col gap-3">
+      <a href="/submit" class="toools-pill-btn flex items-center justify-center px-5 py-3 text-sm">
         Submit a Tool
       </a>
-      <div id="mobile-auth-buttons" class="flex flex-col gap-4">
+      <div id="mobile-auth-buttons" class="flex flex-col gap-3">
         <!-- Auth state will be handled by script -->
       </div>
     </div>
   </div>
-</nav>
+</header>
 
 <script is:inline>
   (function() {
@@ -93,7 +142,6 @@
 
     updateThemeUI();
 
-    // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const menuIcon = document.getElementById('menu-icon');
@@ -114,7 +162,6 @@
   })();
 </script>
 
-
 <script>
   import { supabase } from '../lib/supabase';
 
@@ -126,18 +173,18 @@
 
   async function updateAuthUI() {
     const { data: { session } } = await supabase.auth.getSession();
-    
+
     if (session) {
       loggedOutView?.classList.add('hidden');
       loggedInView?.classList.remove('hidden');
       loggedInView?.classList.add('flex');
       if (userEmail) userEmail.textContent = session.user.email || '';
-      
+
       if (mobileAuthButtons) {
         mobileAuthButtons.innerHTML = `
           <div class="flex flex-col gap-2">
-            <p class="text-xs text-gray-500 px-1">${session.user.email}</p>
-            <button id="mobile-logout-btn" class="w-full text-left rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 px-4 py-3 text-sm font-bold">Logout</button>
+            <p class="text-xs font-medium text-[#56526E] dark:text-[#A4A1BD] px-1">${session.user.email}</p>
+            <button id="mobile-logout-btn" class="w-full text-center rounded-2xl bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400 px-4 py-3 text-sm font-bold cursor-pointer">Logout</button>
           </div>
         `;
         document.getElementById('mobile-logout-btn')?.addEventListener('click', async () => {
@@ -152,7 +199,7 @@
 
       if (mobileAuthButtons) {
         mobileAuthButtons.innerHTML = `
-          <a href="/login" class="flex items-center justify-center rounded-lg border border-gray-200 dark:border-zinc-800 px-4 py-3 text-sm font-bold text-gray-600 dark:text-zinc-400">Login</a>
+          <a href="/login" class="toools-surface-btn flex items-center justify-center px-4 py-3 text-sm font-bold">Login</a>
         `;
       }
     }
@@ -163,11 +210,9 @@
     window.location.href = '/';
   });
 
-  // Listen for auth changes
   supabase.auth.onAuthStateChange(() => {
     updateAuthUI();
   });
 
-  // Initial check
   updateAuthUI();
 </script>
