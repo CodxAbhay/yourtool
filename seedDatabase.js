@@ -738,7 +738,7 @@ async function seed() {
       upvotes: Math.floor(Math.random() * (500 - 10 + 1)) + 10,
     }));
 
-    const { data: insertedTools, error: toolsError } = await supabase
+    const { error: toolsError } = await supabase
       .from('tools_directory')
       .upsert(toolsToInsert, { onConflict: 'url' });
 

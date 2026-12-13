@@ -28,7 +28,7 @@ if (rawCategories.some(c => c.includes('Miscellaneous'))) {
 const categories = ['All', ...sortedCategories];
 ---
 
-<Layout title="Hidden Tools | yourtool.in" description="A curated list of highly useful developer tools, software, and AI resources.">
+<Layout title="Hidden Gems & Curated Tech Directory | yourtool.in" description="Discover highly useful software, developer tools, and websites curated and upvoted by the community on yourtool.in.">
   <div class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
     <!-- Header Section -->
     <div class="relative mb-16">
@@ -231,6 +231,24 @@ const categories = ['All', ...sortedCategories];
     const term = searchInput.value.toLowerCase();
     let visibleCount = 0;
 
+    // Update URL query parameters dynamically
+    try {
+      const newUrl = new URL(window.location.href);
+      if (term) {
+        newUrl.searchParams.set('q', term);
+      } else {
+        newUrl.searchParams.delete('q');
+      }
+      if (category && category !== 'All') {
+        newUrl.searchParams.set('category', category);
+      } else {
+        newUrl.searchParams.delete('category');
+      }
+      window.history.replaceState({}, '', newUrl.toString());
+    } catch (e) {
+      console.error('Failed to update URL parameters:', e);
+    }
+
     cards.forEach(card => {
       const cardEl = card as HTMLElement;
       const cardCategory = cardEl.dataset.category;
@@ -271,6 +289,31 @@ const categories = ['All', ...sortedCategories];
     if (categorySelect) categorySelect.value = 'All';
     updateFilters();
   });
+
+  // Initialize filters from URL on page load
+  try {
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchParam = urlParams.get('q') || urlParams.get('search');
+    const categoryParam = urlParams.get('category');
+
+    let shouldUpdate = false;
+    if (searchParam && searchInput) {
+      searchInput.value = searchParam;
+      shouldUpdate = true;
+    }
+    if (categoryParam && categorySelect) {
+      const options = Array.from(categorySelect.options).map(o => o.value);
+      if (options.includes(categoryParam)) {
+        categorySelect.value = categoryParam;
+        shouldUpdate = true;
+      }
+    }
+    if (shouldUpdate) {
+      updateFilters();
+    }
+  } catch (e) {
+    console.error('Failed to parse initial URL parameters:', e);
+  }
 
   // Modal Logic
   const modal = document.getElementById('tool-modal');

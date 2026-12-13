@@ -1,121 +1,965 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import FAQ from '../components/FAQ.astro';
 ---
 
-<Layout title="How To Use | yourtool.in" description="Learn how to use yourtool.in effectively to manage your links and discover new tools.">
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden pt-16 pb-12 border-b border-gray-100 dark:border-zinc-800">
-        <div class="absolute top-0 left-1/2 -z-10 h-[600px] w-[600px] -translate-x-1/2 [mask-image:radial-gradient(closest-side,white,transparent)]">
-            <div class="absolute inset-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-magenta-500 opacity-10 blur-3xl"></div>
-        </div>
-        <div class="max-w-4xl mx-auto px-4 text-center">
-            <h1 class="text-4xl font-extrabold tracking-tight text-black dark:text-white sm:text-5xl mb-4">
-                Getting Started with <span class="text-blue-600">yourtool.in</span>
-            </h1>
-            <p class="text-lg text-gray-600 dark:text-zinc-400 max-w-2xl mx-auto">
-                Master your workflow in minutes. Here's how to make the most of our platform.
-            </p>
-        </div>
-    </section>
-
-    <div class="max-w-4xl mx-auto px-4 py-16 space-y-20">
-        <!-- Step 1 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div>
-                <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold mb-6">1</div>
-                <h2 class="text-2xl font-bold text-black dark:text-white mb-4">Set Up Your My Tools</h2>
-                <p class="text-gray-600 dark:text-zinc-400 leading-relaxed mb-6">
-                    Your My Tools is your private command center. Simply paste any URL, and we'll automatically fetch the title, description, and even a preview image for you.
-                </p>
-                <ul class="space-y-3 text-sm text-gray-600 dark:text-zinc-400">
-                    <li class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                        One-click link saving
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                        Automatic metadata fetching
-                    </li>
-                    <li class="flex items-center gap-2">
-                        <svg class="w-5 h-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-                        Easy categorization with tags
-                    </li>
-                </ul>
-            </div>
-            <div class="bg-gray-50 dark:bg-zinc-900 rounded-2xl p-8 border border-gray-100 dark:border-zinc-800 shadow-sm">
-                <div class="aspect-video bg-white dark:bg-zinc-950 rounded-lg border border-gray-200 dark:border-zinc-800 flex items-center justify-center overflow-hidden">
-                    <div class="p-4 w-full">
-                        <div class="h-8 bg-gray-100 dark:bg-zinc-800 rounded mb-4 w-3/4 animate-pulse"></div>
-                        <div class="h-4 bg-gray-50 dark:bg-zinc-900 rounded mb-2 w-full animate-pulse"></div>
-                        <div class="h-4 bg-gray-50 dark:bg-zinc-900 rounded mb-2 w-5/6 animate-pulse"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Step 2 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div class="order-2 md:order-1 bg-gray-50 dark:bg-zinc-900 rounded-2xl p-8 border border-gray-100 dark:border-zinc-800 shadow-sm">
-                 <div class="grid grid-cols-2 gap-4">
-                    <div class="aspect-square bg-white dark:bg-zinc-950 rounded-lg border border-gray-200 dark:border-zinc-800 p-3">
-                        <div class="w-8 h-8 rounded bg-cyan-100 dark:bg-cyan-900/30 mb-2"></div>
-                        <div class="h-2 bg-gray-100 dark:bg-zinc-800 rounded w-full"></div>
-                    </div>
-                    <div class="aspect-square bg-white dark:bg-zinc-950 rounded-lg border border-gray-200 dark:border-zinc-800 p-3">
-                        <div class="w-8 h-8 rounded bg-blue-100 dark:bg-blue-900/30 mb-2"></div>
-                        <div class="h-2 bg-gray-100 dark:bg-zinc-800 rounded w-full"></div>
-                    </div>
-                    <div class="aspect-square bg-white dark:bg-zinc-950 rounded-lg border border-gray-200 dark:border-zinc-800 p-3">
-                        <div class="w-8 h-8 rounded bg-magenta-100 dark:bg-magenta-900/30 mb-2"></div>
-                        <div class="h-2 bg-gray-100 dark:bg-zinc-800 rounded w-full"></div>
-                    </div>
-                    <div class="aspect-square bg-white dark:bg-zinc-950 rounded-lg border border-gray-200 dark:border-zinc-800 p-3">
-                        <div class="w-8 h-8 rounded bg-amber-100 dark:bg-amber-900/30 mb-2"></div>
-                        <div class="h-2 bg-gray-100 dark:bg-zinc-800 rounded w-full"></div>
-                    </div>
-                 </div>
-            </div>
-            <div class="order-1 md:order-2">
-                <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold mb-6">2</div>
-                <h2 class="text-2xl font-bold text-black dark:text-white mb-4">Discover Hidden Gems</h2>
-                <p class="text-gray-600 dark:text-zinc-400 leading-relaxed mb-6">
-                    Explore our curated directory of tools that are vetted by the community. From obscure libraries to game-changing utilities, find what you need to level up.
-                </p>
-                <div class="flex gap-4">
-                    <a href="/directory" class="text-sm font-bold text-blue-600 hover:underline">Explore Directory →</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Step 3 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div>
-                <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold mb-6">3</div>
-                <h2 class="text-2xl font-bold text-black dark:text-white mb-4">Join the Community</h2>
-                <p class="text-gray-600 dark:text-zinc-400 leading-relaxed mb-6">
-                    Found a great tool? Share it with the community by clicking the "Submit a Tool" button. Your contributions help make <span class="font-bold">yourtool.in</span> the best resource for everyone.
-                </p>
-                <a href="/submit" class="inline-flex items-center justify-center rounded-md bg-black dark:bg-white px-6 py-2 text-sm font-medium text-white dark:text-black hover:bg-gray-800 dark:hover:bg-zinc-200 transition-colors">
-                    Submit Your First Tool
-                </a>
-            </div>
-            <div class="bg-gray-50 dark:bg-zinc-900 rounded-2xl p-8 border border-gray-100 dark:border-zinc-800 shadow-sm flex items-center justify-center">
-                <div class="text-6xl">🚀</div>
-            </div>
-        </div>
-
-        <!-- Pro Tip -->
-        <div class="bg-blue-600 rounded-3xl p-8 md:p-12 text-white relative overflow-hidden">
-            <div class="relative z-10">
-                <h2 class="text-3xl font-bold mb-4">Pro Tip: Guest Mode</h2>
-                <p class="text-blue-100 text-lg max-w-2xl mb-8">
-                    You don't even need an account to start! yourtool.in saves your links locally in your browser. When you're ready to sync across devices, just sign up and your data will follow you.
-                </p>
-                <a href="/login" class="inline-flex items-center justify-center rounded-full bg-white px-8 py-3 text-sm font-bold text-blue-600 hover:bg-blue-50 transition-colors">
-                    Create a Free Account
-                </a>
-            </div>
-            <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-96 h-96 bg-white opacity-10 rounded-full blur-3xl"></div>
-        </div>
+<Layout title="How To Use & Workspace Guide | yourtool.in" description="Master your workspace on yourtool.in. Learn how to create multiple collections, customize with colors/emojis, pin links, search globally, and open tabs in bulk.">
+  <!-- Hero Section with Glowing Gradients -->
+  <section class="relative overflow-hidden pt-24 pb-16 border-b border-gray-100 dark:border-zinc-800">
+    <div class="absolute top-0 left-1/2 -z-10 h-[600px] w-[800px] -translate-x-1/2 [mask-image:radial-gradient(closest-side,white,transparent)]">
+      <div class="absolute inset-0 bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 opacity-10 dark:opacity-15 blur-3xl"></div>
     </div>
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-950/30 text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-6">
+        <span>✨</span> Workspace v2.0 Live Guide
+      </div>
+      <h1 class="text-4xl font-extrabold tracking-tight text-black dark:text-white sm:text-6xl mb-6">
+        Master Your Workspace in <span class="bg-gradient-to-r from-indigo-500 to-cyan-500 bg-clip-text text-transparent">Minutes</span>
+      </h1>
+      <p class="text-lg sm:text-xl text-gray-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+        Organize browser tabs, discover tech gems, and build your ultimate personal toolkit. Try the interactive demo below to see it in action.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Workspace Simulator -->
+  <section class="py-16 bg-gray-50/50 dark:bg-zinc-950/20 border-b border-gray-100 dark:border-zinc-800">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-black dark:text-white mb-2">
+          Try the Workspace Simulator
+        </h2>
+        <p class="text-sm text-gray-500 dark:text-zinc-400 max-w-lg mx-auto">
+          Test out creating collections, pinning them, and managing links right here. Press <kbd class="px-1.5 py-0.5 rounded bg-gray-200 dark:bg-zinc-800 text-[11px] font-mono shadow-sm">Ctrl+K</kbd> to search or <kbd class="px-1.5 py-0.5 rounded bg-gray-200 dark:bg-zinc-800 text-[11px] font-mono shadow-sm">Ctrl+N</kbd> for a new collection.
+        </p>
+      </div>
+
+      <!-- Mock Browser Shell -->
+      <div class="relative bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-2xl shadow-xl overflow-hidden max-w-4xl mx-auto h-[540px] flex flex-col scale-up">
+        <!-- Mock Browser Header Bar -->
+        <div class="bg-gray-100 dark:bg-zinc-950 px-4 py-3 flex items-center gap-3 border-b border-gray-200/60 dark:border-zinc-800/80">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-red-400"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+            <span class="w-3 h-3 rounded-full bg-green-400"></span>
+          </div>
+          <div class="flex-grow max-w-md mx-auto bg-white dark:bg-zinc-900 rounded-lg border border-gray-200 dark:border-zinc-800 px-3 py-1 flex items-center justify-between text-xs text-gray-400 dark:text-zinc-500 select-none">
+            <div class="flex items-center gap-1.5 truncate">
+              <svg class="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <span>https://yourtool.in/my-tools</span>
+            </div>
+            <svg class="w-3.5 h-3.5 hover:text-indigo-500 cursor-pointer" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.306 7M21 3v5h-5"/></svg>
+          </div>
+        </div>
+
+        <!-- Workspace Inside Simulator -->
+        <div class="flex flex-1 overflow-hidden relative">
+          
+          <!-- Mock Sidebar -->
+          <div class="w-64 border-r border-gray-200 dark:border-zinc-800 flex flex-col bg-white dark:bg-zinc-900/60 select-none">
+            <!-- Sidebar Header -->
+            <div class="p-4 flex items-center justify-between border-b border-gray-100 dark:border-zinc-800/40">
+              <div class="flex items-center gap-2">
+                <span class="p-1 rounded bg-indigo-50 dark:bg-indigo-950/50 text-indigo-500">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                </span>
+                <span class="text-xs font-bold text-gray-800 dark:text-zinc-200">Demo Workspace</span>
+              </div>
+            </div>
+
+            <!-- Search bar -->
+            <div class="px-3 pt-3">
+              <div class="relative">
+                <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input type="text" id="sim-search" placeholder="Search links... (Ctrl+K)" class="w-full rounded-md border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800 pl-8 pr-2 py-1.5 text-[11px] focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-gray-700 dark:text-zinc-300" />
+              </div>
+            </div>
+
+            <!-- Sidebar scrollable area -->
+            <div class="flex-grow overflow-y-auto px-2 py-3 space-y-4">
+              <!-- Pinned block -->
+              <div id="sim-pinned-section">
+                <span class="text-[9px] font-bold uppercase tracking-wider text-gray-400 dark:text-zinc-500 px-2 block mb-1">Pinned</span>
+                <div id="sim-pinned-list" class="space-y-0.5">
+                  <!-- Pinned items will render here -->
+                </div>
+              </div>
+
+              <!-- All Collections block -->
+              <div>
+                <span class="text-[9px] font-bold uppercase tracking-wider text-gray-400 dark:text-zinc-500 px-2 block mb-1">Collections</span>
+                <div id="sim-collections-list" class="space-y-0.5">
+                  <!-- Collections will render here -->
+                </div>
+              </div>
+            </div>
+
+            <!-- New Collection button -->
+            <div class="p-3 border-t border-gray-100 dark:border-zinc-800/40">
+              <button id="sim-btn-new-collection" class="w-full py-2 border border-dashed border-gray-200 dark:border-zinc-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg text-left px-3 flex items-center justify-between text-[11px] font-semibold text-gray-400 dark:text-zinc-500 transition-all active:scale-[0.98]">
+                <span>+ Create Collection</span>
+                <kbd class="px-1 py-0.2 bg-gray-100 dark:bg-zinc-800 rounded text-[9px] font-mono">Ctrl+N</kbd>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mock Workspace Main View -->
+          <div class="flex-grow flex flex-col bg-gray-50/70 dark:bg-zinc-950/40 overflow-hidden">
+            <!-- Workspace Top Bar -->
+            <div class="sticky top-0 bg-white/80 dark:bg-zinc-900/80 border-b border-gray-100 dark:border-zinc-800/60 p-3 flex items-center justify-between backdrop-blur-sm">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="sim-active-emoji" class="text-base">🚀</span>
+                <h3 id="sim-active-title" class="text-xs font-bold text-gray-900 dark:text-zinc-100 truncate">Launchpad</h3>
+                <span id="sim-active-count" class="text-[10px] bg-gray-100 dark:bg-zinc-800 text-gray-500 dark:text-zinc-400 px-1.5 py-0.5 rounded-full">0</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="sim-btn-open-selected" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-md bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800 text-[10px] font-semibold hover:bg-indigo-100 active:scale-95 transition-all">
+                  <span>Open Selected (<span id="sim-selected-count">0</span>)</span>
+                </button>
+                <button id="sim-btn-open-all" class="flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-zinc-300 text-[10px] font-semibold hover:bg-gray-200 dark:hover:bg-zinc-700 active:scale-95 transition-all">
+                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  <span>Open All</span>
+                </button>
+                <button id="sim-btn-add-link" class="flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-semibold active:scale-95 transition-all shadow-sm">
+                  <span>Add Link</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Workspace Cards Grid -->
+            <div id="sim-cards-grid" class="flex-grow p-4 overflow-y-auto space-y-2">
+              <!-- Dynamic Link Cards Rendered Here -->
+            </div>
+          </div>
+
+          <!-- Toast Notifications Inside Simulator Container -->
+          <div id="sim-toast-container" class="absolute bottom-4 right-4 z-[99] flex flex-col gap-1.5 pointer-events-none"></div>
+
+          <!-- Modals (Initially Hidden) -->
+          <!-- 1. Create Collection Modal -->
+          <div id="sim-modal-collection" class="absolute inset-0 bg-black/40 backdrop-blur-xs hidden flex items-center justify-center p-4 z-[100] modal-overlay">
+            <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 w-full max-w-sm p-5 shadow-2xl modal-content">
+              <h4 class="text-sm font-bold text-gray-900 dark:text-zinc-100 mb-4">New Collection</h4>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-[10px] font-semibold text-gray-400 dark:text-zinc-500 mb-1">Collection Name</label>
+                  <input type="text" id="sim-input-col-name" placeholder="e.g. Work Projects" class="w-full rounded-lg border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-850 px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-gray-800 dark:text-zinc-200" />
+                </div>
+                <!-- Emoji Selector -->
+                <div>
+                  <label class="block text-[10px] font-semibold text-gray-400 dark:text-zinc-500 mb-1.5">Pick Icon</label>
+                  <div class="grid grid-cols-8 gap-1 p-1.5 border border-gray-200 dark:border-zinc-700 rounded-lg max-h-24 overflow-y-auto bg-gray-50 dark:bg-zinc-850">
+                    {['💼', '🚀', '🎨', '🔧', '📚', '🎯', '💡', '🎮', '📝', '🏠', '💰', '🎵', '📷', '🛒', '🔥', '🌍'].map(emoji => (
+                      <button class="sim-emoji-btn p-1 text-sm rounded hover:bg-gray-200 dark:hover:bg-zinc-700 cursor-pointer select-none transition-transform hover:scale-115 active:scale-95" data-emoji={emoji}>{emoji}</button>
+                    ))}
+                  </div>
+                </div>
+                <!-- Color Selector -->
+                <div>
+                  <label class="block text-[10px] font-semibold text-gray-400 dark:text-zinc-500 mb-1.5">Pick Color Tag</label>
+                  <div class="flex flex-wrap gap-2">
+                    {['#6366f1', '#8b5cf6', '#ec4899', '#f43f5e', '#ef4444', '#f97316', '#22c55e', '#14b8a6', '#06b6d4', '#3b82f6'].map(color => (
+                      <button class="sim-color-btn w-5 h-5 rounded-full cursor-pointer relative hover:scale-110 transition-transform active:scale-90" style={`background-color: ${color}`} data-color={color}>
+                        <span class="absolute inset-0.5 rounded-full border border-white/35"></span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div class="flex justify-end gap-2 mt-5 text-xs">
+                <button id="sim-btn-col-cancel" class="px-3 py-1.5 border border-gray-200 dark:border-zinc-700 rounded-lg text-gray-500 dark:text-zinc-400 hover:bg-gray-50 dark:hover:bg-zinc-800 cursor-pointer">Cancel</button>
+                <button id="sim-btn-col-submit" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold cursor-pointer">Create</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Add Link Modal -->
+          <div id="sim-modal-link" class="absolute inset-0 bg-black/40 backdrop-blur-xs hidden flex items-center justify-center p-4 z-[100] modal-overlay">
+            <div class="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 w-full max-w-sm p-5 shadow-2xl modal-content">
+              <h4 class="text-sm font-bold text-gray-900 dark:text-zinc-100 mb-4">Add Link</h4>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-[10px] font-semibold text-gray-400 dark:text-zinc-500 mb-1">URL</label>
+                  <input type="text" id="sim-input-link-url" placeholder="https://example.com" class="w-full rounded-lg border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-850 px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-gray-800 dark:text-zinc-200" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-gray-400 dark:text-zinc-500 mb-1">Title</label>
+                  <input type="text" id="sim-input-link-title" placeholder="Fetch automatically on real app!" class="w-full rounded-lg border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-850 px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-gray-800 dark:text-zinc-200" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-gray-400 dark:text-zinc-500 mb-1">Description</label>
+                  <input type="text" id="sim-input-link-desc" placeholder="A brief summary of the tool" class="w-full rounded-lg border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-850 px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-gray-800 dark:text-zinc-200" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-gray-400 dark:text-zinc-500 mb-1">Add to Collection</label>
+                  <select id="sim-select-link-col" class="w-full rounded-lg border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-850 px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 text-gray-800 dark:text-zinc-250">
+                    <!-- Options populated dynamically -->
+                  </select>
+                </div>
+              </div>
+              <div class="flex justify-end gap-2 mt-5 text-xs">
+                <button id="sim-btn-link-cancel" class="px-3 py-1.5 border border-gray-200 dark:border-zinc-700 rounded-lg text-gray-500 dark:text-zinc-400 hover:bg-gray-50 dark:hover:bg-zinc-800 cursor-pointer">Cancel</button>
+                <button id="sim-btn-link-submit" class="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold cursor-pointer">Add Link</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Step-by-Step Interactive Timeline -->
+  <section class="py-20 max-w-5xl mx-auto px-4">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl font-extrabold tracking-tight text-black dark:text-white sm:text-4xl">
+        How it Works: Step-by-Step
+      </h2>
+      <p class="mt-4 text-base text-gray-600 dark:text-zinc-400 max-w-xl mx-auto">
+        Learn the core mechanics designed to turn your messy browser tab list into a clean, searchable database.
+      </p>
+    </div>
+
+    <div class="relative border-l-2 border-indigo-100 dark:border-zinc-800 pl-6 sm:pl-10 ml-4 sm:ml-8 space-y-16">
+      
+      <!-- Step 1 Card -->
+      <div class="relative stagger-in">
+        <span class="absolute -left-[35px] sm:-left-[51px] top-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-indigo-600 text-white font-bold ring-8 ring-white dark:ring-zinc-950 text-sm">
+          1
+        </span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white dark:bg-zinc-900 border border-gray-200/60 dark:border-zinc-800/60 rounded-2xl p-6 sm:p-8 hover-lift shadow-sm">
+          <div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-zinc-100 mb-3">Create & Categorize Collections</h3>
+            <p class="text-sm text-gray-600 dark:text-zinc-400 leading-relaxed mb-4">
+              Instead of placing all your links in one giant list, group them into collections (tab groups). Give each collection a descriptive emoji and a colored theme tag.
+            </p>
+            <ul class="space-y-2 text-xs text-gray-500 dark:text-zinc-400">
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span> 30+ default high-res emojis to choose from
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span> 12 harmonious light/dark color themes
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span> Filter sidebar at any time to clean up focus
+              </li>
+            </ul>
+          </div>
+          <div class="bg-gray-50 dark:bg-zinc-950/60 rounded-xl p-5 border border-gray-100 dark:border-zinc-800 flex justify-center">
+            <div class="w-full max-w-xs space-y-3">
+              <div class="flex items-center gap-3 p-3 bg-white dark:bg-zinc-900 rounded-xl border border-indigo-500 dark:border-indigo-500 shadow-sm">
+                <span class="text-2xl p-1 bg-indigo-50 dark:bg-indigo-950/40 rounded">🎨</span>
+                <div class="flex-grow">
+                  <div class="text-xs font-bold text-gray-800 dark:text-zinc-200">Design Systems</div>
+                  <div class="text-[10px] text-gray-400">4 saved links</div>
+                </div>
+                <span class="w-3.5 h-3.5 rounded-full bg-indigo-500"></span>
+              </div>
+              <div class="flex items-center gap-3 p-3 bg-white dark:bg-zinc-900 rounded-xl border border-gray-100 dark:border-zinc-850 opacity-60">
+                <span class="text-2xl p-1 bg-green-50 dark:bg-green-950/40 rounded">🚀</span>
+                <div class="flex-grow">
+                  <div class="text-xs font-bold text-gray-800 dark:text-zinc-200">Marketing Assets</div>
+                  <div class="text-[10px] text-gray-400">12 saved links</div>
+                </div>
+                <span class="w-3.5 h-3.5 rounded-full bg-green-500"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2 Card -->
+      <div class="relative">
+        <span class="absolute -left-[35px] sm:-left-[51px] top-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-indigo-600 text-white font-bold ring-8 ring-white dark:ring-zinc-950 text-sm">
+          2
+        </span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white dark:bg-zinc-900 border border-gray-200/60 dark:border-zinc-800/60 rounded-2xl p-6 sm:p-8 hover-lift shadow-sm">
+          <div class="order-2 md:order-1 bg-gray-50 dark:bg-zinc-950/60 rounded-xl p-5 border border-gray-100 dark:border-zinc-800 flex justify-center">
+            <div class="w-full max-w-xs space-y-3.5 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4 relative overflow-hidden">
+              <div class="flex items-center gap-2">
+                <div class="w-3.5 h-3.5 bg-red-400 rounded-full"></div>
+                <div class="w-20 h-2 bg-gray-200 dark:bg-zinc-800 rounded"></div>
+              </div>
+              <div class="space-y-2 pt-2">
+                <div class="text-[10px] font-semibold text-gray-400">Input URL</div>
+                <div class="px-2.5 py-1.5 bg-gray-50 dark:bg-zinc-850 border border-gray-100 dark:border-zinc-700 rounded text-[10px] font-mono text-gray-500 dark:text-zinc-300 truncate">https://github.com</div>
+              </div>
+              <div class="pt-2 border-t border-gray-100 dark:border-zinc-800 space-y-2">
+                <div class="text-[9px] font-semibold text-indigo-500">Auto-Fetched Metadata:</div>
+                <div class="flex items-center gap-2">
+                  <img src="https://www.google.com/s2/favicons?sz=64&domain=github.com" class="w-4 h-4 rounded" />
+                  <div class="text-[11px] font-bold text-gray-800 dark:text-zinc-200">GitHub: Let's build from here</div>
+                </div>
+                <div class="text-[9px] text-gray-400 dark:text-zinc-500 leading-snug">The world's leading AI-powered developer platform...</div>
+              </div>
+            </div>
+          </div>
+          <div class="order-1 md:order-2">
+            <h3 class="text-xl font-bold text-gray-900 dark:text-zinc-100 mb-3">Instant Metadata Fetching</h3>
+            <p class="text-sm text-gray-600 dark:text-zinc-400 leading-relaxed mb-4">
+              Adding links is effortless. Just copy and paste the URL. Our server automatically crawls the page to pull down the high-resolution logo (favicon), browser title, and page description.
+            </p>
+            <ul class="space-y-2 text-xs text-gray-500 dark:text-zinc-400">
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span> No manual typing required for titles or icons
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span> High-quality visual cards created instantly
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span> Customize fetched descriptions anytime
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3 Card -->
+      <div class="relative">
+        <span class="absolute -left-[35px] sm:-left-[51px] top-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-indigo-600 text-white font-bold ring-8 ring-white dark:ring-zinc-950 text-sm">
+          3
+        </span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white dark:bg-zinc-900 border border-gray-200/60 dark:border-zinc-800/60 rounded-2xl p-6 sm:p-8 hover-lift shadow-sm">
+          <div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-zinc-100 mb-3">Drag & Drop Ordering</h3>
+            <p class="text-sm text-gray-600 dark:text-zinc-400 leading-relaxed mb-4">
+              Prioritize your workflow. Simply hover over any link card in your workspace, grab the drag handle (six dots) on the left side of the card, and reorder it to fit your daily routine.
+            </p>
+            <ul class="space-y-2 text-xs text-gray-500 dark:text-zinc-400">
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span> Powered by smooth SortableJS reordering
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span> Instantly auto-saves order to your profile
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span> Drag between lists (coming soon!)
+              </li>
+            </ul>
+          </div>
+          <div class="bg-gray-50 dark:bg-zinc-950/60 rounded-xl p-5 border border-gray-100 dark:border-zinc-800 flex justify-center">
+            <div class="w-full max-w-xs space-y-2 select-none">
+              <!-- Reorder visual -->
+              <div class="p-2.5 bg-white dark:bg-zinc-900 rounded-lg border border-gray-100 dark:border-zinc-800 shadow-sm flex items-center gap-2 opacity-50">
+                <span class="text-gray-400 cursor-grab text-xs">⋮⋮</span>
+                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                <span class="text-xs text-gray-600 dark:text-zinc-400 font-semibold truncate">3. Slack Web Client</span>
+              </div>
+              <div class="p-2.5 bg-white dark:bg-zinc-900 rounded-lg border-2 border-indigo-400 dark:border-indigo-600 shadow-md flex items-center gap-2 translate-y-[-4px] rotate-[-1deg] bg-indigo-50/10 z-10">
+                <span class="text-indigo-500 cursor-grabbing text-xs">⋮⋮</span>
+                <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                <span class="text-xs text-indigo-600 dark:text-indigo-400 font-bold truncate">1. Figma Design Board</span>
+                <span class="ml-auto text-[9px] bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 px-1 py-0.2 rounded font-mono">Dragging</span>
+              </div>
+              <div class="p-2.5 bg-white dark:bg-zinc-900 rounded-lg border border-gray-100 dark:border-zinc-800 shadow-sm flex items-center gap-2">
+                <span class="text-gray-400 cursor-grab text-xs">⋮⋮</span>
+                <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                <span class="text-xs text-gray-600 dark:text-zinc-400 font-semibold truncate">2. Gmail Dashboard</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 Card -->
+      <div class="relative">
+        <span class="absolute -left-[35px] sm:-left-[51px] top-0 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-indigo-600 text-white font-bold ring-8 ring-white dark:ring-zinc-950 text-sm">
+          4
+        </span>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white dark:bg-zinc-900 border border-gray-200/60 dark:border-zinc-800/60 rounded-2xl p-6 sm:p-8 hover-lift shadow-sm">
+          <div class="order-2 md:order-1 bg-gray-50 dark:bg-zinc-950/60 rounded-xl p-5 border border-gray-100 dark:border-zinc-800 flex justify-center">
+            <div class="w-full max-w-xs space-y-3.5 bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-4">
+              <div class="flex justify-between items-center pb-2 border-b border-gray-100 dark:border-zinc-800">
+                <span class="text-[10px] font-bold text-indigo-500">PINNED COLLECTIONS</span>
+                <span class="text-[9px] bg-indigo-50 dark:bg-indigo-950 text-indigo-500 px-1.5 rounded">Always Visible</span>
+              </div>
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between p-2 rounded bg-indigo-50/50 dark:bg-indigo-950/20 text-xs">
+                  <span class="flex items-center gap-2 font-bold text-gray-700 dark:text-zinc-300">⭐ Main Daily Links</span>
+                  <span class="text-[10px] text-gray-400">Pinned</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded bg-indigo-50/25 dark:bg-indigo-950/10 text-xs">
+                  <span class="flex items-center gap-2 font-bold text-gray-700 dark:text-zinc-300">💡 Reference Code</span>
+                  <span class="text-[10px] text-gray-400">Pinned</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="order-1 md:order-2">
+            <h3 class="text-xl font-bold text-gray-900 dark:text-zinc-100 mb-3">Pinning & Quick Search</h3>
+            <p class="text-sm text-gray-600 dark:text-zinc-400 leading-relaxed mb-4">
+              Keep critical tabs accessible. Pin your most-used collections so they appear at the top of the sidebar. You can also search all lists at once globally with the search input or <kbd class="px-1 py-0.5 rounded bg-gray-100 dark:bg-zinc-800 text-[10px] shadow-sm font-mono text-gray-600 dark:text-zinc-400">Ctrl+K</kbd> shortcut.
+            </p>
+            <ul class="space-y-2 text-xs text-gray-500 dark:text-zinc-400">
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span> Pinning overrides standard collection sort order
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span> Type in global search to query URLs, titles, and descriptions instantly
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span> Hit <kbd class="px-1 py-0.2 bg-gray-100 dark:bg-zinc-800 rounded">Escape</kbd> to clear search and close modals
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Pro Tips & Browser Blockers Guide -->
+  <section class="py-20 bg-gray-50 dark:bg-zinc-900/30 border-t border-b border-gray-100 dark:border-zinc-850">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-black dark:text-white mb-2">
+          Bypassing Browser Popup Blockers
+        </h2>
+        <p class="text-sm text-gray-600 dark:text-zinc-400 max-w-md mx-auto">
+          The "Open Selected" and "Open All" features open multiple browser tabs in one click. By default, modern browsers block these actions. Here's how to allow it.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        <!-- The Problem -->
+        <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-red-500 font-bold text-sm mb-3">
+              <span class="text-lg">⚠️</span> Why does my browser block it?
+            </div>
+            <p class="text-xs text-gray-600 dark:text-zinc-400 leading-relaxed">
+              When a website triggers more than one `window.open()` function call, browsers flag it as a suspicious popup. Instead of opening your links, you will see a small icon in the top right of your address bar (with a red 'X') indicating "Popups Blocked".
+            </p>
+          </div>
+          <div class="mt-6 border-t border-gray-100 dark:border-zinc-800 pt-4 text-xs text-gray-400 dark:text-zinc-500">
+            Affected: Google Chrome, Apple Safari, Mozilla Firefox, Microsoft Edge, and Brave.
+          </div>
+        </div>
+
+        <!-- The Solution -->
+        <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-indigo-500 font-bold text-sm mb-3">
+              <span class="text-lg">✅</span> 1-Click Solution (Chrome/Edge/Brave)
+            </div>
+            <ol class="space-y-3 text-xs text-gray-600 dark:text-zinc-400">
+              <li class="flex gap-2">
+                <span class="font-bold text-indigo-500">1.</span>
+                <span>Click the "Open All" or "Open Selected" button in your workspace.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold text-indigo-500">2.</span>
+                <span>Look at the right side of the address bar. Click the <span class="bg-gray-100 dark:bg-zinc-800 px-1 py-0.5 rounded font-bold text-[10px]">Pop-ups Blocked</span> icon.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold text-indigo-500">3.</span>
+                <span>Select <strong class="text-gray-900 dark:text-zinc-200">"Always allow popups and redirects from yourtool.in"</strong>, then click Done.</span>
+              </li>
+            </ol>
+          </div>
+          <div class="mt-6 border-t border-gray-100 dark:border-zinc-800 pt-4 text-[10px] text-gray-400">
+            Note: Safe and encrypted. We only open the URLs you have manually saved.
+          </div>
+        </div>
+      </div>
+
+      <!-- Guest Mode Info Box -->
+      <div class="mt-12 bg-indigo-600 rounded-3xl p-8 md:p-10 text-white relative overflow-hidden shadow-lg shadow-indigo-600/10">
+        <div class="relative z-10 max-w-2xl">
+          <span class="text-[10px] uppercase font-bold tracking-widest bg-white/20 px-2.5 py-1 rounded-full text-white inline-block mb-4">No Account Needed</span>
+          <h3 class="text-2xl font-bold mb-3">Start instantly with Guest Mode</h3>
+          <p class="text-indigo-100 text-sm leading-relaxed mb-6">
+            yourtool.in saves all your collections and links inside your browser's local storage by default. You can build your workspace fully as a guest. When you're ready to access it on other devices, simply sign up or log in, and all of your locally saved collections and links will automatically merge and sync to the cloud database.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="/my-tools" class="inline-flex items-center justify-center rounded-xl bg-white px-6 py-2.5 text-xs font-bold text-indigo-600 hover:bg-indigo-50 transition-colors shadow-sm active:scale-95">
+              Open My Workspace
+            </a>
+            <a href="/login" class="inline-flex items-center justify-center rounded-xl bg-indigo-500 hover:bg-indigo-400 px-6 py-2.5 text-xs font-bold text-white transition-colors border border-indigo-400/30 active:scale-95">
+              Create a Free Account
+            </a>
+          </div>
+        </div>
+        <div class="absolute bottom-0 right-0 translate-y-1/3 translate-x-1/4 w-80 h-80 bg-white opacity-10 rounded-full blur-3xl"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keyboard Shortcuts Directory -->
+  <section class="py-20 max-w-4xl mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-black dark:text-white mb-2">
+        Pro Keyboard Shortcuts
+      </h2>
+      <p class="text-sm text-gray-500 dark:text-zinc-400 max-w-md mx-auto">
+        Speed up your workspace workflow. These shortcuts work both in the real workspace and in the simulator above.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl p-5 hover-lift shadow-xs text-center flex flex-col justify-between">
+        <div class="text-xl mb-3">🔍</div>
+        <div class="font-bold text-sm text-gray-900 dark:text-zinc-100 mb-1">Global Search</div>
+        <p class="text-xs text-gray-500 dark:text-zinc-400 mb-4">Focus search to filter links immediately</p>
+        <div class="mt-auto">
+          <kbd class="px-2 py-1 rounded bg-gray-100 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-xs font-mono shadow-sm">Ctrl + K</kbd>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl p-5 hover-lift shadow-xs text-center flex flex-col justify-between">
+        <div class="text-xl mb-3">📁</div>
+        <div class="font-bold text-sm text-gray-900 dark:text-zinc-100 mb-1">New Collection</div>
+        <p class="text-xs text-gray-500 dark:text-zinc-400 mb-4">Open the collection creator popup</p>
+        <div class="mt-auto">
+          <kbd class="px-2 py-1 rounded bg-gray-100 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-xs font-mono shadow-sm">Ctrl + N</kbd>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl p-5 hover-lift shadow-xs text-center flex flex-col justify-between">
+        <div class="text-xl mb-3">✖️</div>
+        <div class="font-bold text-sm text-gray-900 dark:text-zinc-100 mb-1">Cancel / Close</div>
+        <p class="text-xs text-gray-500 dark:text-zinc-400 mb-4">Close open modals or clear context menus</p>
+        <div class="mt-auto">
+          <kbd class="px-2 py-1 rounded bg-gray-100 dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-xs font-mono shadow-sm">Escape</kbd>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section (reusing the Astro component) -->
+  <FAQ />
+
+  <!-- JavaScript Client-Side Code for Simulator -->
+  <script is:inline>
+    (function() {
+      // ─── Dummy Database State for Simulator ───
+      let collections = [
+        { id: 'col-1', name: 'Launchpad', emoji: '🚀', color: '#6366f1', pinned: true },
+        { id: 'col-2', name: 'Design Assets', emoji: '🎨', color: '#ec4899', pinned: false },
+        { id: 'col-3', name: 'Dev Tools', emoji: '🔧', color: '#14b8a6', pinned: false }
+      ];
+
+      let links = [
+        { id: 'lnk-1', colId: 'col-1', title: 'yourtool.in Directory', url: 'https://yourtool.in/directory', desc: 'Explore curated tech tools and hidden web gems.', favicon: 'https://yourtool.in/favicon-96x96.png' },
+        { id: 'lnk-2', colId: 'col-1', title: 'GitHub', url: 'https://github.com', desc: 'Developer platform for version control and collaboration.', favicon: 'https://www.google.com/s2/favicons?sz=64&domain=github.com' },
+        { id: 'lnk-3', colId: 'col-2', title: 'Figma Dashboard', url: 'https://figma.com', desc: 'Collaborative interface design tool.', favicon: 'https://www.google.com/s2/favicons?sz=64&domain=figma.com' },
+        { id: 'lnk-4', colId: 'col-2', title: 'Google Fonts', url: 'https://fonts.google.com', desc: 'Library of free licensed font families.', favicon: 'https://www.google.com/s2/favicons?sz=64&domain=fonts.google.com' },
+        { id: 'lnk-5', colId: 'col-3', title: 'Stack Overflow', url: 'https://stackoverflow.com', desc: 'Public Q&A for programmers.', favicon: 'https://www.google.com/s2/favicons?sz=64&domain=stackoverflow.com' }
+      ];
+
+      let activeColId = 'col-1';
+      let selectedLinkIds = new Set();
+      let selectedEmoji = '💼';
+      let selectedColor = '#6366f1';
+      let searchVal = '';
+
+      // ─── DOM References ───
+      const pinnedList = document.getElementById('sim-pinned-list');
+      const collectionsList = document.getElementById('sim-collections-list');
+      const cardsGrid = document.getElementById('sim-cards-grid');
+      const activeEmoji = document.getElementById('sim-active-emoji');
+      const activeTitle = document.getElementById('sim-active-title');
+      const activeCount = document.getElementById('sim-active-count');
+      const btnOpenSelected = document.getElementById('sim-btn-open-selected');
+      const selectedCountSpan = document.getElementById('sim-selected-count');
+      const searchInput = document.getElementById('sim-search');
+      
+      const modalCol = document.getElementById('sim-modal-collection');
+      const inputColName = document.getElementById('sim-input-col-name');
+      const btnColCancel = document.getElementById('sim-btn-col-cancel');
+      const btnColSubmit = document.getElementById('sim-btn-col-submit');
+      
+      const modalLink = document.getElementById('sim-modal-link');
+      const inputLinkUrl = document.getElementById('sim-input-link-url');
+      const inputLinkTitle = document.getElementById('sim-input-link-title');
+      const inputLinkDesc = document.getElementById('sim-input-link-desc');
+      const selectLinkCol = document.getElementById('sim-select-link-col');
+      const btnLinkCancel = document.getElementById('sim-btn-link-cancel');
+      const btnLinkSubmit = document.getElementById('sim-btn-link-submit');
+
+      const toastContainer = document.getElementById('sim-toast-container');
+
+      // ─── Toast Notifications ───
+      function showToast(message, type = 'success') {
+        const toast = document.createElement('div');
+        toast.className = `p-3 rounded-lg border text-xs shadow-lg flex items-center gap-2 select-none toast-enter bg-white dark:bg-zinc-900 pointer-events-auto max-w-[280px] ${
+          type === 'success' ? 'border-green-200 dark:border-green-900/50 text-green-700 dark:text-green-400' : 'border-indigo-200 dark:border-indigo-900/50 text-indigo-700 dark:text-indigo-400'
+        }`;
+        
+        toast.innerHTML = `
+          <span>${type === 'success' ? '✅' : 'ℹ️'}</span>
+          <span class="flex-grow font-medium leading-normal">${message}</span>
+        `;
+        
+        toastContainer.appendChild(toast);
+        
+        setTimeout(() => {
+          toast.classList.replace('toast-enter', 'toast-exit');
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+      }
+
+      // ─── Render functions ───
+      function renderSidebar() {
+        pinnedList.innerHTML = '';
+        collectionsList.innerHTML = '';
+
+        const pinned = collections.filter(c => c.pinned);
+        const unpinned = collections.filter(c => !c.pinned);
+
+        if (pinned.length === 0) {
+          pinnedList.innerHTML = `<p class="text-[10px] text-gray-400 dark:text-zinc-600 px-2 italic">No pinned collections</p>`;
+        } else {
+          pinned.forEach(col => renderColItem(col, pinnedList));
+        }
+
+        unpinned.forEach(col => renderColItem(col, collectionsList));
+      }
+
+      function renderColItem(col, container) {
+        const item = document.createElement('div');
+        const isActive = col.id === activeColId;
+        const count = links.filter(l => l.colId === col.id).length;
+
+        item.className = `group flex items-center justify-between px-2 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+          isActive 
+            ? 'bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400 border-l-3 border-indigo-500 rounded-l-none pl-1.5' 
+            : 'text-gray-600 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-zinc-800/50 hover:text-gray-900 dark:hover:text-zinc-200'
+        }`;
+
+        item.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0 flex-grow" onclick="window.simSelectCollection('${col.id}')">
+            <span class="text-sm select-none">${col.emoji}</span>
+            <span class="truncate pr-1">${col.name}</span>
+          </div>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <span class="text-[9px] text-gray-400 dark:text-zinc-600 group-hover:hidden">${count}</span>
+            <button onclick="window.simTogglePin('${col.id}', event)" class="opacity-0 group-hover:opacity-100 p-0.5 hover:bg-gray-200 dark:hover:bg-zinc-700 rounded text-[10px] text-gray-400 hover:text-indigo-500 transition-all cursor-pointer" title="${col.pinned ? 'Unpin' : 'Pin to top'}">
+              📌
+            </button>
+            <button onclick="window.simDeleteCollection('${col.id}', event)" class="opacity-0 group-hover:opacity-100 p-0.5 hover:bg-red-100 dark:hover:bg-red-950/40 rounded text-[10px] text-gray-400 hover:text-red-500 transition-all cursor-pointer" title="Delete Collection">
+              🗑️
+            </button>
+          </div>
+        `;
+        container.appendChild(item);
+      }
+
+      function renderActiveCollection() {
+        const activeCol = collections.find(c => c.id === activeColId);
+        if (!activeCol) {
+          activeEmoji.textContent = '❓';
+          activeTitle.textContent = 'Unknown';
+          activeCount.textContent = '0';
+          cardsGrid.innerHTML = `
+            <div class="flex flex-col items-center justify-center py-12 text-center">
+              <span class="text-4xl mb-2">🤷</span>
+              <p class="text-xs text-gray-400 font-semibold">Select a collection from the sidebar</p>
+            </div>
+          `;
+          return;
+        }
+
+        activeEmoji.textContent = activeCol.emoji;
+        activeTitle.textContent = activeCol.name;
+
+        // Filter links
+        let filtered = links.filter(l => l.colId === activeCol.id);
+        if (searchVal) {
+          const val = searchVal.toLowerCase();
+          filtered = filtered.filter(l => 
+            l.title.toLowerCase().includes(val) || 
+            l.url.toLowerCase().includes(val) || 
+            l.desc.toLowerCase().includes(val)
+          );
+        }
+
+        activeCount.textContent = filtered.length;
+
+        cardsGrid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          cardsGrid.innerHTML = `
+            <div class="flex flex-col items-center justify-center py-16 text-center select-none">
+              <span class="text-3xl mb-2">📂</span>
+              <p class="text-xs text-gray-400 font-bold">This collection is empty</p>
+              <p class="text-[10px] text-gray-400 mt-1 max-w-xs leading-normal">Add a mock link using the button above or try typing a different search query!</p>
+            </div>
+          `;
+          return;
+        }
+
+        filtered.forEach(link => {
+          const card = document.createElement('div');
+          const isChecked = selectedLinkIds.has(link.id);
+          
+          card.className = `p-3 bg-white dark:bg-zinc-900 border ${
+            isChecked ? 'border-indigo-400 dark:border-indigo-800 bg-indigo-50/5 dark:bg-indigo-950/5' : 'border-gray-200 dark:border-zinc-800/80'
+          } rounded-xl shadow-xs flex items-start gap-3 hover:shadow-sm transition-all group relative`;
+
+          card.innerHTML = `
+            <!-- Drag Handle (Visual Only in simulator) -->
+            <span class="text-gray-300 dark:text-zinc-700 cursor-grab text-xs font-mono select-none pt-0.5" title="Drag to reorder (Workspace V2)">⋮⋮</span>
+
+            <!-- Bulk Checkbox -->
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="window.simToggleCheckbox('${link.id}', this.checked)" class="mt-1 cursor-pointer w-3.5 h-3.5 rounded border-gray-300 dark:border-zinc-700 accent-indigo-600" />
+            
+            <!-- Favicon logo -->
+            <img src="${link.favicon}" class="w-6 h-6 rounded bg-gray-50 p-0.5 object-contain flex-shrink-0 mt-0.5" onerror="this.src='https://yourtool.in/favicon-96x96.png'" />
+
+            <!-- Metadata info -->
+            <div class="flex-grow min-w-0 pr-6">
+              <div class="text-[11px] font-bold text-gray-800 dark:text-zinc-200 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+                <a href="${link.url}" target="_blank" class="hover:underline">${link.title}</a>
+              </div>
+              <div class="text-[9px] text-gray-400 font-mono truncate mt-0.5">${link.url}</div>
+              <div class="text-[10px] text-gray-500 dark:text-zinc-400 leading-snug mt-1 truncate">${link.desc}</div>
+            </div>
+
+            <!-- Delete link button -->
+            <button onclick="window.simDeleteLink('${link.id}', event)" class="opacity-0 group-hover:opacity-100 absolute right-2.5 top-1/2 -translate-y-1/2 p-1 hover:bg-red-50 dark:hover:bg-red-950/40 rounded text-[10px] text-gray-400 hover:text-red-500 cursor-pointer transition-all" title="Delete Link">
+              🗑️
+            </button>
+          `;
+          cardsGrid.appendChild(card);
+        });
+
+        // Update bulk buttons
+        if (selectedLinkIds.size > 0) {
+          btnOpenSelected.classList.remove('hidden');
+          btnOpenSelected.classList.add('flex');
+          selectedCountSpan.textContent = selectedLinkIds.size;
+        } else {
+          btnOpenSelected.classList.add('hidden');
+          btnOpenSelected.classList.remove('flex');
+        }
+      }
+
+      // ─── Actions Exposed to Window for simulator interactions ───
+      window.simSelectCollection = function(colId) {
+        activeColId = colId;
+        selectedLinkIds.clear(); // Clear selections on tab switch
+        renderSidebar();
+        renderActiveCollection();
+      }
+
+      window.simTogglePin = function(colId, e) {
+        if (e) e.stopPropagation();
+        const col = collections.find(c => c.id === colId);
+        if (col) {
+          col.pinned = !col.pinned;
+          showToast(`${col.pinned ? 'Pinned' : 'Unpinned'} "${col.name}"`, 'info');
+          renderSidebar();
+        }
+      }
+
+      window.simDeleteCollection = function(colId, e) {
+        if (e) e.stopPropagation();
+        const col = collections.find(c => c.id === colId);
+        if (!col) return;
+        if (confirm(`Delete mock collection "${col.name}" and all its links?`)) {
+          collections = collections.filter(c => c.id !== colId);
+          links = links.filter(l => l.colId !== colId);
+          if (activeColId === colId) {
+            activeColId = collections[0]?.id || null;
+          }
+          showToast(`Deleted collection "${col.name}"`, 'info');
+          renderSidebar();
+          renderActiveCollection();
+        }
+      }
+
+      window.simDeleteLink = function(linkId, e) {
+        if (e) e.stopPropagation();
+        const link = links.find(l => l.id === linkId);
+        if (link) {
+          links = links.filter(l => l.id !== linkId);
+          selectedLinkIds.delete(linkId);
+          showToast(`Deleted mock link "${link.title}"`, 'info');
+          renderActiveCollection();
+          renderSidebar(); // Update sidebar counts
+        }
+      }
+
+      window.simToggleCheckbox = function(linkId, checked) {
+        if (checked) {
+          selectedLinkIds.add(linkId);
+        } else {
+          selectedLinkIds.delete(linkId);
+        }
+        renderActiveCollection();
+      }
+
+      // ─── Setup Modals ───
+      function openColModal() {
+        modalCol.classList.remove('hidden');
+        inputColName.focus();
+      }
+      function closeColModal() {
+        modalCol.classList.add('hidden');
+        inputColName.value = '';
+      }
+
+      function openLinkModal() {
+        modalLink.classList.remove('hidden');
+        // Populate collections dropdown
+        selectLinkCol.innerHTML = '';
+        collections.forEach(col => {
+          selectLinkCol.innerHTML += `<option value="${col.id}">${col.emoji} ${col.name}</option>`;
+        });
+        selectLinkCol.value = activeColId;
+        inputLinkUrl.focus();
+      }
+      function closeLinkModal() {
+        modalLink.classList.add('hidden');
+        inputLinkUrl.value = '';
+        inputLinkTitle.value = '';
+        inputLinkDesc.value = '';
+      }
+
+      // ─── Event Bindings ───
+      // Open / Close triggers
+      document.getElementById('sim-btn-new-collection').addEventListener('click', openColModal);
+      btnColCancel.addEventListener('click', closeColModal);
+
+      document.getElementById('sim-btn-add-link').addEventListener('click', openLinkModal);
+      btnLinkCancel.addEventListener('click', closeLinkModal);
+
+      // Emoji / color picker selector classes
+      const emojiBtns = document.querySelectorAll('.sim-emoji-btn');
+      emojiBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          emojiBtns.forEach(b => b.classList.remove('bg-indigo-100', 'dark:bg-indigo-900', 'border', 'border-indigo-500'));
+          btn.classList.add('bg-indigo-100', 'dark:bg-indigo-900', 'border', 'border-indigo-500');
+          selectedEmoji = btn.getAttribute('data-emoji');
+        });
+      });
+
+      const colorBtns = document.querySelectorAll('.sim-color-btn');
+      colorBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          colorBtns.forEach(b => b.innerHTML = '<span class="absolute inset-0.5 rounded-full border border-white/35"></span>');
+          btn.innerHTML = '<span class="absolute inset-0.5 rounded-full border-2 border-white flex items-center justify-center text-[8px] text-white">✓</span>';
+          selectedColor = btn.getAttribute('data-color');
+        });
+      });
+
+      // Submit Collection
+      btnColSubmit.addEventListener('click', () => {
+        const name = inputColName.value.trim();
+        if (!name) {
+          alert('Please enter a collection name');
+          return;
+        }
+
+        const newId = `col-${Date.now()}`;
+        collections.push({
+          id: newId,
+          name: name,
+          emoji: selectedEmoji,
+          color: selectedColor,
+          pinned: false
+        });
+
+        showToast(`Created collection "${name}"`, 'success');
+        closeColModal();
+        window.simSelectCollection(newId);
+      });
+
+      // Submit Link
+      btnLinkSubmit.addEventListener('click', () => {
+        let url = inputLinkUrl.value.trim();
+        let title = inputLinkTitle.value.trim();
+        let desc = inputLinkDesc.value.trim();
+        const targetColId = selectLinkCol.value;
+
+        if (!url) {
+          alert('Please enter a URL');
+          return;
+        }
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+          url = 'https://' + url;
+        }
+        if (!title) {
+          try {
+            title = new URL(url).hostname.replace('www.', '');
+          } catch {
+            title = 'Saved Link';
+          }
+        }
+        if (!desc) {
+          desc = 'Custom link added to workspace';
+        }
+
+        const newId = `lnk-${Date.now()}`;
+        links.push({
+          id: newId,
+          colId: targetColId,
+          title: title,
+          url: url,
+          desc: desc,
+          favicon: `https://www.google.com/s2/favicons?sz=64&domain=${url}`
+        });
+
+        showToast(`Added link "${title}"`, 'success');
+        closeLinkModal();
+        window.simSelectCollection(targetColId);
+      });
+
+      // Open Selected Simulator Trigger
+      btnOpenSelected.addEventListener('click', () => {
+        const size = selectedLinkIds.size;
+        showToast(`Opening ${size} selected links in new tabs... (Bypass popup blockers to see them!)`, 'info');
+        selectedLinkIds.clear();
+        renderActiveCollection();
+      });
+
+      // Open All Simulator Trigger
+      document.getElementById('sim-btn-open-all').addEventListener('click', () => {
+        const activeLinks = links.filter(l => l.colId === activeColId);
+        if (activeLinks.length === 0) {
+          showToast('No links in this collection to open', 'info');
+          return;
+        }
+        showToast(`Opening all ${activeLinks.length} links in new tabs...`, 'info');
+      });
+
+      // Search Event Listener
+      searchInput.addEventListener('input', () => {
+        searchVal = searchInput.value.trim();
+        renderActiveCollection();
+      });
+
+      // ─── Keyboard Shortcuts Listener ───
+      document.addEventListener('keydown', (e) => {
+        // Esc - Close Modals
+        if (e.key === 'Escape') {
+          closeColModal();
+          closeLinkModal();
+        }
+
+        // Ctrl + K - Focus Search
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+          // Check if user is working inside the simulator view or general page
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        }
+
+        // Ctrl + N - Open New Collection Modal
+        if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
+          e.preventDefault();
+          openColModal();
+        }
+      });
+
+      // Initial Render
+      renderSidebar();
+      renderActiveCollection();
+
+      // Trigger first buttons default styling
+      if(emojiBtns[0]) emojiBtns[0].click();
+      if(colorBtns[0]) colorBtns[0].click();
+    })();
+  </script>
 </Layout>

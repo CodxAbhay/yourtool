@@ -14,7 +14,7 @@ const { type } = Astro.params;
 const isTool = type === 'tool';
 ---
 
-<Layout title={`Submit ${isTool ? 'Tool' : 'Website'} | yourtool.in`}>
+<Layout title={`Submit ${isTool ? 'Tool' : 'Website'} | yourtool.in`} description={`Submit a ${isTool ? 'software, SaaS, library, or desktop app' : 'useful website, article, or resource'} to our community-curated directory on yourtool.in.`}>
   <div class="mx-auto max-w-3xl px-4 py-24 sm:px-6 lg:px-8">
     <div class="text-center">
       <h1 class="text-3xl font-extrabold tracking-tight text-black dark:text-white sm:text-4xl">
