@@ -11,12 +11,12 @@ const user = session?.user;
     footer { display: none !important; }
     main { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; }
 
-    /* Workspace fills viewport below navbar */
+    /* Workspace fills viewport below floating navbar */
     .workspace-shell {
       flex: 1;
       display: flex;
       overflow: hidden;
-      height: calc(100vh - 64px);
+      height: calc(100vh - 88px);
     }
 
     /* Sidebar */
@@ -31,7 +31,7 @@ const user = session?.user;
     }
     @media (min-width: 1024px) {
       .ws-sidebar {
-        height: calc(100vh - 64px);
+        height: calc(100vh - 88px);
       }
     }
 
@@ -134,8 +134,8 @@ const user = session?.user;
       border-color: #52525b;
     }
     .link-checkbox:checked {
-      background: #6366f1;
-      border-color: #6366f1;
+      background: #006AFF;
+      border-color: #006AFF;
     }
     .link-checkbox:checked::after {
       content: '';
@@ -160,13 +160,13 @@ const user = session?.user;
 
     /* Skeleton loader */
     .skeleton {
-      background: linear-gradient(90deg, #f4f4f5 25%, #e4e4e7 50%, #f4f4f5 75%);
+      background: linear-gradient(90deg, #EBEDFA 25%, #DFE2F7 50%, #EBEDFA 75%);
       background-size: 200% 100%;
       animation: shimmer 1.5s infinite;
-      border-radius: 12px;
+      border-radius: 20px;
     }
     .dark .skeleton {
-      background: linear-gradient(90deg, #27272a 25%, #3f3f46 50%, #27272a 75%);
+      background: linear-gradient(90deg, #181436 25%, #231E4D 50%, #181436 75%);
       background-size: 200% 100%;
     }
     @keyframes shimmer {
@@ -193,22 +193,22 @@ const user = session?.user;
   </style>
 
   <!-- WORKSPACE SHELL -->
-  <div class="workspace-shell bg-gray-50 dark:bg-zinc-950" id="workspace-shell">
+  <div class="workspace-shell" id="workspace-shell">
 
     <!-- MOBILE SIDEBAR BACKDROP -->
-    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm hidden lg:hidden sidebar-backdrop" aria-hidden="true"></div>
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-[#0A0523]/40 dark:bg-black/60 backdrop-blur-sm hidden lg:hidden sidebar-backdrop" aria-hidden="true"></div>
 
     <!-- LEFT SIDEBAR -->
-    <aside id="ws-sidebar" class="ws-sidebar bg-white dark:bg-zinc-900 border-gray-200 dark:border-zinc-800 fixed top-0 left-0 lg:relative z-50 h-full -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
+    <aside id="ws-sidebar" class="ws-sidebar bg-white/90 dark:bg-[#141132]/90 backdrop-blur-md border-[#ABAAB2]/20 dark:border-white/10 fixed top-0 left-0 lg:relative z-50 h-full -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
       <!-- Sidebar Header -->
       <div class="px-5 pt-5 pb-3 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="h-8 w-8 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 flex items-center justify-center">
-            <svg class="h-4 w-4 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        <div class="flex items-center gap-2.5">
+          <div class="h-8 w-8 rounded-xl bg-[#006AFF]/10 flex items-center justify-center">
+            <svg class="h-4 w-4 text-[#006AFF] dark:text-[#2E85FF]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
           </div>
-          <h2 class="text-sm font-bold text-gray-900 dark:text-white">My Workspace</h2>
+          <h2 class="font-display text-sm font-bold text-[#0A0523] dark:text-[#F5F5FC]">My Workspace</h2>
         </div>
-        <button id="close-sidebar-btn" class="lg:hidden p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300">
+        <button id="close-sidebar-btn" class="lg:hidden p-1.5 rounded-lg hover:bg-[#F3F4FD] dark:hover:bg-white/10 text-[#56526E] dark:text-[#A4A1BD]">
           <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
@@ -216,8 +216,8 @@ const user = session?.user;
       <!-- Global Search -->
       <div class="px-4 pb-3">
         <div class="relative">
-          <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input type="text" id="global-search" placeholder="Search all links… (Ctrl+K)" class="w-full rounded-lg border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800 pl-9 pr-3 py-2 text-xs text-gray-700 dark:text-zinc-300 placeholder-gray-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-400" />
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#56526E] dark:text-[#A4A1BD]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input type="text" id="global-search" placeholder="Search all links… (Ctrl+K)" class="toools-input w-full rounded-xl pl-9 pr-3 py-2 text-xs placeholder-[#56526E]/60 dark:placeholder-[#A4A1BD]/60" />
         </div>
       </div>
 
@@ -254,18 +254,18 @@ const user = session?.user;
         </div>
 
         <!-- New Collection Button -->
-        <button id="new-collection-btn" class="w-full mt-2 flex items-center justify-center gap-2 rounded-lg border-2 border-dashed border-gray-200 dark:border-zinc-700 px-3 py-2.5 text-xs font-semibold text-gray-400 dark:text-zinc-500 hover:border-indigo-400 hover:text-indigo-500 dark:hover:border-indigo-500 dark:hover:text-indigo-400 active:scale-95">
+        <button id="new-collection-btn" class="w-full mt-2 flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#ABAAB2]/40 dark:border-white/15 px-3 py-2.5 text-xs font-semibold text-[#56526E] dark:text-[#A4A1BD] hover:border-[#006AFF] hover:text-[#006AFF] dark:hover:border-[#2E85FF] dark:hover:text-[#2E85FF] active:scale-95 cursor-pointer">
           <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
           New Collection
         </button>
 
         <!-- Import / Export Buttons -->
         <div class="flex gap-2 mt-2">
-          <button type="button" id="sidebar-import-btn" class="flex-1 flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 dark:border-zinc-700 px-2 py-2 text-[10px] font-bold text-gray-500 dark:text-zinc-400 hover:bg-gray-50 dark:hover:bg-zinc-800 hover:text-gray-700 dark:hover:text-zinc-350 active:scale-95 uppercase transition-colors">
+          <button type="button" id="sidebar-import-btn" class="flex-1 flex items-center justify-center gap-1.5 rounded-xl border border-[#ABAAB2]/25 dark:border-white/10 px-2 py-2 text-[10px] font-bold text-[#56526E] dark:text-[#A4A1BD] hover:bg-[#F3F4FD] dark:hover:bg-white/5 hover:text-[#0A0523] dark:hover:text-[#F5F5FC] active:scale-95 uppercase transition-colors cursor-pointer">
             <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
             Import
           </button>
-          <button type="button" id="sidebar-export-btn" class="flex-1 flex items-center justify-center gap-1.5 rounded-lg border border-gray-200 dark:border-zinc-700 px-2 py-2 text-[10px] font-bold text-gray-500 dark:text-zinc-400 hover:bg-gray-50 dark:hover:bg-zinc-800 hover:text-gray-700 dark:hover:text-zinc-350 active:scale-95 uppercase transition-colors">
+          <button type="button" id="sidebar-export-btn" class="flex-1 flex items-center justify-center gap-1.5 rounded-xl border border-[#ABAAB2]/25 dark:border-white/10 px-2 py-2 text-[10px] font-bold text-[#56526E] dark:text-[#A4A1BD] hover:bg-[#F3F4FD] dark:hover:bg-white/5 hover:text-[#0A0523] dark:hover:text-[#F5F5FC] active:scale-95 uppercase transition-colors cursor-pointer">
             <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             Export
           </button>
@@ -276,55 +276,55 @@ const user = session?.user;
     <!-- RIGHT MAIN CONTENT -->
     <div class="ws-main flex-1 flex flex-col overflow-y-auto" id="ws-main">
       <!-- Top Bar -->
-      <div class="sticky top-0 z-20 bg-gray-50/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-gray-200/60 dark:border-zinc-800/60">
+      <div class="sticky top-0 z-20 bg-white/75 dark:bg-[#141132]/75 backdrop-blur-md border-b border-[#ABAAB2]/20 dark:border-white/10">
         <div class="flex items-center justify-between px-4 sm:px-6 py-3">
           <div class="flex items-center gap-3 min-w-0">
             <!-- Mobile hamburger -->
-            <button id="open-sidebar-btn" class="lg:hidden p-2 -ml-2 rounded-lg hover:bg-gray-200/60 dark:hover:bg-zinc-800/60 text-gray-500 dark:text-zinc-400">
+            <button id="open-sidebar-btn" class="lg:hidden p-2 -ml-2 rounded-xl hover:bg-[#F3F4FD] dark:hover:bg-white/10 text-[#56526E] dark:text-[#A4A1BD]">
               <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
             <div class="flex items-center gap-2 min-w-0" id="topbar-collection-info">
               <span id="topbar-emoji" class="text-xl">📋</span>
-              <h1 id="topbar-title" class="text-lg font-bold text-gray-900 dark:text-white truncate">All Links</h1>
-              <span id="topbar-count" class="ml-1 text-xs font-medium text-gray-400 dark:text-zinc-500 bg-gray-200/60 dark:bg-zinc-800 rounded-full px-2 py-0.5">0</span>
+              <h1 id="topbar-title" class="font-display text-lg font-bold text-[#0A0523] dark:text-[#F5F5FC] truncate">All Links</h1>
+              <span id="topbar-count" class="ml-1 text-xs font-semibold text-[#56526E] dark:text-[#A4A1BD] bg-[#F3F4FD] dark:bg-white/10 rounded-full px-2.5 py-0.5">0</span>
             </div>
           </div>
 
           <div class="flex items-center gap-2">
             <!-- View toggles group -->
-            <div id="view-toggles-container" class="hidden sm:flex items-center border border-gray-200 dark:border-zinc-800 rounded-lg p-0.5 bg-gray-100/50 dark:bg-zinc-900 flex-shrink-0">
-              <button type="button" data-view-type="grid" class="p-1 rounded-md text-gray-400 hover:text-gray-900 transition-colors" title="Grid View">
+            <div id="view-toggles-container" class="hidden sm:flex items-center border border-[#ABAAB2]/25 dark:border-white/10 rounded-full p-0.5 bg-[#F3F4FD]/80 dark:bg-white/5 flex-shrink-0">
+              <button type="button" data-view-type="grid" class="p-1.5 rounded-full text-[#56526E] hover:text-[#0A0523] transition-colors cursor-pointer" title="Grid View">
                 <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
               </button>
-              <button type="button" data-view-type="list" class="p-1 rounded-md text-gray-400 hover:text-gray-900 transition-colors" title="Compact List View">
+              <button type="button" data-view-type="list" class="p-1.5 rounded-full text-[#56526E] hover:text-[#0A0523] transition-colors cursor-pointer" title="Compact List View">
                 <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/></svg>
               </button>
-              <button type="button" data-view-type="masonry" class="p-1 rounded-md text-gray-400 hover:text-gray-900 transition-colors" title="Masonry View">
+              <button type="button" data-view-type="masonry" class="p-1.5 rounded-full text-[#56526E] hover:text-[#0A0523] transition-colors cursor-pointer" title="Masonry View">
                 <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 5a1 1 0 011-1h3a1 1 0 011 1v12a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h3a1 1 0 011 1v6a1 1 0 01-1 1h-3a1 1 0 01-1-1V5z"/></svg>
               </button>
             </div>
 
             <!-- Share collection -->
-            <button id="share-collection-btn" class="hidden items-center gap-1 sm:gap-1.5 rounded-lg border border-gray-200 dark:border-zinc-700 px-2 sm:px-3 py-1.5 text-xs font-semibold text-gray-650 dark:text-zinc-350 hover:bg-gray-100 dark:hover:bg-zinc-800 active:scale-95 transition-all">
+            <button id="share-collection-btn" class="hidden items-center gap-1 sm:gap-1.5 rounded-full border border-[#ABAAB2]/25 dark:border-white/10 bg-white dark:bg-white/5 px-3 py-1.5 text-xs font-semibold text-[#0A0523] dark:text-[#F5F5FC] hover:bg-[#F3F4FD] dark:hover:bg-white/10 active:scale-95 transition-all cursor-pointer">
               <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 10.742l4.757 2.227M14 8.5a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zM8.684 13.258l4.757-2.227M14 15.5a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/></svg>
               <span class="hidden sm:inline">Share</span>
             </button>
 
             <!-- Open Selected (hidden by default) -->
-            <button id="open-selected-btn" class="hidden items-center gap-1 sm:gap-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 px-2 sm:px-3 py-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-950/60 active:scale-95">
+            <button id="open-selected-btn" class="hidden items-center gap-1 sm:gap-1.5 rounded-full bg-[#006AFF]/10 border border-[#006AFF]/25 px-3 py-1.5 text-xs font-bold text-[#006AFF] dark:text-[#2E85FF] hover:bg-[#006AFF]/20 active:scale-95 cursor-pointer">
               <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               <span class="hidden sm:inline">Open </span><span id="selected-count-text">0</span><span class="hidden sm:inline"> Selected</span>
             </button>
 
             <!-- Open All -->
-            <button id="open-all-btn" class="hidden items-center gap-1 sm:gap-1.5 rounded-lg border border-gray-200 dark:border-zinc-700 px-2 sm:px-3 py-1.5 text-xs font-semibold text-gray-650 dark:text-zinc-350 hover:bg-gray-100 dark:hover:bg-zinc-800 active:scale-95">
+            <button id="open-all-btn" class="hidden items-center gap-1 sm:gap-1.5 rounded-full border border-[#ABAAB2]/25 dark:border-white/10 bg-white dark:bg-white/5 px-3 py-1.5 text-xs font-semibold text-[#0A0523] dark:text-[#F5F5FC] hover:bg-[#F3F4FD] dark:hover:bg-white/10 active:scale-95 cursor-pointer">
               <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               <span class="hidden sm:inline">Open All</span>
               <span class="sm:hidden">All</span>
             </button>
 
             <!-- Add Link -->
-            <button id="add-link-btn" class="flex items-center gap-1 sm:gap-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 px-2 sm:px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:shadow active:scale-95">
+            <button id="add-link-btn" class="toools-pill-btn flex items-center gap-1 sm:gap-1.5 px-3.5 py-1.5 text-xs cursor-pointer">
               <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
               <span class="hidden sm:inline">Add Link</span>
               <span class="sm:hidden">Add</span>
@@ -337,22 +337,22 @@ const user = session?.user;
       <div class="flex-1 px-4 sm:px-6 py-6" id="content-area">
         <!-- Welcome screen (initial state) -->
         <div id="welcome-screen" class="flex flex-col items-center justify-center h-full min-h-[60vh]">
-          <div class="text-center max-w-md">
-            <div class="text-6xl mb-6">🚀</div>
-            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Welcome to your Workspace</h2>
-            <p class="text-sm text-gray-500 dark:text-zinc-400 mb-8 leading-relaxed">
+          <div class="toools-card p-8 sm:p-12 text-center max-w-md">
+            <div class="text-5xl mb-5">🚀</div>
+            <h2 class="font-display text-2xl font-extrabold text-[#0A0523] dark:text-[#F5F5FC] mb-3">Welcome to your Workspace</h2>
+            <p class="text-sm text-[#56526E] dark:text-[#A4A1BD] mb-7 leading-relaxed">
               Organize your links into collections, just like browser tab groups. Create a collection to get started, or click "Add Link" to save your first resource.
             </p>
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <button id="welcome-new-collection" class="flex items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:shadow-lg active:scale-95">
+              <button id="welcome-new-collection" class="toools-pill-btn flex items-center gap-2 px-5 py-2.5 text-sm cursor-pointer">
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
                 Create Collection
               </button>
-              <button id="welcome-add-link" class="flex items-center gap-2 rounded-xl border border-gray-300 dark:border-zinc-700 px-5 py-2.5 text-sm font-semibold text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-800 active:scale-95">
+              <button id="welcome-add-link" class="toools-surface-btn flex items-center gap-2 px-5 py-2.5 text-sm cursor-pointer">
                 Add a Link
               </button>
             </div>
-            <p class="mt-6 text-xs text-gray-400 dark:text-zinc-600">
+            <p class="mt-6 text-xs text-[#56526E] dark:text-[#A4A1BD]">
               {user ? '✓ Synced to your account' : '💡 Guest mode — data saved locally'}
             </p>
           </div>
@@ -364,11 +364,11 @@ const user = session?.user;
 
         <!-- Empty collection state -->
         <div id="empty-collection" class="hidden flex flex-col items-center justify-center min-h-[50vh]">
-          <div class="text-center max-w-sm">
+          <div class="toools-card p-8 sm:p-10 text-center max-w-sm">
             <div class="text-5xl mb-5">📭</div>
-            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">No links yet</h3>
-            <p class="text-sm text-gray-500 dark:text-zinc-400 mb-6">Add your first link to this collection to get started.</p>
-            <button id="empty-add-link-btn" class="flex items-center gap-2 mx-auto rounded-xl bg-indigo-600 hover:bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md active:scale-95">
+            <h3 class="font-display text-lg font-bold text-[#0A0523] dark:text-[#F5F5FC] mb-2">No links yet</h3>
+            <p class="text-sm text-[#56526E] dark:text-[#A4A1BD] mb-6">Add your first link to this collection to get started.</p>
+            <button id="empty-add-link-btn" class="toools-pill-btn flex items-center gap-2 mx-auto px-5 py-2.5 text-sm cursor-pointer">
               <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
               Add Link
             </button>
@@ -396,7 +396,7 @@ const user = session?.user;
   </div>
 
   <!-- COLLECTION CONTEXT MENU -->
-  <div id="ctx-menu" class="ctx-menu hidden fixed z-[80] w-44 rounded-xl border border-gray-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 shadow-xl py-1.5 text-xs font-medium">
+  <div id="ctx-menu" class="ctx-menu hidden fixed z-[80] w-44 toools-card rounded-2xl! py-1.5 text-xs font-medium">
     <button data-action="edit" class="w-full flex items-center gap-2.5 px-3 py-2 text-gray-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-zinc-700 rounded-lg mx-1" style="width:calc(100% - 8px)">
       <svg class="h-3.5 w-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
       Edit Collection
@@ -413,8 +413,8 @@ const user = session?.user;
   </div>
 
   <!-- ADD/EDIT LINK MODAL -->
-  <div id="link-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-    <div class="modal-content w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-zinc-900 shadow-2xl border border-gray-200 dark:border-zinc-700">
+  <div id="link-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-[#0A0523]/40 dark:bg-black/60 backdrop-blur-md p-4">
+    <div class="modal-content w-full max-w-lg max-h-[90vh] overflow-y-auto toools-card">
       <div class="flex items-center justify-between px-6 pt-6 pb-2">
         <h2 id="link-modal-title" class="text-lg font-bold text-gray-900 dark:text-white">Add Link</h2>
         <button id="close-link-modal" class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300">
@@ -456,7 +456,7 @@ const user = session?.user;
           </select>
         </div>
 
-        <button type="submit" id="link-save-btn" class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 py-2.5 text-sm font-bold text-white shadow-md hover:shadow-lg active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed">
+        <button type="submit" id="link-save-btn" class="toools-pill-btn w-full py-3 text-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
           Save Link
         </button>
       </form>
@@ -464,8 +464,8 @@ const user = session?.user;
   </div>
 
   <!-- CREATE/EDIT COLLECTION MODAL -->
-  <div id="collection-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-    <div class="modal-content w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-zinc-900 shadow-2xl border border-gray-200 dark:border-zinc-700">
+  <div id="collection-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-[#0A0523]/40 dark:bg-black/60 backdrop-blur-md p-4">
+    <div class="modal-content w-full max-w-md max-h-[90vh] overflow-y-auto toools-card">
       <div class="flex items-center justify-between px-6 pt-6 pb-2">
         <h2 id="collection-modal-title" class="text-lg font-bold text-gray-900 dark:text-white">New Collection</h2>
         <button id="close-collection-modal" class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300">
@@ -497,7 +497,7 @@ const user = session?.user;
           <input type="hidden" id="col-color" value="#6366f1" />
         </div>
 
-        <button type="submit" id="col-save-btn" class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 py-2.5 text-sm font-bold text-white shadow-md hover:shadow-lg active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed">
+        <button type="submit" id="col-save-btn" class="toools-pill-btn w-full py-3 text-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
           Create Collection
         </button>
       </form>
@@ -505,8 +505,8 @@ const user = session?.user;
   </div>
 
   <!-- POPUP BLOCKER WARNING MODAL -->
-  <div id="popup-blocker-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-fadeOverlay">
-    <div class="modal-content w-full max-w-lg max-h-[90vh] flex flex-col rounded-2xl bg-white dark:bg-zinc-900 shadow-2xl border border-gray-200 dark:border-zinc-700 overflow-hidden">
+  <div id="popup-blocker-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-[#0A0523]/40 dark:bg-black/60 backdrop-blur-md p-4 animate-fadeOverlay">
+    <div class="modal-content w-full max-w-lg max-h-[90vh] flex flex-col toools-card overflow-hidden">
       <!-- Header -->
       <div class="flex items-center justify-between px-6 pt-6 pb-4 border-b border-gray-100 dark:border-zinc-800">
         <div class="flex items-center gap-3">
@@ -623,8 +623,8 @@ const user = session?.user;
   </div>
 
   <!-- IMPORT BOOKMARKS MODAL -->
-  <div id="import-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-    <div class="modal-content w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-zinc-900 shadow-2xl border border-gray-200 dark:border-zinc-700">
+  <div id="import-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-[#0A0523]/40 dark:bg-black/60 backdrop-blur-md p-4">
+    <div class="modal-content w-full max-w-md max-h-[90vh] overflow-y-auto toools-card">
       <div class="flex items-center justify-between px-6 pt-6 pb-2">
         <h2 class="text-lg font-bold text-gray-900 dark:text-white">Import Bookmarks</h2>
         <button id="close-import-modal" class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300">
@@ -652,7 +652,7 @@ const user = session?.user;
             <span id="import-preview-links" class="font-bold text-gray-800 dark:text-white">0</span>
           </div>
         </div>
-        <button id="import-confirm-btn" disabled class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 py-2.5 text-sm font-bold text-white shadow-md active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed">
+        <button id="import-confirm-btn" disabled class="toools-pill-btn w-full py-3 text-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
           Import to Workspace
         </button>
       </div>
@@ -660,8 +660,8 @@ const user = session?.user;
   </div>
 
   <!-- EXPORT BOOKMARKS MODAL -->
-  <div id="export-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-    <div class="modal-content w-full max-w-sm rounded-2xl bg-white dark:bg-zinc-900 shadow-2xl border border-gray-200 dark:border-zinc-700">
+  <div id="export-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-[#0A0523]/40 dark:bg-black/60 backdrop-blur-md p-4">
+    <div class="modal-content w-full max-w-sm toools-card">
       <div class="flex items-center justify-between px-6 pt-6 pb-2">
         <h2 class="text-lg font-bold text-gray-900 dark:text-white">Export Workspace</h2>
         <button id="close-export-modal" class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300">
@@ -697,25 +697,28 @@ const user = session?.user;
   </div>
 
   <!-- SHARE COLLECTION MODAL -->
-  <div id="share-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-    <div class="modal-content w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-zinc-900 shadow-2xl border border-gray-200 dark:border-zinc-700">
+  <div id="share-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-[#0A0523]/40 dark:bg-black/60 backdrop-blur-md p-4">
+    <div class="modal-content w-full max-w-md max-h-[90vh] overflow-y-auto toools-card">
       <div class="flex items-center justify-between px-6 pt-6 pb-2">
-        <h2 class="text-lg font-bold text-gray-900 dark:text-white">Share Collection</h2>
-        <button id="close-share-modal" class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-400 hover:text-gray-600 dark:hover:text-zinc-300">
+        <h2 class="text-lg font-bold text-[#0A0523] dark:text-[#F5F5FC]">Share Collection</h2>
+        <button id="close-share-modal" class="p-1.5 rounded-lg hover:bg-[#F3F4FD] dark:hover:bg-white/10 text-[#56526E] dark:text-[#A4A1BD]">
           <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="p-6 space-y-6">
         <!-- Part 1: URL Share (Universal) -->
         <div class="space-y-2">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-zinc-500">Copy Shareable Import Link</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#56526E] dark:text-[#A4A1BD]">Copy Shareable Import Link</h3>
           <div class="flex gap-2">
-            <input type="text" id="share-link-input" readonly class="flex-1 rounded-lg border border-gray-200 dark:border-zinc-700 bg-gray-50 dark:bg-zinc-800 px-3 py-2 text-xs text-gray-600 dark:text-zinc-400 focus:outline-none" />
-            <button id="share-link-copy-btn" class="rounded-lg bg-indigo-600 text-white px-3 py-2 text-xs font-bold hover:bg-indigo-700 active:scale-95 transition-all">Copy</button>
+            <input type="text" id="share-link-input" readonly class="toools-input flex-1 px-3 py-2 text-xs focus:outline-none" />
+            <button id="share-link-copy-btn" class="toools-pill-btn px-4 py-2 text-xs cursor-pointer">Copy</button>
           </div>
-          <p class="text-[10px] text-gray-400 dark:text-zinc-500 leading-relaxed">
+          <p class="text-[10px] text-[#56526E] dark:text-[#A4A1BD] leading-relaxed">
             Anyone with this link can instantly import a copy of this collection and its links to their own workspace.
-               <div class="border-t border-gray-100 dark:border-zinc-800"></div>
+          </p>
+        </div>
+
+        <div class="border-t border-[#ABAAB2]/20 dark:border-white/10"></div>
 
         <!-- Part 2: Real-time Database Collaboration -->
         <div id="db-collab-section" class="space-y-4">
@@ -757,8 +760,8 @@ const user = session?.user;
   </div>
 
   <!-- IMPORT SHARED PREVIEW MODAL -->
-  <div id="import-shared-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-    <div class="modal-content w-full max-w-md rounded-2xl bg-white dark:bg-zinc-900 shadow-2xl border border-gray-200 dark:border-zinc-700 overflow-hidden">
+  <div id="import-shared-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-[#0A0523]/40 dark:bg-black/60 backdrop-blur-md p-4">
+    <div class="modal-content w-full max-w-md toools-card overflow-hidden">
       <!-- Header with color strip -->
       <div id="import-shared-color-strip" class="h-3 w-full bg-indigo-500"></div>
       <div class="flex items-center justify-between px-6 pt-6 pb-2">
@@ -787,7 +790,7 @@ const user = session?.user;
         <div id="import-shared-links-preview" class="max-h-[160px] overflow-y-auto space-y-1.5 pr-1 text-xs">
           <!-- Small scrollable list of links -->
         </div>
-        <button id="import-shared-confirm-btn" class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-700 py-2.5 text-sm font-bold text-white shadow-md active:scale-[0.98]">
+        <button id="import-shared-confirm-btn" class="toools-pill-btn w-full py-3 text-sm cursor-pointer">
           Add to My Workspace
         </button>
       </div>
@@ -1664,9 +1667,9 @@ const user = session?.user;
       document.querySelectorAll('[data-view-type]').forEach(btn => {
         const type = btn.getAttribute('data-view-type');
         if (type === currentView) {
-          btn.className = 'p-1 rounded-md bg-white dark:bg-zinc-800 text-indigo-650 dark:text-indigo-400 shadow-sm border border-gray-250/50 dark:border-zinc-700/50 scale-105 transition-all';
+          btn.className = 'p-1.5 rounded-full bg-white dark:bg-[#141132] text-[#006AFF] dark:text-[#2E85FF] shadow-sm transition-all cursor-pointer';
         } else {
-          btn.className = 'p-1 rounded-md text-gray-400 hover:text-gray-900 dark:text-zinc-500 dark:hover:text-white transition-all';
+          btn.className = 'p-1.5 rounded-full text-[#56526E] hover:text-[#0A0523] dark:text-[#A4A1BD] dark:hover:text-[#F5F5FC] transition-all cursor-pointer';
         }
       });
     }
@@ -1751,31 +1754,31 @@ const user = session?.user;
       const isChecked = selectedLinkIds.has(id);
 
       if (currentView === 'list') {
-        return `<div data-link-id="${escapeHtml(id)}" class="link-card group relative rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-4 py-3 hover:border-indigo-500/30 dark:hover:border-indigo-500/30 hover:shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all cursor-pointer select-none">
+        return `<div data-link-id="${escapeHtml(id)}" class="link-card toools-card-secondary toools-card-hover group relative rounded-2xl px-4 py-3 cursor-pointer select-none">
           <div class="flex items-center justify-between gap-4">
             <div class="flex items-center gap-3 min-w-0 flex-1">
               <input type="checkbox" data-check-id="${escapeHtml(id)}" class="link-checkbox flex-shrink-0" ${isChecked ? 'checked' : ''} />
               
-              <div class="h-8 w-8 rounded-lg bg-gray-50 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0 border border-gray-100 dark:border-zinc-700/50 overflow-hidden">
-                <img src="${escapeHtml(favicon)}" class="h-4.5 w-4.5 rounded" alt="" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<svg class=\\'h-4 w-4 text-gray-400\\' fill=\\'none\\' viewBox=\\'0 0 24 24\\' stroke=\\'currentColor\\'><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' stroke-width=\\'2\\' d=\\'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101\\'/></svg>'" />
+              <div class="h-8 w-8 rounded-xl bg-[#F3F4FD] dark:bg-white/5 flex items-center justify-center flex-shrink-0 overflow-hidden">
+                <img src="${escapeHtml(favicon)}" class="h-4.5 w-4.5 rounded" alt="" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<svg class=\\'h-4 w-4 text-[#56526E]\\' fill=\\'none\\' viewBox=\\'0 0 24 24\\' stroke=\\'currentColor\\'><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' stroke-width=\\'2\\' d=\\'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101\\'/></svg>'" />
               </div>
               
               <div class="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-                <h3 class="text-sm font-semibold text-gray-900 dark:text-white truncate max-w-[240px]" title="${escapeHtml(link.title || '')}">${escapeHtml(link.title || 'Untitled')}</h3>
-                <span class="text-[10px] font-mono text-gray-450 dark:text-zinc-550 truncate hidden md:inline shrink-0">${escapeHtml(hostname)}</span>
-                <p class="text-xs text-gray-500 dark:text-zinc-400 truncate flex-1 hidden sm:inline-block">${escapeHtml(link.description || 'No description')}</p>
+                <h3 class="text-sm font-bold text-[#0A0523] dark:text-[#F5F5FC] truncate max-w-[240px]" title="${escapeHtml(link.title || '')}">${escapeHtml(link.title || 'Untitled')}</h3>
+                <span class="text-[11px] font-mono text-[#56526E] dark:text-[#A4A1BD] truncate hidden md:inline shrink-0">${escapeHtml(hostname)}</span>
+                <p class="text-xs text-[#56526E] dark:text-[#A4A1BD] truncate flex-1 hidden sm:inline-block">${escapeHtml(link.description || 'No description')}</p>
               </div>
             </div>
             
             <div class="flex items-center gap-2">
-              <div class="card-drag-handle opacity-100 md:opacity-0 md:group-hover:opacity-100 p-1 rounded text-gray-300 dark:text-zinc-650 hover:text-gray-500 dark:hover:text-zinc-400 transition-opacity">
+              <div class="card-drag-handle opacity-100 md:opacity-0 md:group-hover:opacity-100 p-1 rounded text-[#ABAAB2] hover:text-[#0A0523] dark:hover:text-[#F5F5FC] transition-opacity">
                 <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M7 2a2 2 0 10.001 4.001A2 2 0 007 2zm0 6a2 2 0 10.001 4.001A2 2 0 007 8zm0 6a2 2 0 10.001 4.001A2 2 0 007 14zm6-8a2 2 0 10-.001-4.001A2 2 0 0013 6zm0 2a2 2 0 10.001 4.001A2 2 0 0013 8zm0 6a2 2 0 10.001 4.001A2 2 0 0013 14z"/></svg>
               </div>
               <div class="flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-                <button data-edit-link="${escapeHtml(id)}" class="p-1.5 rounded-lg hover:bg-gray-150 dark:hover:bg-zinc-800 text-gray-400 hover:text-indigo-500" title="Edit">
+                <button data-edit-link="${escapeHtml(id)}" class="p-1.5 rounded-lg hover:bg-[#F3F4FD] dark:hover:bg-white/10 text-[#56526E] hover:text-[#006AFF]" title="Edit">
                   <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                 </button>
-                <button data-delete-link="${escapeHtml(id)}" class="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 text-gray-400 hover:text-red-500" title="Delete">
+                <button data-delete-link="${escapeHtml(id)}" class="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 text-[#56526E] hover:text-red-500" title="Delete">
                   <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>
               </div>
@@ -1786,26 +1789,26 @@ const user = session?.user;
 
       // Grid or Masonry (Masonry adds mb-4 break-inside-avoid class)
       const masonryClass = currentView === 'masonry' ? 'masonry-item break-inside-avoid mb-4' : '';
-      return `<div data-link-id="${escapeHtml(id)}" class="link-card group relative rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 hover:shadow-lg hover:shadow-gray-200/50 dark:hover:shadow-zinc-900/50 hover:-translate-y-0.5 cursor-pointer select-none ${masonryClass}" style="transition: box-shadow 0.2s, transform 0.2s; ${currentView === 'masonry' ? 'display: inline-block; width: 100%;' : ''}">
-        <div class="card-drag-handle absolute top-2 right-2 opacity-100 md:opacity-0 cursor-grab active:cursor-grabbing p-1 rounded text-gray-300 dark:text-zinc-650 hover:text-gray-500 dark:hover:text-zinc-400 z-10">
+      return `<div data-link-id="${escapeHtml(id)}" class="link-card toools-card-secondary toools-card-hover group relative rounded-[20px] p-5 cursor-pointer select-none ${masonryClass}" style="${currentView === 'masonry' ? 'display: inline-block; width: 100%;' : ''}">
+        <div class="card-drag-handle absolute top-2.5 right-2.5 opacity-100 md:opacity-0 cursor-grab active:cursor-grabbing p-1 rounded text-[#ABAAB2] hover:text-[#0A0523] dark:hover:text-[#F5F5FC] z-10">
           <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M7 2a2 2 0 10.001 4.001A2 2 0 007 2zm0 6a2 2 0 10.001 4.001A2 2 0 007 8zm0 6a2 2 0 10.001 4.001A2 2 0 007 14zm6-8a2 2 0 10-.001-4.001A2 2 0 0013 6zm0 2a2 2 0 10.001 4.001A2 2 0 0013 8zm0 6a2 2 0 10.001 4.001A2 2 0 0013 14z"/></svg>
         </div>
         <div class="flex items-start gap-3">
           <input type="checkbox" data-check-id="${escapeHtml(id)}" class="link-checkbox mt-0.5 flex-shrink-0" ${isChecked ? 'checked' : ''} />
-          <div class="h-9 w-9 rounded-lg bg-gray-50 dark:bg-zinc-800 flex items-center justify-center flex-shrink-0 border border-gray-100 dark:border-zinc-700 overflow-hidden">
-            <img src="${escapeHtml(favicon)}" class="h-5 w-5 rounded" alt="" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<svg class=\\'h-4 w-4 text-gray-400\\' fill=\\'none\\' viewBox=\\'0 0 24 24\\' stroke=\\'currentColor\\'><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' stroke-width=\\'2\\' d=\\'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101\\'/></svg>'" />
+          <div class="h-10 w-10 rounded-xl bg-[#F3F4FD] dark:bg-white/5 flex items-center justify-center flex-shrink-0 overflow-hidden">
+            <img src="${escapeHtml(favicon)}" class="h-5 w-5 rounded" alt="" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<svg class=\\'h-4 w-4 text-[#56526E]\\' fill=\\'none\\' viewBox=\\'0 0 24 24\\' stroke=\\'currentColor\\'><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' stroke-width=\\'2\\' d=\\'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101\\'/></svg>'" />
           </div>
           <div class="flex-1 min-w-0">
-            <h3 class="text-sm font-semibold text-gray-900 dark:text-white truncate" title="${escapeHtml(link.title || '')}">${escapeHtml(link.title || 'Untitled')}</h3>
-            <p class="text-xs text-gray-500 dark:text-zinc-400 line-clamp-2 mt-0.5 leading-relaxed">${escapeHtml(link.description || 'No description')}</p>
-            <span class="text-[11px] text-gray-400 dark:text-zinc-500 mt-1 block truncate">${escapeHtml(hostname)}</span>
+            <h3 class="text-sm font-bold text-[#0A0523] dark:text-[#F5F5FC] truncate group-hover:text-[#006AFF] dark:group-hover:text-[#2E85FF] transition-colors" title="${escapeHtml(link.title || '')}">${escapeHtml(link.title || 'Untitled')}</h3>
+            <p class="text-xs text-[#56526E] dark:text-[#A4A1BD] line-clamp-2 mt-1 leading-relaxed">${escapeHtml(link.description || 'No description')}</p>
+            <span class="text-[11px] text-[#56526E]/80 dark:text-[#A4A1BD]/80 mt-2 block truncate">${escapeHtml(hostname)}</span>
           </div>
         </div>
         <div class="absolute bottom-3 right-3 flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100" style="transition: opacity 0.15s;">
-          <button data-edit-link="${escapeHtml(id)}" class="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-800 text-gray-400 hover:text-indigo-500" title="Edit">
+          <button data-edit-link="${escapeHtml(id)}" class="p-1.5 rounded-lg hover:bg-[#F3F4FD] dark:hover:bg-white/10 text-[#56526E] hover:text-[#006AFF]" title="Edit">
             <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
           </button>
-          <button data-delete-link="${escapeHtml(id)}" class="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 text-gray-400 hover:text-red-500" title="Delete">
+          <button data-delete-link="${escapeHtml(id)}" class="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 text-[#56526E] hover:text-red-500" title="Delete">
             <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
           </button>
         </div>

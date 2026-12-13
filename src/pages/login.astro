@@ -3,90 +3,90 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Authentication | yourtool.in" description="Sign in or sign up to yourtool.in to access your personal link toolkit, customize your workspace, and sync your collections.">
-  <div class="mx-auto max-w-md px-4 py-24 sm:px-6 lg:px-8">
-    <div class="rounded-2xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm overflow-hidden">
+  <div class="mx-auto max-w-md px-4 py-16 sm:py-24 sm:px-6 lg:px-8">
+    <div class="toools-card overflow-hidden">
       <!-- Tabs -->
-      <div class="flex border-b border-gray-100 dark:border-zinc-800">
-        <button id="tab-login" class="flex-1 py-4 text-sm font-semibold border-b-2 border-black dark:border-white text-black dark:text-white transition-all">
+      <div class="flex border-b border-[#ABAAB2]/20 dark:border-white/10">
+        <button id="tab-login" class="flex-1 py-4 text-sm font-bold border-b-2 border-[#006AFF] dark:border-[#2E85FF] text-[#0A0523] dark:text-[#F5F5FC] transition-all cursor-pointer">
           Sign In
         </button>
-        <button id="tab-signup" class="flex-1 py-4 text-sm font-semibold border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:text-zinc-400 dark:hover:text-zinc-200 transition-all">
+        <button id="tab-signup" class="flex-1 py-4 text-sm font-bold border-b-2 border-transparent text-[#56526E] hover:text-[#0A0523] dark:text-[#A4A1BD] dark:hover:text-[#F5F5FC] transition-all cursor-pointer">
           Sign Up
         </button>
       </div>
 
-      <div class="p-8">
+      <div class="p-7 sm:p-9">
         <div class="text-center mb-8">
-          <h1 id="auth-title" class="text-2xl font-bold text-black dark:text-white">Welcome back</h1>
-          <p id="auth-subtitle" class="mt-2 text-sm text-gray-600 dark:text-zinc-400">Sign in to your personal toolkit.</p>
+          <h1 id="auth-title" class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0523] dark:text-[#F5F5FC]">Welcome back</h1>
+          <p id="auth-subtitle" class="mt-2 text-sm text-[#56526E] dark:text-[#A4A1BD]">Sign in to your personal toolkit.</p>
         </div>
 
         <form id="auth-form" class="space-y-4">
           <div id="name-field" class="hidden">
-            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-zinc-300">Full Name</label>
+            <label for="name" class="block text-xs font-bold uppercase tracking-wider text-[#160D3D] dark:text-[#E2E0F5]">Full Name</label>
             <input 
               type="text" 
               name="name" 
               id="name" 
               placeholder="John Doe"
-              class="mt-1 block w-full rounded-md border-gray-300 dark:border-zinc-800 bg-white dark:bg-zinc-800 text-sm focus:border-black dark:focus:border-white focus:ring-black dark:focus:ring-white px-4 py-2 border" 
+              class="toools-input mt-1.5 block w-full text-sm px-4 py-3" 
             />
           </div>
           <div>
-            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-zinc-300">Email address</label>
+            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-[#160D3D] dark:text-[#E2E0F5]">Email address</label>
             <input 
               type="email" 
               name="email" 
               id="email" 
               placeholder="name@example.com"
               required 
-              class="mt-1 block w-full rounded-md border-gray-300 dark:border-zinc-800 bg-white dark:bg-zinc-800 text-sm focus:border-black dark:focus:border-white focus:ring-black dark:focus:ring-white px-4 py-2 border" 
+              class="toools-input mt-1.5 block w-full text-sm px-4 py-3" 
             />
           </div>
           <div>
-            <label for="password" class="block text-sm font-medium text-gray-700 dark:text-zinc-300">Password</label>
+            <label for="password" class="block text-xs font-bold uppercase tracking-wider text-[#160D3D] dark:text-[#E2E0F5]">Password</label>
             <input 
               type="password" 
               name="password" 
               id="password" 
               placeholder="••••••••"
               required
-              class="mt-1 block w-full rounded-md border-gray-300 dark:border-zinc-800 bg-white dark:bg-zinc-800 text-sm focus:border-black dark:focus:border-white focus:ring-black dark:focus:ring-white px-4 py-2 border" 
+              class="toools-input mt-1.5 block w-full text-sm px-4 py-3" 
             />
           </div>
           
           <button 
             type="submit" 
             id="submit-btn"
-            class="w-full rounded-md bg-black dark:bg-white px-4 py-3 text-sm font-semibold text-white dark:text-black shadow-sm hover:bg-gray-800 dark:hover:bg-zinc-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-2"
+            class="toools-pill-btn w-full px-5 py-3.5 text-sm disabled:opacity-50 disabled:cursor-not-allowed mt-2 cursor-pointer"
           >
             Sign In
           </button>
         </form>
 
         <div id="magic-link-section" class="mt-6 text-center">
-          <div class="relative mb-6">
+          <div class="relative mb-5">
             <div class="absolute inset-0 flex items-center" aria-hidden="true">
-              <div class="w-full border-t border-gray-100 dark:border-zinc-800"></div>
+              <div class="w-full border-t border-[#ABAAB2]/20 dark:border-white/10"></div>
             </div>
-            <div class="relative flex justify-center text-sm">
-              <span class="bg-white dark:bg-zinc-900 px-2 text-gray-500 dark:text-zinc-500">Or continue with</span>
+            <div class="relative flex justify-center text-xs font-medium">
+              <span class="bg-white dark:bg-[#141132] px-3 text-[#56526E] dark:text-[#A4A1BD]">Or continue with</span>
             </div>
           </div>
           
           <button 
             type="button" 
             id="magic-link-btn"
-            class="text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-500 dark:hover:text-blue-300 transition-colors"
+            class="text-sm font-bold text-[#006AFF] dark:text-[#2E85FF] hover:underline underline-offset-4 transition-colors cursor-pointer"
           >
             Send a magic link to your email
           </button>
         </div>
 
-        <div id="auth-message" class="hidden mt-6 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 p-4 text-center text-emerald-700 dark:text-emerald-400 text-sm border border-emerald-100 dark:border-emerald-800">
+        <div id="auth-message" class="hidden mt-6 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 p-4 text-center text-emerald-700 dark:text-emerald-400 text-sm border border-emerald-100 dark:border-emerald-800">
         </div>
 
-        <div id="error-message" class="hidden mt-6 rounded-lg bg-red-50 dark:bg-red-900/30 p-4 text-center text-red-700 dark:text-red-400 text-sm border border-red-100 dark:border-red-800">
+        <div id="error-message" class="hidden mt-6 rounded-2xl bg-red-50 dark:bg-red-900/30 p-4 text-center text-red-700 dark:text-red-400 text-sm border border-red-100 dark:border-red-800">
         </div>
       </div>
     </div>
@@ -123,11 +123,11 @@ import Layout from '../layouts/Layout.astro';
 
     function updateUI() {
       if (isLogin) {
-        tabLogin.classList.add('border-black', 'dark:border-white', 'text-black', 'dark:text-white');
-        tabLogin.classList.remove('border-transparent', 'text-gray-500', 'dark:text-zinc-400');
+        tabLogin.classList.add('border-[#006AFF]', 'dark:border-[#2E85FF]', 'text-[#0A0523]', 'dark:text-[#F5F5FC]');
+        tabLogin.classList.remove('border-transparent', 'text-[#56526E]', 'dark:text-[#A4A1BD]');
         
-        tabSignup.classList.remove('border-black', 'dark:border-white', 'text-black', 'dark:text-white');
-        tabSignup.classList.add('border-transparent', 'text-gray-500', 'dark:text-zinc-400');
+        tabSignup.classList.remove('border-[#006AFF]', 'dark:border-[#2E85FF]', 'text-[#0A0523]', 'dark:text-[#F5F5FC]');
+        tabSignup.classList.add('border-transparent', 'text-[#56526E]', 'dark:text-[#A4A1BD]');
         
         title!.textContent = 'Welcome back';
         subtitle!.textContent = 'Sign in to your personal toolkit.';
@@ -136,11 +136,11 @@ import Layout from '../layouts/Layout.astro';
         nameInput.required = false;
         magicLinkSection?.classList.remove('hidden');
       } else {
-        tabSignup.classList.add('border-black', 'dark:border-white', 'text-black', 'dark:text-white');
-        tabSignup.classList.remove('border-transparent', 'text-gray-500', 'dark:text-zinc-400');
+        tabSignup.classList.add('border-[#006AFF]', 'dark:border-[#2E85FF]', 'text-[#0A0523]', 'dark:text-[#F5F5FC]');
+        tabSignup.classList.remove('border-transparent', 'text-[#56526E]', 'dark:text-[#A4A1BD]');
         
-        tabLogin.classList.remove('border-black', 'dark:border-white', 'text-black', 'dark:text-white');
-        tabLogin.classList.add('border-transparent', 'text-gray-500', 'dark:text-zinc-400');
+        tabLogin.classList.remove('border-[#006AFF]', 'dark:border-[#2E85FF]', 'text-[#0A0523]', 'dark:text-[#F5F5FC]');
+        tabLogin.classList.add('border-transparent', 'text-[#56526E]', 'dark:text-[#A4A1BD]');
         
         title!.textContent = 'Create an account';
         subtitle!.textContent = 'Join yourtool.in and manage your links.';
