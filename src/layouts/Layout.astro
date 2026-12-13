@@ -33,14 +33,14 @@ const websiteSchema = isHome ? {
 ---
 
 <!doctype html>
-<html lang="en" class="dark:bg-[#09071A] dark:text-[#F5F5FC]">
+<html lang="en" class="dark:bg-[#080808] dark:text-[#F5F5F5]">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="google-adsense-account" content="ca-pub-3761379907546939" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 		{noindex && <meta name="robots" content="noindex, nofollow" />}
 		{websiteSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} />}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -95,25 +95,31 @@ const websiteSchema = isHome ? {
 			window.localStorage.setItem('theme', theme);
 		</script>
 	</head>
-	<body class="flex flex-col min-h-screen font-sans antialiased text-[#0A0523] dark:text-[#F5F5FC] transition-colors duration-300">
+	<body class="flex flex-col min-h-screen antialiased bg-[#FFFFFF] dark:bg-[#080808] text-[#000000] dark:text-[#F5F5F5]">
 		<Navbar />
 		<main class="flex-grow">
 			<slot />
 		</main>
-		<footer class="mt-16 pb-10 px-4 sm:px-6 lg:px-10">
-			<div class="max-w-7xl mx-auto toools-card-secondary px-6 sm:px-10 py-8">
-				<div class="flex flex-col md:flex-row justify-between items-center gap-6">
-					<div class="flex items-center gap-2.5 text-sm font-medium text-[#56526E] dark:text-[#A4A1BD]">
-						<span class="h-2.5 w-2.5 rounded-full bg-[#006AFF] inline-block"></span>
-						<span>&copy; {new Date().getFullYear()} <strong class="text-[#0A0523] dark:text-[#F5F5FC]">yourtool.in</strong>. All rights reserved.</span>
+		<footer class="mt-20 bg-[#F5F5F5] dark:bg-[#121212] border-t border-black/15 dark:border-white/15">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-10">
+				<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+					<div class="flex items-center gap-3">
+						<span class="h-2.5 w-2.5 rounded-full bg-[#E1FF00] border border-black inline-block"></span>
+						<span class="font-ndot text-base tracking-[0.08em] text-[#000000] dark:text-[#F5F5F5] uppercase">YOURTOOL.IN</span>
+						<span class="font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3]">// SYS_CURATED</span>
 					</div>
-					<div class="flex flex-wrap justify-center gap-6">
-						<a href="/about-us" class="text-sm font-medium text-[#56526E] dark:text-[#A4A1BD] hover:text-[#006AFF] dark:hover:text-[#2E85FF] transition-colors">About Us</a>
-						<a href="/how-to-use" class="text-sm font-medium text-[#56526E] dark:text-[#A4A1BD] hover:text-[#006AFF] dark:hover:text-[#2E85FF] transition-colors">How To Use</a>
-						<a href="/contact-us" class="text-sm font-medium text-[#56526E] dark:text-[#A4A1BD] hover:text-[#006AFF] dark:hover:text-[#2E85FF] transition-colors">Contact Us</a>
-						<a href="/privacy-policy" class="text-sm font-medium text-[#56526E] dark:text-[#A4A1BD] hover:text-[#006AFF] dark:hover:text-[#2E85FF] transition-colors">Privacy Policy</a>
-						<a href="/terms-and-conditions" class="text-sm font-medium text-[#56526E] dark:text-[#A4A1BD] hover:text-[#006AFF] dark:hover:text-[#2E85FF] transition-colors">Terms & Conditions</a>
+					<div class="flex flex-wrap gap-x-6 gap-y-2.5 font-mono text-xs uppercase tracking-[0.05em]">
+						<a href="/about-us" class="text-[#525252] dark:text-[#A3A3A3] hover:text-[#000000] dark:hover:text-[#E1FF00] transition-colors">About Us</a>
+						<a href="/how-to-use" class="text-[#525252] dark:text-[#A3A3A3] hover:text-[#000000] dark:hover:text-[#E1FF00] transition-colors">How To Use</a>
+						<a href="/contact-us" class="text-[#525252] dark:text-[#A3A3A3] hover:text-[#000000] dark:hover:text-[#E1FF00] transition-colors">Contact Us</a>
+						<a href="/privacy-policy" class="text-[#525252] dark:text-[#A3A3A3] hover:text-[#000000] dark:hover:text-[#E1FF00] transition-colors">Privacy</a>
+						<a href="/terms-and-conditions" class="text-[#525252] dark:text-[#A3A3A3] hover:text-[#000000] dark:hover:text-[#E1FF00] transition-colors">Terms</a>
 					</div>
+				</div>
+				<hr class="nothing-dotted-rule my-6" />
+				<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 font-mono text-[10px] tracking-[0.02em] text-[#525252] dark:text-[#A3A3A3]">
+					<span>&copy; {new Date().getFullYear()} YOURTOOL.IN — ALL RIGHTS RESERVED.</span>
+					<span>MONOCHROME INTERFACE // PRECISION TOOLKIT &amp; DIRECTORY</span>
 				</div>
 			</div>
 		</footer>

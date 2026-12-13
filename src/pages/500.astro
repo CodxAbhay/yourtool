@@ -9,33 +9,37 @@ const { error } = Astro.props;
 ---
 
 <Layout title="500: Internal Server Error | yourtool.in">
-	<section class="relative min-h-[70vh] flex items-center justify-center px-4 py-16">
-		<div class="toools-card max-w-2xl w-full p-10 sm:p-14 text-center">
-			<span class="inline-flex items-center rounded-full bg-red-500/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
-				500 Error
-			</span>
-			<h1 class="mt-5 font-display text-4xl font-extrabold tracking-[-0.02em] text-[#0A0523] dark:text-[#F5F5FC] sm:text-5xl">
-				Something went <span class="text-red-600 dark:text-red-400">unexpectedly wrong.</span>
-			</h1>
-			<p class="mt-5 mx-auto max-w-lg text-base sm:text-lg text-[#56526E] dark:text-[#A4A1BD]">
-				We're experiencing some technical difficulties on our end. Our team has been notified and we're working to get things back on track.
-			</p>
+	<section class="nothing-grid-bg min-h-[70vh] flex items-center justify-center px-4 py-16">
+		<div class="nothing-window max-w-xl w-full overflow-hidden">
+			<div class="flex items-center justify-between border-b border-black dark:border-white/25 bg-[#F5F5F5] dark:bg-[#141414] px-5 py-2.5">
+				<span class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#000000] dark:text-[#F5F5F5]">ERR_500 // SYSTEM_FAULT</span>
+				<span class="font-mono text-[10px] text-[#525252] dark:text-[#A3A3A3]">[—][□][×]</span>
+			</div>
+			<div class="p-8 sm:p-12 text-center">
+				<span class="inline-flex items-center rounded-full border border-red-600 bg-red-50 dark:bg-red-950/30 px-3.5 py-1 font-mono text-xs uppercase tracking-[0.05em] text-red-600 dark:text-red-400">
+					500 SYSTEM FAULT
+				</span>
+				<h1 class="mt-5 font-display text-4xl sm:text-5xl text-[#000000] dark:text-[#FFFFFF]">
+					Unexpected runtime error.
+				</h1>
+				<p class="mt-4 mx-auto max-w-md text-base text-[#525252] dark:text-[#A3A3A3]">
+					We encountered an internal fault while rendering this route.
+				</p>
 
-            {import.meta.env.DEV && error && (
-                <div class="mt-8 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-2xl text-left overflow-auto max-w-xl mx-auto">
-                    <p class="text-xs font-mono text-red-700 dark:text-red-300 whitespace-pre-wrap">
-                        {error instanceof Error ? error.stack : String(error)}
-                    </p>
-                </div>
-            )}
+				{import.meta.env.DEV && error && (
+					<div class="mt-6 p-4 bg-[#F5F5F5] dark:bg-[#141414] border border-red-600/40 rounded-lg text-left overflow-auto max-w-xl mx-auto">
+						<p class="text-xs font-mono text-red-700 dark:text-red-300 whitespace-pre-wrap">
+							{error instanceof Error ? error.stack : String(error)}
+						</p>
+					</div>
+				)}
 
-			<div class="mt-9 flex flex-wrap items-center justify-center gap-4">
-				<a href="/" class="toools-pill-btn px-7 py-3.5 text-sm">
-					Back to Home
-				</a>
-				<a href="/contact-us" class="toools-surface-btn px-7 py-3.5 text-sm">
-					Report Issue
-				</a>
+				<hr class="nothing-dotted-rule my-7" />
+
+				<div class="flex flex-wrap items-center justify-center gap-3">
+					<a href="/" class="nothing-btn-primary px-7 py-3.5">Back to Home</a>
+					<a href="/contact-us" class="nothing-btn-secondary px-7 py-3.5">Report Issue</a>
+				</div>
 			</div>
 		</div>
 	</section>

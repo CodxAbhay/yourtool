@@ -3,24 +3,25 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="404: Page Not Found | yourtool.in">
-	<section class="relative min-h-[70vh] flex items-center justify-center px-4 py-16">
-		<div class="toools-card max-w-2xl w-full p-10 sm:p-14 text-center">
-			<span class="inline-flex items-center rounded-full bg-[#006AFF]/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#006AFF] dark:text-[#2E85FF]">
-				404 Error
-			</span>
-			<h1 class="mt-5 font-display text-4xl font-extrabold tracking-[-0.02em] text-[#0A0523] dark:text-[#F5F5FC] sm:text-5xl">
-				Lost in the <span class="text-[#006AFF] dark:text-[#2E85FF]">digital void?</span>
-			</h1>
-			<p class="mt-5 mx-auto max-w-lg text-base sm:text-lg text-[#56526E] dark:text-[#A4A1BD]">
-				Sorry, we couldn't find the page you're looking for. It might have been moved, deleted, or never existed in the first place.
-			</p>
-			<div class="mt-9 flex flex-wrap items-center justify-center gap-4">
-				<a href="/" class="toools-pill-btn px-7 py-3.5 text-sm">
-					Back to Home
-				</a>
-				<a href="/directory" class="toools-surface-btn px-7 py-3.5 text-sm">
-					Explore Hidden Gems
-				</a>
+	<section class="nothing-grid-bg min-h-[70vh] flex items-center justify-center px-4 py-16">
+		<div class="nothing-window max-w-xl w-full overflow-hidden">
+			<div class="flex items-center justify-between border-b border-black dark:border-white/25 bg-[#F5F5F5] dark:bg-[#141414] px-5 py-2.5">
+				<span class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#000000] dark:text-[#F5F5F5]">ERR_404 // ROUTE_MISSING</span>
+				<span class="font-mono text-[10px] text-[#525252] dark:text-[#A3A3A3]">[—][□][×]</span>
+			</div>
+			<div class="p-8 sm:p-12 text-center">
+				<span class="nothing-pill-accent px-3.5 py-1">404 NOT FOUND</span>
+				<h1 class="mt-5 font-display text-4xl sm:text-5xl text-[#000000] dark:text-[#FFFFFF]">
+					Lost in the archive.
+				</h1>
+				<p class="mt-4 mx-auto max-w-md text-base text-[#525252] dark:text-[#A3A3A3]">
+					The page you requested has been moved, deleted, or never existed.
+				</p>
+				<hr class="nothing-dotted-rule my-7" />
+				<div class="flex flex-wrap items-center justify-center gap-3">
+					<a href="/" class="nothing-btn-primary px-7 py-3.5">Back to Home</a>
+					<a href="/directory" class="nothing-btn-secondary px-7 py-3.5">Explore Directory</a>
+				</div>
 			</div>
 		</div>
 	</section>

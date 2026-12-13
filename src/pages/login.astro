@@ -3,48 +3,57 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Authentication | yourtool.in" description="Sign in or sign up to yourtool.in to access your personal link toolkit, customize your workspace, and sync your collections.">
-  <div class="mx-auto max-w-md px-4 py-16 sm:py-24 sm:px-6 lg:px-8">
-    <div class="toools-card overflow-hidden">
+  <div class="nothing-grid-bg min-h-[calc(100vh-140px)] flex items-center justify-center px-4 py-14 sm:py-20 sm:px-6 lg:px-8">
+    <div class="w-full max-w-md nothing-window overflow-hidden">
+      <!-- Window Chrome Bar -->
+      <div class="flex items-center justify-between border-b border-black dark:border-white/25 bg-[#F5F5F5] dark:bg-[#141414] px-5 py-2.5">
+        <div class="flex items-center gap-2">
+          <span class="h-2.5 w-2.5 rounded-full bg-[#E1FF00] border border-black inline-block"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#000000] dark:text-[#F5F5F5]">AUTH_OS // ACCESS</span>
+        </div>
+        <span class="font-mono text-[10px] text-[#525252] dark:text-[#A3A3A3]">[—][□][×]</span>
+      </div>
+
       <!-- Tabs -->
-      <div class="flex border-b border-[#ABAAB2]/20 dark:border-white/10">
-        <button id="tab-login" class="flex-1 py-4 text-sm font-bold border-b-2 border-[#006AFF] dark:border-[#2E85FF] text-[#0A0523] dark:text-[#F5F5FC] transition-all cursor-pointer">
+      <div class="flex border-b border-black/15 dark:border-white/15 bg-[#FFFFFF] dark:bg-[#080808]">
+        <button id="tab-login" class="flex-1 py-3.5 font-mono text-xs uppercase tracking-[0.05em] border-b-2 border-[#002B5C] dark:border-[#E1FF00] text-[#000000] dark:text-[#FFFFFF] font-semibold transition-colors cursor-pointer">
           Sign In
         </button>
-        <button id="tab-signup" class="flex-1 py-4 text-sm font-bold border-b-2 border-transparent text-[#56526E] hover:text-[#0A0523] dark:text-[#A4A1BD] dark:hover:text-[#F5F5FC] transition-all cursor-pointer">
+        <button id="tab-signup" class="flex-1 py-3.5 font-mono text-xs uppercase tracking-[0.05em] border-b-2 border-transparent text-[#525252] hover:text-[#000000] dark:text-[#A3A3A3] dark:hover:text-[#FFFFFF] transition-colors cursor-pointer">
           Sign Up
         </button>
       </div>
 
-      <div class="p-7 sm:p-9">
-        <div class="text-center mb-8">
-          <h1 id="auth-title" class="font-display text-2xl sm:text-3xl font-extrabold text-[#0A0523] dark:text-[#F5F5FC]">Welcome back</h1>
-          <p id="auth-subtitle" class="mt-2 text-sm text-[#56526E] dark:text-[#A4A1BD]">Sign in to your personal toolkit.</p>
+      <div class="p-7 sm:p-9 bg-[#FFFFFF] dark:bg-[#0A0A0A]">
+        <div class="mb-7">
+          <h1 id="auth-title" class="font-display text-3xl text-[#000000] dark:text-[#FFFFFF]">Welcome back</h1>
+          <p id="auth-subtitle" class="mt-2 text-sm text-[#525252] dark:text-[#A3A3A3]">Sign in to your personal workspace.</p>
         </div>
 
         <form id="auth-form" class="space-y-4">
           <div id="name-field" class="hidden">
-            <label for="name" class="block text-xs font-bold uppercase tracking-wider text-[#160D3D] dark:text-[#E2E0F5]">Full Name</label>
+            <label for="name" class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#000000] dark:text-[#F5F5F5]">Full Name</label>
             <input 
               type="text" 
               name="name" 
               id="name" 
-              placeholder="John Doe"
-              class="toools-input mt-1.5 block w-full text-sm px-4 py-3" 
+              placeholder="JOHN DOE"
+              class="nothing-input mt-1.5 block w-full text-sm px-5 py-3" 
             />
           </div>
           <div>
-            <label for="email" class="block text-xs font-bold uppercase tracking-wider text-[#160D3D] dark:text-[#E2E0F5]">Email address</label>
+            <label for="email" class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#000000] dark:text-[#F5F5F5]">Email address</label>
             <input 
               type="email" 
               name="email" 
               id="email" 
-              placeholder="name@example.com"
+              placeholder="NAME@EXAMPLE.COM"
               required 
-              class="toools-input mt-1.5 block w-full text-sm px-4 py-3" 
+              class="nothing-input mt-1.5 block w-full text-sm px-5 py-3" 
             />
           </div>
           <div>
-            <label for="password" class="block text-xs font-bold uppercase tracking-wider text-[#160D3D] dark:text-[#E2E0F5]">Password</label>
+            <label for="password" class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#000000] dark:text-[#F5F5F5]">Password</label>
             <div class="relative mt-1.5">
               <input 
                 type="password" 
@@ -53,7 +62,7 @@ import Layout from '../layouts/Layout.astro';
                 placeholder="••••••••"
                 autocomplete="current-password"
                 required
-                class="toools-input block w-full text-sm px-4 py-3 pr-11" 
+                class="nothing-input block w-full text-sm px-5 py-3 pr-12" 
               />
               <button
                 type="button"
@@ -61,7 +70,7 @@ import Layout from '../layouts/Layout.astro';
                 aria-label="Show password"
                 aria-pressed="false"
                 aria-controls="password"
-                class="absolute inset-y-0 right-0 flex items-center px-3.5 text-[#56526E] hover:text-[#006AFF] dark:text-[#A4A1BD] dark:hover:text-[#2E85FF] transition-colors cursor-pointer focus:outline-none focus-visible:text-[#006AFF]"
+                class="absolute inset-y-0 right-0 flex items-center px-4 text-[#525252] hover:text-[#000000] dark:text-[#A3A3A3] dark:hover:text-[#E1FF00] transition-colors cursor-pointer focus:outline-none"
               >
                 <svg id="eye-icon" class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
@@ -80,35 +89,30 @@ import Layout from '../layouts/Layout.astro';
           <button 
             type="submit" 
             id="submit-btn"
-            class="toools-pill-btn w-full px-5 py-3.5 text-sm disabled:opacity-50 disabled:cursor-not-allowed mt-2 cursor-pointer"
+            class="nothing-btn-primary w-full px-6 py-4 disabled:opacity-50 disabled:cursor-not-allowed mt-2 cursor-pointer"
           >
             Sign In
           </button>
         </form>
 
         <div id="magic-link-section" class="mt-6 text-center">
-          <div class="relative mb-5">
-            <div class="absolute inset-0 flex items-center" aria-hidden="true">
-              <div class="w-full border-t border-[#ABAAB2]/20 dark:border-white/10"></div>
-            </div>
-            <div class="relative flex justify-center text-xs font-medium">
-              <span class="bg-white dark:bg-[#141132] px-3 text-[#56526E] dark:text-[#A4A1BD]">Or continue with</span>
-            </div>
-          </div>
-          
+          <hr class="nothing-dotted-rule mb-5" />
+          <p class="font-mono text-[10px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-3">
+            Passwordless Option
+          </p>
           <button 
             type="button" 
             id="magic-link-btn"
-            class="text-sm font-bold text-[#006AFF] dark:text-[#2E85FF] hover:underline underline-offset-4 transition-colors cursor-pointer"
+            class="nothing-btn-secondary w-full py-3 px-5 cursor-pointer"
           >
-            Send a magic link to your email
+            Send Magic Link
           </button>
         </div>
 
-        <div id="auth-message" class="hidden mt-6 rounded-2xl bg-emerald-50 dark:bg-emerald-900/30 p-4 text-center text-emerald-700 dark:text-emerald-400 text-sm border border-emerald-100 dark:border-emerald-800">
+        <div id="auth-message" class="hidden mt-6 rounded-xl bg-[#E1FF00] text-black p-4 text-center font-mono text-xs border border-black">
         </div>
 
-        <div id="error-message" class="hidden mt-6 rounded-2xl bg-red-50 dark:bg-red-900/30 p-4 text-center text-red-700 dark:text-red-400 text-sm border border-red-100 dark:border-red-800">
+        <div id="error-message" class="hidden mt-6 rounded-xl bg-red-50 dark:bg-red-950/40 p-4 text-center text-red-700 dark:text-red-400 font-mono text-xs border border-red-600/30">
         </div>
       </div>
     </div>
@@ -161,28 +165,28 @@ import Layout from '../layouts/Layout.astro';
 
     function updateUI() {
       if (isLogin) {
-        tabLogin.classList.add('border-[#006AFF]', 'dark:border-[#2E85FF]', 'text-[#0A0523]', 'dark:text-[#F5F5FC]');
-        tabLogin.classList.remove('border-transparent', 'text-[#56526E]', 'dark:text-[#A4A1BD]');
+        tabLogin.classList.add('border-[#002B5C]', 'dark:border-[#E1FF00]', 'text-[#000000]', 'dark:text-[#FFFFFF]', 'font-semibold');
+        tabLogin.classList.remove('border-transparent', 'text-[#525252]', 'dark:text-[#A3A3A3]');
         
-        tabSignup.classList.remove('border-[#006AFF]', 'dark:border-[#2E85FF]', 'text-[#0A0523]', 'dark:text-[#F5F5FC]');
-        tabSignup.classList.add('border-transparent', 'text-[#56526E]', 'dark:text-[#A4A1BD]');
+        tabSignup.classList.remove('border-[#002B5C]', 'dark:border-[#E1FF00]', 'text-[#000000]', 'dark:text-[#FFFFFF]', 'font-semibold');
+        tabSignup.classList.add('border-transparent', 'text-[#525252]', 'dark:text-[#A3A3A3]');
         
         title!.textContent = 'Welcome back';
-        subtitle!.textContent = 'Sign in to your personal toolkit.';
+        subtitle!.textContent = 'Sign in to your personal workspace.';
         submitBtn!.textContent = 'Sign In';
         nameField?.classList.add('hidden');
         nameInput.required = false;
         passwordInput.autocomplete = 'current-password';
         magicLinkSection?.classList.remove('hidden');
       } else {
-        tabSignup.classList.add('border-[#006AFF]', 'dark:border-[#2E85FF]', 'text-[#0A0523]', 'dark:text-[#F5F5FC]');
-        tabSignup.classList.remove('border-transparent', 'text-[#56526E]', 'dark:text-[#A4A1BD]');
+        tabSignup.classList.add('border-[#002B5C]', 'dark:border-[#E1FF00]', 'text-[#000000]', 'dark:text-[#FFFFFF]', 'font-semibold');
+        tabSignup.classList.remove('border-transparent', 'text-[#525252]', 'dark:text-[#A3A3A3]');
         
-        tabLogin.classList.remove('border-[#006AFF]', 'dark:border-[#2E85FF]', 'text-[#0A0523]', 'dark:text-[#F5F5FC]');
-        tabLogin.classList.add('border-transparent', 'text-[#56526E]', 'dark:text-[#A4A1BD]');
+        tabLogin.classList.remove('border-[#002B5C]', 'dark:border-[#E1FF00]', 'text-[#000000]', 'dark:text-[#FFFFFF]', 'font-semibold');
+        tabLogin.classList.add('border-transparent', 'text-[#525252]', 'dark:text-[#A3A3A3]');
         
         title!.textContent = 'Create an account';
-        subtitle!.textContent = 'Join yourtool.in and manage your links.';
+        subtitle!.textContent = 'Join yourtool.in and sync your collections.';
         submitBtn!.textContent = 'Sign Up';
         nameField?.classList.remove('hidden');
         nameInput.required = true;
@@ -245,8 +249,6 @@ import Layout from '../layouts/Layout.astro';
           if (data.session) {
             window.location.href = '/my-tools';
           } else if (data.user) {
-            // If email confirmation is disabled in Supabase, data.session might still be null 
-            // but we can try logging in immediately.
             const { error: loginError } = await supabase.auth.signInWithPassword({ email, password });
             if (!loginError) {
               window.location.href = '/my-tools';
@@ -292,6 +294,3 @@ import Layout from '../layouts/Layout.astro';
     };
   </script>
 </Layout>
-
-
-

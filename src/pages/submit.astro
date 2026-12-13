@@ -3,64 +3,77 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Submit Resource | yourtool.in" description="Submit your developer tool, SaaS, website, or digital resource to the community-curated yourtool.in directory.">
-  <div class="mx-auto max-w-5xl px-4 py-16 sm:py-24 sm:px-6 lg:px-8">
-    <div class="text-center max-w-3xl mx-auto">
-      <div class="inline-flex items-center gap-2 rounded-full bg-white/90 dark:bg-[#141132] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#006AFF] dark:text-[#2E85FF] shadow-[0_6px_20px_rgba(10,5,35,0.04)] ring-1 ring-[#ABAAB2]/20 dark:ring-white/10 mb-5">
-        <span class="h-2 w-2 rounded-full bg-[#006AFF] dark:bg-[#2E85FF]"></span>
-        Community Contributions
-      </div>
-      <h1 class="font-display text-4xl font-extrabold tracking-[-0.025em] text-[#0A0523] dark:text-[#F5F5FC] sm:text-5xl lg:text-6xl">
-        Share with the <span class="text-[#006AFF] dark:text-[#2E85FF]">Community.</span>
+  <div class="mx-auto max-w-5xl px-4 py-14 sm:py-20 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <span class="nothing-pill-accent px-3.5 py-1 mb-5">
+        CONTRIBUTE // COMMUNITY
+      </span>
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.05] tracking-[-0.02em] text-[#000000] dark:text-[#FFFFFF]">
+        Share with the Community.
       </h1>
-      <p class="mt-5 text-lg sm:text-xl text-[#56526E] dark:text-[#A4A1BD] leading-relaxed">
-        Choose what you'd like to add to our curated directory. Your contribution helps builders discover the best resources.
+      <p class="mt-4 text-base sm:text-lg text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+        Choose the entry format you want to submit to the curated directory.
       </p>
     </div>
 
-    <div class="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2">
+    <hr class="nothing-dotted-rule my-8" />
+
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
       <!-- Submit Tool -->
-      <a href="/submit/tool" class="toools-card toools-card-hover group relative flex flex-col items-center text-center p-10 sm:p-12 overflow-hidden">
-        <div class="relative h-22 w-22 rounded-2xl bg-[#006AFF]/10 flex items-center justify-center text-[#006AFF] dark:text-[#2E85FF] mb-7 group-hover:scale-110 transition-transform duration-300">
-          <svg class="h-11 w-11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
-          </svg>
+      <a href="/submit/tool" class="nothing-card nothing-card-hover group flex flex-col justify-between p-8 sm:p-10">
+        <div>
+          <div class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-7">
+            <span>TYPE_01 // SOFTWARE</span>
+            <span class="h-10 w-10 rounded-full border border-black dark:border-white bg-[#E1FF00] text-black flex items-center justify-center">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+              </svg>
+            </span>
+          </div>
+
+          <h2 class="font-display text-3xl text-[#000000] dark:text-[#FFFFFF]">Submit a Tool</h2>
+          <p class="mt-3 text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+            SaaS, developer libraries, desktop apps, or AI tools that solve real engineering and creative problems.
+          </p>
         </div>
 
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0A0523] dark:text-[#F5F5FC]">Submit a Tool</h2>
-        <p class="mt-3 text-[#56526E] dark:text-[#A4A1BD] leading-relaxed">
-          SaaS, libraries, desktop apps, or AI tools. Anything that solves a problem for developers and builders.
-        </p>
-
-        <div class="mt-8 toools-pill-btn inline-flex items-center gap-2 px-6 py-2.5 text-xs uppercase tracking-wider">
-          Get Started
-          <svg class="h-4 w-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        <div class="mt-8">
+          <hr class="nothing-dotted-rule mb-6" />
+          <span class="nothing-btn-primary px-8 py-3.5 gap-2">
+            Submit Tool &rarr;
+          </span>
         </div>
       </a>
 
       <!-- Submit Website -->
-      <a href="/submit/website" class="toools-card toools-card-hover group relative flex flex-col items-center text-center p-10 sm:p-12 overflow-hidden">
-        <div class="relative h-22 w-22 rounded-2xl bg-[#F3F4FD] dark:bg-white/5 flex items-center justify-center text-[#0A0523] dark:text-[#F5F5FC] mb-7 group-hover:scale-110 transition-transform duration-300">
-          <svg class="h-11 w-11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
-          </svg>
+      <a href="/submit/website" class="nothing-card-surface nothing-card-hover group flex flex-col justify-between p-8 sm:p-10">
+        <div>
+          <div class="flex items-center justify-between font-mono text-xs uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-7">
+            <span>TYPE_02 // RESOURCE</span>
+            <span class="h-10 w-10 rounded-full border border-black/30 dark:border-white/30 flex items-center justify-center text-[#000000] dark:text-[#FFFFFF]">
+              <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+              </svg>
+            </span>
+          </div>
+
+          <h2 class="font-display text-3xl text-[#000000] dark:text-[#FFFFFF]">Submit a Website</h2>
+          <p class="mt-3 text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
+            Editorial blogs, documentation hubs, design galleries, or niche references worth bookmarking.
+          </p>
         </div>
 
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0A0523] dark:text-[#F5F5FC]">Submit a Website</h2>
-        <p class="mt-3 text-[#56526E] dark:text-[#A4A1BD] leading-relaxed">
-          Articles, blogs, inspiration galleries, or niche resources. Help others find the best content on the web.
-        </p>
-
-        <div class="mt-8 toools-surface-btn inline-flex items-center gap-2 px-6 py-2.5 text-xs uppercase tracking-wider">
-          Get Started
-          <svg class="h-4 w-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        <div class="mt-8">
+          <hr class="nothing-dotted-rule mb-6" />
+          <span class="nothing-btn-secondary px-8 py-3.5 gap-2">
+            Submit Website &rarr;
+          </span>
         </div>
       </a>
     </div>
 
-    <div class="mt-16 text-center">
-      <p class="text-sm text-[#56526E] dark:text-[#A4A1BD]">
-        Already have resources? <a href="/my-tools" class="font-bold text-[#006AFF] dark:text-[#2E85FF] hover:underline underline-offset-4">Go to your Workspace</a>
-      </p>
+    <div class="mt-12 font-mono text-xs uppercase tracking-[0.04em] text-[#525252] dark:text-[#A3A3A3]">
+      Already saving personal links? <a href="/my-tools" class="text-[#002B5C] dark:text-[#E1FF00] underline underline-offset-4">Open Workspace &rarr;</a>
     </div>
   </div>
 </Layout>

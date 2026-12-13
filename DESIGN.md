@@ -1,183 +1,177 @@
-﻿<!-- MIT licensed. Copyright and license: https://opendesignmd.com/licenses/ -->
+<!-- MIT licensed. Copyright and license: https://opendesignmd.com/licenses/ -->
 
-# How toools.design is designed
+# How nothing.tech is designed
 
 ## Overview
 
-TOOOLS.design presents a design resources directory built on a light, ethereal visual foundation. The system pairs soft lavender-to-white gradient backgrounds with crisp white cards that appear to float through subtle glassmorphic shadow treatments. An expressive extra-bold grotesque display typeface anchors headlines with personality, while Inter provides neutral, highly readable body text. The overall impression is clean and contemporary—organized without feeling clinical, with enough warmth and rounded softness to feel approachable to creative professionals browsing tools and resources.
+Nothing's digital presence embodies a deliberate tension between raw technological transparency and playful retro-computing nostalgia. The system operates on a near-monochrome foundation—pitch black against clean white and soft gray—allowing product photography and occasional electric accents to command full attention. The homepage transforms the browser into a simulated desktop environment, complete with draggable file icons, pixel-art cursors, and chat-bubble annotations that frame product reveals as collaborative design sessions. This desktop metaphor extends to window chrome, title bars, and floating UI layers that recall early graphical interfaces without descending into pastiche.
 
-The homepage organizes content through a dense grid of category cards, each containing a simple icon and label, followed by a horizontally scrolling carousel of featured design tools with colorful thumbnail imagery. The sponsorship page shifts to a more editorial rhythm with generous whitespace, section headings, and bullet lists. Throughout, the design maintains consistent elevation language: cards lift through inset white highlights paired with diffuse outer shadows, creating a subtle dimensional quality against the gradient canvas.
+The Support Centre strips back this theatricality for clarity while retaining the brand's typographic DNA. Large serif-style display headings anchor pages with editorial confidence, while body copy maintains the same measured, slightly technical tone. Product photography floats against neutral grounds, presented with museum-like isolation that emphasizes industrial design details—the transparent casings, visible screws, and internal components that define Nothing's hardware identity. The overall effect is a design system that feels simultaneously contemporary and anachronistic, rigorous and playful, minimal yet richly detailed.
 
 ## Colors
 
-The palette is intentionally restrained, relying on a near-white canvas with deep navy ink and a single bright blue accent. Most visual interest comes from photography and tool icons rather than interface color.
+The palette is intentionally constrained, deriving visual energy from contrast and materiality rather than chromatic variety. Black serves as the primary structural ink for all text, borders, and key UI elements. White provides the dominant canvas, with a near-white gray softening large background fields. A single electric yellow-green appears as an accent in interactive moments and promotional highlights. Deep navy functions as the solid action color for primary buttons, offering a cooler alternative to pure black that maintains sophistication.
 
 | token | value | use |
 |---|---|---|
-| canvas | `#F3F4FD` | Page background, soft lavender-tinted base |
-| surface | `#FFFFFF` | Cards, navigation bar, primary buttons |
-| surface-raised | `#FBFAFF` | Slightly warmed white for gradient endpoints and elevated surfaces |
-| ink | `#0A0523` | Primary text, headings, body copy |
-| ink-secondary | `#160D3D` | Strong emphasis, bold text in lists |
-| muted | `#ABAAB2` | Secondary text, subtle borders |
-| accent | `#006AFF` | Links, active states, bright blue highlights |
-| shadow-ink | `#0A0523` | Shadow color reference for opacity-based elevations |
+| ink | #000000 | Primary text, borders, window chrome, icon fills |
+| canvas | #FFFFFF | Page backgrounds, input fields, product card surfaces |
+| surface | #F5F5F5 | Section backgrounds, secondary page grounds, footer areas |
+| accent | #E1FF00 | Promotional highlights, chat bubbles, hover states, badges |
+| action | #002B5C | Primary button fills, critical CTAs, emphasis backgrounds |
 
-The background gradient shifts subtly across the viewport, moving from cooler lavender tones toward warm white, creating atmospheric depth without competing with content. Cards and interactive surfaces remain pure white to maximize contrast and readability. The deep navy ink (`#0A0523`) carries a slight purple undertone that harmonizes with the canvas, distinguishing it from pure black. The single accent blue appears sparingly—primarily in active navigation states and link text—keeping the interface feeling clean while providing clear interactive affordance.
-
-Shadow colors derive from the ink token at very low opacity, ensuring environmental consistency: outer shadows use `rgba(10, 5, 35, 0.03)` while inset highlights use `rgba(255, 255, 255, 0.66)`.
+The homepage deploys accent yellow-green sparingly in floating chat bubbles and annotation labels, creating focal points against the teal product photography without competing for dominance. Support pages largely suppress this accent in favor of the neutral triad, reserving the deep navy action color for the single most important conversion point on each page. Product photography introduces its own chromatic world—teal handsets, orange cables, metallic grays—that the UI palette deliberately steps back to frame. Dark mode is not visibly deployed in the captured surfaces; the system appears optimized for light-ground presentation with black as the dominant figure.
 
 ## Typography
 
-Two font families create a clear hierarchy: Kmr Melange Grotesk for display headlines and Inter for all body, label, and navigation text. The grotesque's extra-bold weight and tight tracking give headlines a confident, contemporary character that suits a design-focused audience.
+Nothing's typographic system is built on three distinct families that serve different communicative registers. N Type 82, a contemporary serif with classical proportions, handles all display and body text with calm authority. Lettera Mono Ll provides the technical voice—labels, captions, metadata, and interface chrome—its monospaced rhythm evoking terminal output and engineering documentation. Ndot, a dot-matrix display face, appears in navigation and branding moments, its pixelated construction reinforcing the retro-computing aesthetic.
 
 | token | family | size | weight | leading | tracking | use |
 |---|---|---:|---:|---:|---:|---|
-| hero-display | Kmr Melange Grotesk | 2.875rem | 700 | 1.05 | -0.02em | Homepage hero, page titles |
-| section-display | Kmr Melange Grotesk | 2rem | 700 | 1 | -0.01em | Section headings, sponsorship page |
-| card-title | Kmr Melange Grotesk | 1.375rem | 700 | 1.2 | 0em | Featured tool card names |
-| body-large | Inter | 1.375rem | 400 | 1.4 | 0em | Hero descriptions, lead paragraphs |
-| body | Inter | 1rem | 400 | 1.4 | 0em | General body text, navigation |
-| body-medium | Inter | 1.25rem | 400 | 1.4 | 0em | Sponsorship page body, list items |
-| label | Inter | 1rem | 700 | 1.4 | 0em | Category card labels, button text |
-| navigation | Inter | 1rem | 400 | 1.4 | 0em | Top nav links, footer links |
+| hero-display | N Type 82 | 4rem | 400 | 1 | -0.02em | Homepage headlines, major product announcements |
+| section-display | N Type 82 | 2.5rem | 400 | 1.1 | -0.01em | Page titles, section headers, Support Centre headings |
+| body | N Type 82 | 1rem | 400 | 1.5 | 0em | Paragraphs, descriptions, form text |
+| label | Lettera Mono Ll | 0.75rem | 400 | 1.2 | 0.05em | Buttons, tags, metadata, timestamps |
+| navigation | Ndot | 1rem | 400 | 1 | 0.08em | Primary nav, brand marks, category labels |
+| legal-copy | Lettera Mono Ll | 0.625rem | 400 | 1.4 | 0.02em | Footnotes, copyright, fine print |
 
-Kmr Melange Grotesk appears in Extra Bold (700) exclusively for headlines, with negative letter-spacing that tightens as size increases. Inter serves at 400 Regular for body and 700 Bold for labels and emphasis. The sponsorship page introduces a slightly larger 1.25rem body size for improved readability in longer editorial passages.
+N Type 82 is designed by Colophon Foundry. Lettera Mono Ll is designed by Kobi Benezri for Lineto. Ndot is designed by Colophon Foundry. Verify licensing for these families before production use.
 
-Kmr Melange Grotesk is designed by Michael Clasen and distributed by Kimera. Verify licensing for these families before production use.
+The type scale is built on a 4px relative unit. Display sizes use tight leading and negative tracking for impactful headlines, while body text opens up for comfortable reading. The monospaced label style is used extensively in pill buttons and interface elements, its even character widths creating visual regularity that complements the rounded geometric containers. The dot-matrix navigation face appears at a consistent size with generous letter-spacing to maintain legibility despite its pixelated construction.
 
 ## Layout
 
-The layout follows a centered content model with generous horizontal padding and substantial vertical breathing room between sections. The navigation bar spans nearly the full viewport width with rounded capsule corners, floating above the gradient background.
+The layout system alternates between two distinct modes: the theatrical, non-linear compositions of the homepage and the disciplined, editorial grids of support and product pages.
 
-**Container and spacing scale:**
+Homepage layouts employ a centered, floating composition where a primary product image anchors the viewport, surrounded by satellite elements—file icons, cursor avatars, chat bubbles—that appear to exist in a shallow three-dimensional space. The central "window" containing the product maintains a fixed aspect ratio with subtle drop shadow, suggesting a layer above the desktop ground. Navigation sits at the top in a minimal bar, with the brand mark centered and utility icons flanking. This layout resists conventional responsive reflow; elements maintain their relative positions through scale transformations rather than stack-based reordering.
 
-| token | value | use |
-|---|---|---|
-| unit | 0.125rem | Base grid unit |
-| section | 9.5rem | Vertical space between major sections |
-| content-gap | 2.5rem | Space between related content blocks |
-| card-padding | 1.25rem | Internal card padding |
-| grid-gap | 1rem | Gap between grid items |
+Support and content pages adopt a conventional single-column flow with generous margins. The Support Centre hero places a large heading and search input in the left third of the viewport, with product photography occupying the right two-thirds in a floating, asymmetrical arrangement. Below this, content sections stack vertically with consistent section spacing. Category grids use a three-column layout of equal-width pill buttons with uniform gaps.
 
-The homepage hero section places the headline and description on the left, balanced by a floating cluster of circular tool icons on the right. Below, the category grid uses a six-column layout with consistent 1rem gaps. The featured tools section transitions to a horizontal scroll or carousel, with cards sized to show partial off-screen content and encourage exploration.
-
-The sponsorship page compresses to a narrower reading column, approximately 640px effective width, with left-aligned headings and generous top padding (152px) before the first heading. This creates a more editorial, document-like experience compared to the dense homepage grid.
-
-Navigation elements use a floating bar with `20px 104.92px 0px` padding—substantial horizontal margins that keep content centered while allowing the bar to feel expansive. Cards and buttons share a consistent rounding vocabulary: 24px for standard cards, 12px for smaller thumbnail containers, and 72px for pill-shaped accent buttons.
+The underlying grid appears to be fluid rather than fixed-width, with content areas that expand to fill available space while maintaining comfortable measure for text. Section spacing is generous, creating clear rhythmic separation between functional areas without excessive whitespace that would feel austere.
 
 ## Visual language
 
-The visual language centers on softness and elevation through light. Every major surface is white, lifted from the gradient canvas by a consistent shadow system that combines diffuse outer shadows with bright inset highlights. This creates a glassmorphic quality—cards feel like frosted panels floating in space.
+Nothing's visual language is defined by three core motifs: transparency, pixelation, and industrial precision.
 
-**Shadow system:**
+Transparency appears literally in product photography—phones with clear backs revealing internal circuitry, earbuds in open cases—and metaphorically in the UI's refusal to hide its own structure. Window chrome, title bars, and visible grid lines on the homepage background all suggest a system that exposes rather than conceals its workings.
 
-- Primary elevation: `rgba(255, 255, 255, 0.66) 1.5px 1.5px 1.5px 0px inset, rgba(10, 5, 35, 0.03) 0px 30px 60px 0px`
-- Secondary elevation: `rgba(10, 5, 35, 0) 0px 0px 0px 0px, rgba(10, 5, 35, 0.03) 0px 20px 40px 0px, rgba(255, 255, 255, 0.66) 1.5px 1.5px 1.5px 0px inset`
-- Navigation: `rgba(10, 5, 35, 0.03) 0px 2px 20px 0px, rgba(171, 170, 178, 0.2) 0px 0px 0px 1px`
+Pixelation manifests in the dot-matrix typeface, the 1-bit cursor icons, and the dithered aesthetic of floating avatars. These elements are not merely decorative but functional: the pixel cursors indicate interactive presence, the chat bubbles suggest real-time collaboration, the file icons imply a navigable file system. This is a UI that asks to be manipulated, not merely consumed.
 
-The inset white highlight is critical to the effect—it suggests a light source from above and gives edges a subtle luminous quality. Without it, cards would appear flat; with it, they gain dimensional presence.
+Industrial precision appears in the exacting geometry of all components. Pill buttons have perfectly semicircular ends. Search inputs maintain mathematically consistent corner radii. Borders are hairline-thin and exactly 1px. The dotted horizontal rule in the Contact section uses a regular dot pattern that feels machined rather than hand-drawn. Even the playful elements obey rigorous constraints.
 
-Imagery throughout is colorful and varied—tool icons, product screenshots, and brand marks appear in circular frames or rounded rectangles, often with vibrant gradients or solid brand colors. The homepage hero features a scattered constellation of these icons, overlapping slightly and casting soft shadows, creating visual energy that contrasts with the orderly grid below.
-
-Icons are simple line drawings, approximately 24px, centered above category labels. The overall aesthetic balances creative vibrancy (through photography and brand colors) with systematic restraint (through typography, spacing, and consistent card treatment).
+Imagery treatment favors high-key photography with soft, diffuse lighting that eliminates harsh shadows. Products float against neutral grounds, often with subtle reflections that suggest premium presentation without ostentation. The overall impression is of a design studio that treats consumer electronics with the same reverence traditionally reserved for luxury goods or museum pieces.
 
 ## Components
 
-### Navigation bar
+### Primary action button
 
-- **Anatomy:** Logo left, text links center-right (Home, Blog, Deals), search icon, hamburger menu
-- **Surface:** White background with subtle border and soft shadow
-- **Shape:** Large pill radius (60px), full-width with horizontal margins
-- **Typography:** Navigation token, Inter Regular 1rem
-- **Spacing:** 20px top padding, ~105px horizontal padding
-- **Composition:** Flex row, space-between alignment, vertically centered items
+A solid filled pill with deep navy background and white text. Uses the monospaced label typography with generous horizontal padding, creating a substantial target that feels authoritative without heaviness.
 
-### Category card
+- Anatomy: Text label centered within a full pill shape
+- Surface: Solid action color background, canvas text
+- Typography: `{typography.label}`, uppercase or title-case depending on context
+- Shape: Full pill border radius
+- Spacing: 1rem vertical padding, 2.5rem horizontal padding
+- Composition: Typically right-aligned or centered within its container
+- Variants: None visible; appears as single emphasis element per section
 
-- **Anatomy:** Icon centered above label text
-- **Surface:** White with glassmorphic shadow (primary elevation)
-- **Shape:** 24px border radius
-- **Typography:** Label token, Inter Bold 1rem, ink color
-- **Spacing:** 20px vertical padding, centered content
-- **Composition:** Grid cell, 1:1 aspect ratio approximately, icon ~24px above label
-- **States:** Hover likely elevates shadow; active may shift to accent color
+### Secondary outline pill
 
-### Featured tool card
+A transparent pill with 1px black border and black text. Used for category navigation and non-primary choices, creating a lighter visual weight that allows multiple instances to coexist without competing.
 
-- **Anatomy:** Colorful thumbnail image top, title below, description beneath title
-- **Surface:** White with secondary elevation shadow
-- **Shape:** 24px border radius, thumbnail has 12px internal radius
-- **Typography:** Card-title for name, body for description
-- **Spacing:** 20px padding, 32px bottom padding for extended cards
-- **Composition:** Vertical stack, image fills top portion, text below with left alignment
-- **Variants:** Some cards show gradient overlays on thumbnails; Streamline card uses lime green background with black icons; Blogie AI shows 3D illustration; Pixelarticons uses yellow with pixel icons
+- Anatomy: Text label centered within outlined pill
+- Surface: Transparent background, ink border and text
+- Typography: `{typography.label}`
+- Shape: Full pill border radius
+- Spacing: 1rem vertical padding, 2rem horizontal padding
+- Composition: Grid of three columns with consistent gaps
+- Variants: None visible; uniform treatment across all category instances
 
-### Primary button
+### Search input
 
-- **Anatomy:** Text label only, no icon
-- **Surface:** White with glassmorphic shadow
-- **Shape:** 24px border radius
-- **Typography:** Label token, Inter Bold
-- **Spacing:** 0px 14px horizontal padding
-- **Composition:** Inline or grouped
+A white rounded rectangle with subtle shadow or border, containing a search icon and placeholder text. The generous corner radius creates a friendly, approachable entry point that softens the technical context.
 
-### Accent pill button
+- Anatomy: Icon prefix, text input area, optional clear button
+- Surface: Canvas background, ink icon and placeholder text
+- Typography: `{typography.body}`
+- Shape: 2rem border radius, creating a stadium shape
+- Spacing: 1rem vertical padding, 1.5rem horizontal padding
+- Composition: Full-width within its container on mobile, constrained width on desktop
 
-- **Anatomy:** Text label, sometimes with icon
-- **Surface:** Accent blue (`#006AFF`) background
-- **Shape:** 72px border radius (full pill)
-- **Typography:** Label token, white text
-- **Composition:** Used for prominent calls-to-action
+### Dotted rule
 
-### Search and menu icons
+A horizontal divider composed of evenly spaced dots rather than a continuous line. This element appears in content sections to separate headings from body copy with visual interest that avoids the severity of a solid rule.
 
-- **Surface:** Transparent or white circular background
-- **Shape:** Circular touch targets
-- **Composition:** Grouped right in navigation bar
+- Anatomy: Single horizontal line of dots
+- Surface: Ink color at 1px weight
+- Shape: Continuous dot pattern
+- Spacing: 1.5rem vertical margin above and below
+- Composition: Full-width within content area
+
+### Product window
+
+The homepage's central content container, presenting a product image within a simulated window frame with title bar, close/minimize/expand controls, and subtle shadow suggesting elevation above the desktop ground.
+
+- Anatomy: Title bar with window controls, content area, optional status elements
+- Surface: Canvas background, ink chrome elements
+- Typography: `{typography.label}` for title bar text
+- Shape: Small radius on outer corners, sharp or slightly rounded on window controls
+- Spacing: Tight internal padding, substantial external margin
+- Composition: Centered in viewport with surrounding satellite elements
+
+### Cursor avatar
+
+Pixel-art hand cursor icons that serve as user presence indicators in the collaborative desktop metaphor. Each cursor carries a name label in a small black pill, suggesting multiple simultaneous viewers or contributors.
+
+- Anatomy: 1-bit pixel hand icon, name label pill
+- Surface: Black label with white text, monochrome cursor
+- Typography: `{typography.legal-copy}` for name labels
+- Shape: Irregular cursor outline, pill label
+- Composition: Scattered around product window at various angles
 
 ## Responsive behavior
 
-The system appears optimized for desktop viewing with substantial horizontal padding and multi-column grids. At narrower viewports, the six-column category grid should collapse to three or two columns, maintaining card aspect ratios and touch targets. The featured tools carousel likely scrolls horizontally with snap points on mobile.
+The desktop experience prioritizes the full theatrical presentation of the homepage desktop metaphor and the generous proportions of the Support Centre layout. At narrower viewports, the system should maintain its essential character while adapting for touch interaction and reduced horizontal space.
 
-The navigation bar's full-width pill shape may transition to a more compact treatment on small screens, potentially hiding text links behind the hamburger menu while preserving search access. Hero text should stack above the floating icon cluster rather than sitting side-by-side.
+The homepage's floating window composition likely scales down proportionally, with satellite elements repositioning to avoid overlap. The three-column category grid on Support pages should reflow to two columns and then single column, with pill buttons expanding to full width for comfortable touch targets. The asymmetrical hero layout with left text and right imagery should stack vertically, preserving text hierarchy by placing the heading and search input above the product photograph.
 
-Typography scales down proportionally: hero-display at 2.875rem may reduce to 2rem on tablet and 1.5rem on mobile. Body-large at 1.375rem can hold at 1.125rem for improved mobile readability. Maintain the 1rem minimum for body and label tokens to ensure accessibility.
+Touch targets should maintain minimum 44px height; the existing pill buttons already exceed this. The search input should remain easily tappable with its generous padding. Cursor avatars and desktop metaphors may require alternative presentation or suppression on touch devices where hover and precise positioning are unavailable.
 
-The sponsorship page's narrow reading column should expand to comfortable mobile margins (16-24px) while preserving the editorial hierarchy of headings, paragraphs, and lists.
+Typography should scale down proportionally, with hero display reducing to section-display size and section-display reducing to a size that maintains impact without overwhelming narrow viewports. The monospaced label style remains legible at small sizes due to its generous x-height and clear construction.
 
 ## Practical implementation guidance
 
 ### Preserve
-- The glassmorphic shadow pairing: always combine inset white highlights with diffuse outer shadows
-- The two-typeface hierarchy: grotesque for headlines, Inter for everything else
-- The soft gradient background—never use flat white as the page canvas
-- Rounded corners throughout; sharp corners break the visual language
-- Generous whitespace in editorial pages; density in directory grids
+- The exacting contrast between black and white as the primary figure-ground relationship
+- The three-family typographic hierarchy: serif for editorial voice, monospace for technical voice, dot-matrix for brand voice
+- Full pill shapes for all interactive elements—buttons, inputs, category selectors
+- The transparent, exposed aesthetic in product presentation and UI chrome
+- Generous section spacing that allows each functional area to breathe
+- The dotted rule as a distinctive separator that avoids solid-line severity
 
 ### Avoid
-- Pure black text—the navy ink (`#0A0523`) is essential to the palette's warmth
-- Heavy borders; rely on shadow elevation for separation
-- Multiple accent colors; the single blue keeps the system coherent
-- Flat cards without the inset highlight shadow
-- Cluttered hero sections; the floating icon cluster needs breathing room
+- Introducing additional accent colors beyond the electric yellow-green; the system's power comes from restraint
+- Rounded rectangles with modest radii where pills are established; the semicircular ends are essential to the language
+- Drop shadows on content cards or buttons; elevation should be suggested through composition, not decorative shadow
+- Generic sans-serif substitutions for N Type 82; the serif construction provides necessary warmth and editorial authority
+- Crowding the desktop metaphor with too many interactive elements; the current sparse arrangement maintains clarity
 
 ### Recommended build order
-1. Establish gradient canvas and base typography scale
-2. Build navigation bar with shadow and pill shape
-3. Implement category card grid with glassmorphic shadows
-4. Add featured tool cards with image thumbnails
-5. Refine responsive breakpoints for grid collapse
-6. Polish shadow system consistency across all elevated surfaces
+1. Establish the color foundation with ink, canvas, and surface tokens
+2. Implement N Type 82 for all display and body text with appropriate scale and leading
+3. Build the pill button system with primary and secondary variants
+4. Create the search input component with its distinctive stadium shape
+5. Develop the Support Centre page template with hero layout, category grid, and contact section
+6. Layer in the homepage desktop metaphor with window chrome, cursor avatars, and floating elements
+7. Add the dot-matrix navigation face and monospaced label system for complete typographic coverage
 
 ### Accessibility
-- Ensure gradient backgrounds maintain sufficient contrast with white cards
-- Verify that ink text on white surfaces meets WCAG AA standards (the deep navy should pass)
-- Provide focus states that complement the shadow system, likely using the accent blue outline
-- Maintain 44px minimum touch targets for all interactive elements
-- Consider `prefers-reduced-motion` for any carousel or scroll animations
-- Ensure the floating icon cluster in the hero does not create visual distraction for users with cognitive accessibility needs
+- Ensure all text meets WCAG contrast ratios against its background; the black-on-white and white-on-navy pairings exceed requirements
+- Provide visible focus indicators for all interactive elements; the existing 1px borders can be enhanced with outline offsets
+- Consider motion sensitivity for the homepage's floating elements; provide reduced-motion alternatives that maintain layout without parallax or drift
+- Ensure the dotted rule is not relied upon as the sole visual separator for users with low vision; structural headings and spacing should reinforce section boundaries
+- Test the pixelated Ndot face at navigation sizes to confirm legibility for users with visual impairments; the generous letter-spacing aids recognition but may require larger minimum sizes
 
 ## Scope note
 
-This guide covers the homepage directory view and sponsorship page as visible in the captured images. Mobile layouts, dark mode, loading states, form interactions, and search result pages are not represented. The footer, additional interior pages, and any authentication flows fall outside the current scope. Measurements derive from the desktop interface at the captured resolution.
+This guide covers the homepage desktop metaphor and Support Centre surfaces as captured. Product detail pages, checkout flows, account interfaces, and mobile-specific layouts are not represented. The CMF sub-brand pages with their warmer color palette and distinct photography treatment would require separate documentation. Motion behavior, hover states, and form validation patterns are not visible in still images and should be designed to match the system's restrained, precise character. Measurements are practical adaptation targets.
