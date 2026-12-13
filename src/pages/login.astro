@@ -45,14 +45,36 @@ import Layout from '../layouts/Layout.astro';
           </div>
           <div>
             <label for="password" class="block text-xs font-bold uppercase tracking-wider text-[#160D3D] dark:text-[#E2E0F5]">Password</label>
-            <input 
-              type="password" 
-              name="password" 
-              id="password" 
-              placeholder="••••••••"
-              required
-              class="toools-input mt-1.5 block w-full text-sm px-4 py-3" 
-            />
+            <div class="relative mt-1.5">
+              <input 
+                type="password" 
+                name="password" 
+                id="password" 
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+                class="toools-input block w-full text-sm px-4 py-3 pr-11" 
+              />
+              <button
+                type="button"
+                id="toggle-password"
+                aria-label="Show password"
+                aria-pressed="false"
+                aria-controls="password"
+                class="absolute inset-y-0 right-0 flex items-center px-3.5 text-[#56526E] hover:text-[#006AFF] dark:text-[#A4A1BD] dark:hover:text-[#2E85FF] transition-colors cursor-pointer focus:outline-none focus-visible:text-[#006AFF]"
+              >
+                <svg id="eye-icon" class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg id="eye-off-icon" class="hidden h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+                  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+                  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+                  <path d="m2 2 20 20" />
+                </svg>
+              </button>
+            </div>
           </div>
           
           <button 
@@ -109,8 +131,24 @@ import Layout from '../layouts/Layout.astro';
     const subtitle = document.getElementById('auth-subtitle');
     const nameField = document.getElementById('name-field');
     const nameInput = document.getElementById('name') as HTMLInputElement;
+    const passwordInput = document.getElementById('password') as HTMLInputElement;
+    const togglePasswordBtn = document.getElementById('toggle-password') as HTMLButtonElement;
+    const eyeIcon = document.getElementById('eye-icon');
+    const eyeOffIcon = document.getElementById('eye-off-icon');
 
     let isLogin = true;
+
+    function setPasswordVisibility(visible: boolean) {
+      passwordInput.type = visible ? 'text' : 'password';
+      togglePasswordBtn.setAttribute('aria-pressed', String(visible));
+      togglePasswordBtn.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+      eyeIcon?.classList.toggle('hidden', visible);
+      eyeOffIcon?.classList.toggle('hidden', !visible);
+    }
+
+    togglePasswordBtn?.addEventListener('click', () => {
+      setPasswordVisibility(passwordInput.type === 'password');
+    });
 
     // Check session on load
     const init = async () => {
@@ -134,6 +172,7 @@ import Layout from '../layouts/Layout.astro';
         submitBtn!.textContent = 'Sign In';
         nameField?.classList.add('hidden');
         nameInput.required = false;
+        passwordInput.autocomplete = 'current-password';
         magicLinkSection?.classList.remove('hidden');
       } else {
         tabSignup.classList.add('border-[#006AFF]', 'dark:border-[#2E85FF]', 'text-[#0A0523]', 'dark:text-[#F5F5FC]');
@@ -147,8 +186,10 @@ import Layout from '../layouts/Layout.astro';
         submitBtn!.textContent = 'Sign Up';
         nameField?.classList.remove('hidden');
         nameInput.required = true;
+        passwordInput.autocomplete = 'new-password';
         magicLinkSection?.classList.add('hidden');
       }
+      setPasswordVisibility(false);
       errorMessage?.classList.add('hidden');
       message?.classList.add('hidden');
     }
