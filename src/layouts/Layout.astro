@@ -33,11 +33,14 @@ const websiteSchema = isHome ? {
 ---
 
 <!doctype html>
-<html lang="en" class="dark:bg-zinc-950 dark:text-zinc-100">
+<html lang="en" class="dark:bg-[#09071A] dark:text-[#F5F5FC]">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="google-adsense-account" content="ca-pub-3761379907546939" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 		{noindex && <meta name="robots" content="noindex, nofollow" />}
 		{websiteSchema && <script type="application/ld+json" is:inline set:html={JSON.stringify(websiteSchema)} />}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -92,23 +95,24 @@ const websiteSchema = isHome ? {
 			window.localStorage.setItem('theme', theme);
 		</script>
 	</head>
-	<body class="flex flex-col min-h-screen bg-white dark:bg-zinc-950 font-sans antialiased text-gray-900 dark:text-zinc-100 transition-colors duration-300">
+	<body class="flex flex-col min-h-screen font-sans antialiased text-[#0A0523] dark:text-[#F5F5FC] transition-colors duration-300">
 		<Navbar />
 		<main class="flex-grow">
 			<slot />
 		</main>
-		<footer class="border-t border-gray-100 dark:border-zinc-800 py-12 bg-gray-50 dark:bg-zinc-900/50">
-			<div class="max-w-7xl mx-auto px-4">
-				<div class="flex flex-col md:flex-row justify-between items-center gap-8">
-					<div class="text-sm text-gray-500">
-						&copy; {new Date().getFullYear()} yourtool.in. All rights reserved.
+		<footer class="mt-16 pb-10 px-4 sm:px-6 lg:px-10">
+			<div class="max-w-7xl mx-auto toools-card-secondary px-6 sm:px-10 py-8">
+				<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+					<div class="flex items-center gap-2.5 text-sm font-medium text-[#56526E] dark:text-[#A4A1BD]">
+						<span class="h-2.5 w-2.5 rounded-full bg-[#006AFF] inline-block"></span>
+						<span>&copy; {new Date().getFullYear()} <strong class="text-[#0A0523] dark:text-[#F5F5FC]">yourtool.in</strong>. All rights reserved.</span>
 					</div>
 					<div class="flex flex-wrap justify-center gap-6">
-						<a href="/about-us" class="text-sm text-gray-500 hover:text-black dark:hover:text-white transition-colors">About Us</a>
-						<a href="/how-to-use" class="text-sm text-gray-500 hover:text-black dark:hover:text-white transition-colors">How To Use</a>
-						<a href="/contact-us" class="text-sm text-gray-500 hover:text-black dark:hover:text-white transition-colors">Contact Us</a>
-						<a href="/privacy-policy" class="text-sm text-gray-500 hover:text-black dark:hover:text-white transition-colors">Privacy Policy</a>
-						<a href="/terms-and-conditions" class="text-sm text-gray-500 hover:text-black dark:hover:text-white transition-colors">Terms & Conditions</a>
+						<a href="/about-us" class="text-sm font-medium text-[#56526E] dark:text-[#A4A1BD] hover:text-[#006AFF] dark:hover:text-[#2E85FF] transition-colors">About Us</a>
+						<a href="/how-to-use" class="text-sm font-medium text-[#56526E] dark:text-[#A4A1BD] hover:text-[#006AFF] dark:hover:text-[#2E85FF] transition-colors">How To Use</a>
+						<a href="/contact-us" class="text-sm font-medium text-[#56526E] dark:text-[#A4A1BD] hover:text-[#006AFF] dark:hover:text-[#2E85FF] transition-colors">Contact Us</a>
+						<a href="/privacy-policy" class="text-sm font-medium text-[#56526E] dark:text-[#A4A1BD] hover:text-[#006AFF] dark:hover:text-[#2E85FF] transition-colors">Privacy Policy</a>
+						<a href="/terms-and-conditions" class="text-sm font-medium text-[#56526E] dark:text-[#A4A1BD] hover:text-[#006AFF] dark:hover:text-[#2E85FF] transition-colors">Terms & Conditions</a>
 					</div>
 				</div>
 			</div>
