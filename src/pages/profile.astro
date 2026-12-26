@@ -1,0 +1,109 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="My Account & Submissions | yourtool.in" noindex={true}>
+  <div id="profile-loading" class="min-h-[60vh] flex items-center justify-center">
+    <div class="flex flex-col items-center gap-4">
+      <div class="h-9 w-9 animate-spin rounded-full border-2 border-[#002B5C] dark:border-[#E1FF00] border-t-transparent"></div>
+      <p class="font-mono text-xs uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3]">Loading Account...</p>
+    </div>
+  </div>
+
+  <div id="profile-content" class="hidden mx-auto max-w-5xl px-4 py-16 sm:py-16 sm:px-6 lg:px-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="nothing-pill-accent px-3.5 py-1 mb-3">ACCOUNT // PROFILE</span>
+        <h1 class="font-display text-3xl sm:text-[2.75rem] leading-[1.08] text-[#000000] dark:text-[#FFFFFF]">
+          Your Profile &amp; Submissions
+        </h1>
+        <p id="profile-email-display" class="mt-2 font-mono text-xs uppercase tracking-[0.04em] text-[#525252] dark:text-[#A3A3A3]"></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <a id="admin-link" href="/admin" class="hidden nothing-pill-accent px-4 py-2 text-xs">
+          Admin Panel &rarr;
+        </a>
+        <a href="/my-tools" class="nothing-btn-primary px-5 py-2.5">Open Workspace</a>
+        <button id="profile-logout-btn" class="nothing-btn-secondary px-5 py-2.5 cursor-pointer">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    import { supabase } from '../lib/supabase';
+    import { sanitizeClientUrl, escapeHtml } from '../lib/url';
+
+    async function initProfile() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) {
+        window.location.href = '/login?next=/profile';
+        return;
+      }
+
+      const user = session.user;
+      document.getElementById('profile-email-display')!.textContent = user.email || '';
+      (document.getElementById('profile-name') as HTMLInputElement).value = user.user_metadata?.full_name || '';
+
+      const [
+        { data: profile },
+        { count: linksCount },
+        { count: colsCount },
+        { data: submissions }
+      ] = await Promise.all([
+        supabase.from('profiles').select('role').eq('id', user.id).single(),
+        supabase.from('links').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
+        supabase.from('categories').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
+        supabase.from('submissions').select('*').eq('user_id', user.id).order('created_at', { ascending: false })
+      ]);
+
+      const role = profile?.role || 'user';
+      (document.getElementById('profile-role') as HTMLInputElement).value = role.toUpperCase();
+      if (role === 'admin') {
+        document.getElementById('admin-link')?.classList.remove('hidden');
+      }
+
+      document.getElementById('stat-links')!.textContent = String(linksCount ?? 0);
+      document.getElementById('stat-collections')!.textContent = String(colsCount ?? 0);
+      document.getElementById('stat-submissions')!.textContent = String(submissions?.length ?? 0);
+
+      const listEl = document.getElementById('my-submissions-list')!;
+      if (!submissions || submissions.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-10 text-center">
+            <p class="text-sm text-[#525252] dark:text-[#A3A3A3] mb-4">You haven't submitted any tools or websites to Hidden Gems yet.</p>
+            <a href="/submit" class="nothing-btn-primary px-6 py-2.5">Submit Your First Gem</a>
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = submissions.map((sub: any) => {
+          const safeUrl = sanitizeClientUrl(sub.url);
+          const statusStyle =
+            sub.status === 'approved'
+              ? 'bg-[#E1FF00] text-black border border-black'
+              : sub.status === 'rejected'
+                ? 'bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 border border-red-600/30'
+                : 'bg-[#F5F5F5] dark:bg-[#1A1A1A] text-[#525252] dark:text-[#A3A3A3] border border-black/20 dark:border-white/20';
+          return `
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="font-display text-lg text-[#000000] dark:text-[#FFFFFF] hover:underline truncate">${escapeHtml(sub.title)}</a>
+                  <span class="font-mono text-[10px] uppercase px-2 py-0.5 rounded-full border border-black/20 dark:border-white/20 text-[#525252] dark:text-[#A3A3A3]">${escapeHtml(sub.type || 'tool')}</span>
+                </div>
+                <p class="font-mono text-[11px] text-[#525252] dark:text-[#A3A3A3] truncate mt-0.5">${escapeHtml(sub.url)}</p>
+              </div>
+              <div class="flex items-center gap-3 flex-shrink-0">
+                <span class="font-mono text-[10px] uppercase tracking-[0.05em] px-3 py-1 rounded-full ${statusStyle}">
+                  ${escapeHtml(sub.status)}
+                </span>
+                ${sub.status === 'approved' ? `<a href="/directory?q=${encodeURIComponent(sub.title)}" class="font-mono text-[11px] uppercase text-[#002B5C] dark:text-[#E1FF00] hover:underline">View &rarr;</a>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    initProfile();
+  </script>
+</html>

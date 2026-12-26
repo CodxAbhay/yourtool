@@ -33,7 +33,7 @@ import FAQ from '../components/FAQ.astro';
       </div>
 
       <!-- Mock Browser Window -->
-      <div class="nothing-window relative overflow-hidden max-w-4xl mx-auto h-[540px] flex flex-col scale-up">
+      <div class="nothing-window relative overflow-hidden max-w-4xl mx-auto min-h-[580px] md:h-[540px] flex flex-col scale-up">
         <!-- Mock Window Title Bar -->
         <div class="bg-[#F5F5F5] dark:bg-[#141414] px-4 py-2.5 flex items-center justify-between gap-3 border-b border-black dark:border-white/25">
           <div class="flex items-center gap-1.5">
@@ -52,10 +52,10 @@ import FAQ from '../components/FAQ.astro';
         </div>
 
         <!-- Workspace Inside Simulator -->
-        <div class="flex flex-1 overflow-hidden relative">
+        <div class="flex flex-col md:flex-row flex-1 overflow-hidden relative">
           
           <!-- Mock Sidebar -->
-          <div class="w-64 border-r border-black/15 dark:border-white/15 flex flex-col bg-[#F5F5F5] dark:bg-[#101010] select-none">
+          <div class="w-full md:w-64 border-b md:border-b-0 md:border-r border-black/15 dark:border-white/15 flex flex-col bg-[#F5F5F5] dark:bg-[#101010] select-none max-h-[210px] md:max-h-none flex-shrink-0">
             <!-- Sidebar Header -->
             <div class="p-4 flex items-center justify-between border-b border-black/10 dark:border-white/10">
               <div class="flex items-center gap-2">
@@ -103,7 +103,7 @@ import FAQ from '../components/FAQ.astro';
           <!-- Mock Workspace Main View -->
           <div class="flex-grow flex flex-col bg-[#FFFFFF] dark:bg-[#080808] overflow-hidden">
             <!-- Workspace Top Bar -->
-            <div class="sticky top-0 bg-white/95 dark:bg-[#080808]/95 border-b border-black/15 dark:border-white/15 p-3 flex items-center justify-between backdrop-blur-sm">
+            <div class="sticky top-0 bg-white/95 dark:bg-[#080808]/95 border-b border-black/15 dark:border-white/15 p-3 flex flex-wrap items-center justify-between gap-2 backdrop-blur-sm">
               <div class="flex items-center gap-2 min-w-0">
                 <span id="sim-active-emoji" class="text-base">🚀</span>
                 <h3 id="sim-active-title" class="font-display text-base text-[#000000] dark:text-[#FFFFFF] truncate">Launchpad</h3>
@@ -471,6 +471,9 @@ import FAQ from '../components/FAQ.astro';
           <div class="flex flex-wrap gap-3">
             <a href="/my-tools" class="inline-flex items-center justify-center rounded-full bg-[#E1FF00] text-black border border-black px-7 py-3 font-mono text-xs uppercase tracking-[0.05em] hover:bg-white transition-colors">
               Open Workspace
+            </a>
+            <a href="/save" class="inline-flex items-center justify-center rounded-full border border-white/50 hover:border-[#E1FF00] hover:text-[#E1FF00] px-7 py-3 font-mono text-xs uppercase tracking-[0.05em] text-white transition-colors">
+              Get 1-Click Bookmarklet
             </a>
             <a href="/login" class="inline-flex items-center justify-center rounded-full border border-white/50 hover:border-[#E1FF00] hover:text-[#E1FF00] px-7 py-3 font-mono text-xs uppercase tracking-[0.05em] text-white transition-colors">
               Create Free Account

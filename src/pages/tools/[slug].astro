@@ -1,0 +1,377 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { supabase } from '../../lib/supabase';
+import { getHostname, sanitizeClientUrl, slugify } from '../../lib/url';
+
+export const prerender = false;
+
+const { slug } = Astro.params;
+const lookup = (slug || '').trim();
+
+let tool: any = null;
+let categoryName = 'General';
+let relatedTools: any[] = [];
+
+if (lookup) {
+  const [{ data: allTools }, { data: cats }] = await Promise.all([
+    supabase.from('tools_directory').select('*').order('upvotes', { ascending: false }),
+    supabase.from('categories').select('id, name').is('user_id', null),
+  ]);
+
+  const catMap = Object.fromEntries((cats || []).map((c: any) => [c.id, c.name]));
+
+  const tools = (allTools || []).map((t: any) => ({
+    ...t,
+    computedSlug: t.slug || slugify(t.title || 'tool', String(t.id).slice(0, 6)),
+    categoryName: catMap[t.category_id] || t.category || 'General',
+  }));
+
+  tool =
+    tools.find((t: any) => t.slug === lookup) ||
+    tools.find((t: any) => t.computedSlug === lookup) ||
+    tools.find((t: any) => String(t.id) === lookup) ||
+    null;
+
+  if (tool) {
+    categoryName = tool.categoryName;
+    relatedTools = tools
+      .filter((t: any) => t.id !== tool.id && t.categoryName === categoryName)
+      .slice(0, 3);
+    if (relatedTools.length < 3) {
+      const others = tools.filter(
+        (t: any) => t.id !== tool.id && !relatedTools.some((r: any) => r.id === t.id)
+      );
+      relatedTools = [...relatedTools, ...others].slice(0, 3);
+    }
+  }
+}
+
+if (!tool) {
+  return Astro.redirect('/404');
+}
+
+const safeToolUrl = sanitizeClientUrl(tool.url, 'https://yourtool.in/directory');
+const hostname = getHostname(safeToolUrl);
+const canonicalURL = `https://yourtool.in/tools/${encodeURIComponent(tool.slug || slugify(tool.title || 'tool', String(tool.id).slice(0, 6)))}`;
+const pricingLabel = (tool.pricing || 'free').replace('_', ' ').toUpperCase();
+const typeLabel = (tool.type || 'tool').toUpperCase();
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: tool.title,
+  applicationCategory: categoryName,
+  operatingSystem: 'Web',
+  url: safeToolUrl,
+  description: tool.description || `${tool.title} on yourtool.in Hidden Gems directory.`,
+  offers: {
+    '@type': 'Offer',
+    price: tool.pricing === 'paid' ? undefined : '0',
+    priceCurrency: 'USD',
+  },
+};
+---
+
+<Layout
+  title={`${tool.title} — ${categoryName} | yourtool.in`}
+  description={tool.description || `Explore ${tool.title} (${categoryName}) on yourtool.in. Save it to your personal workspace or discover alternatives.`}
+  jsonLd={softwareSchema}
+  breadcrumbs={[{ name: 'Home', url: 'https://yourtool.in/' }, { name: 'Directory', url: 'https://yourtool.in/directory' }, { name: categoryName, url: `https://yourtool.in/directory?category=${encodeURIComponent(categoryName)}` }, { name: tool.title, url: canonicalURL.toString() }]}
+>
+  <div class="mx-auto max-w-5xl px-4 py-12 sm:py-16 sm:px-6 lg:px-10">
+    <!-- Breadcrumbs -->
+    <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3]">
+      <a href="/" class="hover:text-[#000000] dark:hover:text-[#E1FF00]">Home</a>
+      <span>/</span>
+      <a href="/directory" class="hover:text-[#000000] dark:hover:text-[#E1FF00]">Hidden Gems</a>
+      <span>/</span>
+      <a href={`/directory?category=${encodeURIComponent(categoryName)}`} class="hover:text-[#000000] dark:hover:text-[#E1FF00]">{categoryName}</a>
+      <span>/</span>
+      <span class="text-[#000000] dark:text-[#FFFFFF] truncate max-w-[200px]">{tool.title}</span>
+    </nav>
+
+    <!-- Main Spec Window -->
+    <div class="nothing-window overflow-hidden">
+      <div class="flex items-center justify-between border-b border-black dark:border-white/25 bg-[#F5F5F5] dark:bg-[#141414] px-5 py-3">
+        <div class="flex items-center gap-2">
+          <span class="h-2.5 w-2.5 rounded-full bg-[#E1FF00] border border-black inline-block"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.06em] text-[#000000] dark:text-[#F5F5F5]">
+            TOOL_SPEC // {typeLabel}
+          </span>
+        </div>
+        <span class="font-mono text-[10px] text-[#525252] dark:text-[#A3A3A3] uppercase">{hostname}</span>
+      </div>
+
+      <div class="p-7 sm:p-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="flex items-center gap-5">
+            <div class="flex h-20 w-20 flex-shrink-0 items-center justify-center rounded-xl border border-black/20 dark:border-white/20 bg-[#F5F5F5] dark:bg-[#1A1A1A] p-3.5">
+              {sanitizeClientUrl(tool.favicon_url, '') ? (
+                <img src={sanitizeClientUrl(tool.favicon_url, '')} alt={tool.title} class="h-full w-full object-contain" />
+              ) : (
+                <span class="font-mono text-xl font-bold">{tool.title?.slice(0, 2).toUpperCase()}</span>
+              )}
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                <a href={`/directory?category=${encodeURIComponent(categoryName)}`} class="nothing-pill-accent px-3 py-0.5 text-[10px]">
+                  {categoryName}
+                </a>
+                <span class="font-mono text-[10px] uppercase tracking-[0.05em] px-2.5 py-0.5 rounded-full border border-black/25 dark:border-white/25 text-[#525252] dark:text-[#A3A3A3]">
+                  {pricingLabel}
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.05em] px-2.5 py-0.5 rounded-full border border-black/25 dark:border-white/25 text-[#525252] dark:text-[#A3A3A3]">
+                  {typeLabel}
+                </span>
+              </div>
+              <h1 class="font-display text-3xl sm:text-5xl leading-[1.05] text-[#000000] dark:text-[#FFFFFF]">
+                {tool.title}
+              </h1>
+            </div>
+          </div>
+
+          <button
+            id="tool-upvote-btn"
+            data-tool-id={tool.id}
+            class="nothing-btn-secondary px-6 py-3.5 gap-2.5 self-start sm:self-center cursor-pointer"
+          >
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 21l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.18L12 21z" />
+            </svg>
+            <span>Upvote</span>
+            <span id="tool-upvotes-count" class="font-bold">{tool.upvotes || 0}</span>
+          </button>
+        </div>
+
+        <hr class="nothing-dotted-rule my-7" />
+
+        <p class="text-base sm:text-lg leading-relaxed text-[#525252] dark:text-[#A3A3A3]">
+          {tool.description || 'Curated utility verified by the yourtool.in community.'}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={safeToolUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nothing-btn-primary px-8 py-4 gap-2"
+          >
+            Visit Website
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+
+          <button
+            id="save-to-workspace-btn"
+            data-tool-json={JSON.stringify({
+              id: tool.id,
+              title: tool.title,
+              url: safeToolUrl,
+              description: tool.description || '',
+              favicon_url: tool.favicon_url || '',
+              type: tool.type || 'tool',
+              category: categoryName,
+            })}
+            class="nothing-btn-secondary px-7 py-4 gap-2 cursor-pointer"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span id="save-workspace-label">Save to Workspace</span>
+          </button>
+
+          <button id="share-tool-btn" class="nothing-btn-secondary px-6 py-4 gap-2 cursor-pointer">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 10.742l4.757 2.227M14 8.5a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zM8.684 13.258l4.757-2.227M14 15.5a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+            </svg>
+            <span>Copy Link</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Tools / Alternatives -->
+    {relatedTools.length > 0 && (
+      <section class="mt-14">
+        <div class="flex items-end justify-between gap-4 mb-5">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3]">
+              SIMILAR // ALTERNATIVES
+            </span>
+            <h2 class="mt-1 font-display text-2xl sm:text-3xl text-[#000000] dark:text-[#FFFFFF]">
+              More in {categoryName}
+            </h2>
+          </div>
+          <a href={`/directory?category=${encodeURIComponent(categoryName)}`} class="font-mono text-xs uppercase tracking-[0.05em] text-[#002B5C] dark:text-[#E1FF00] hover:underline">
+            Explore Category &rarr;
+          </a>
+        </div>
+
+        <hr class="nothing-dotted-rule mb-6" />
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {relatedTools.map((rel: any) => (
+            <a href={`/tools/${encodeURIComponent(rel.computedSlug)}`} class="nothing-card nothing-card-hover group p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="h-10 w-10 rounded-md border border-black/20 dark:border-white/20 bg-[#F5F5F5] dark:bg-[#161616] p-2 flex items-center justify-center">
+                    {sanitizeClientUrl(rel.favicon_url, '') ? (
+                      <img src={sanitizeClientUrl(rel.favicon_url, '')} alt={rel.title} class="h-full w-full object-contain" loading="lazy" />
+                    ) : (
+                      <span class="h-3 w-3 rounded-full bg-black dark:bg-[#E1FF00]"></span>
+                    )}
+                  </div>
+                  <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-full border border-black/20 dark:border-white/20">
+                    ♥ {rel.upvotes || 0}
+                  </span>
+                </div>
+                <h3 class="font-display text-xl text-[#000000] dark:text-[#FFFFFF] truncate group-hover:underline">{rel.title}</h3>
+                <p class="mt-2 text-sm text-[#525252] dark:text-[#A3A3A3] line-clamp-2">{rel.description}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between font-mono text-[10px] uppercase text-[#525252] dark:text-[#A3A3A3]">
+                <span class="truncate">{rel.categoryName}</span>
+                <span class="text-[#002B5C] dark:text-[#E1FF00]">Inspect &rarr;</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <div id="tool-toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-[100] flex flex-col items-center sm:items-end gap-2 pointer-events-none pb-[env(safe-area-inset-bottom)]"></div>
+
+  <script>
+    import { supabase } from '../../lib/supabase';
+    import { copyTextSafely, normalizeUrl, safeParseJsonArray } from '../../lib/url';
+
+    function showToast(msg: string, isError = false) {
+      const container = document.getElementById('tool-toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = `px-5 py-3 rounded-full font-mono text-xs uppercase tracking-[0.04em] border shadow-lg ${
+        isError ? 'bg-red-600 text-white border-red-700' : 'bg-black dark:bg-[#E1FF00] text-[#E1FF00] dark:text-black border-black'
+      }`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    const upvoteBtn = document.getElementById('tool-upvote-btn') as HTMLButtonElement | null;
+    const upvotesCount = document.getElementById('tool-upvotes-count');
+
+    upvoteBtn?.addEventListener('click', async () => {
+      const toolId = upvoteBtn.dataset.toolId;
+      if (!toolId) return;
+      upvoteBtn.disabled = true;
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+        if (session?.access_token) headers['Authorization'] = `Bearer ${session.access_token}`;
+
+        const res = await fetch('/api/upvote', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ toolId }),
+        });
+        const result = await res.json();
+        if (!res.ok || result.error) throw new Error(result.error || 'Failed to upvote');
+
+        if (upvotesCount && typeof result.upvotes === 'number') {
+          upvotesCount.textContent = String(result.upvotes);
+        } else if (upvotesCount) {
+          upvotesCount.textContent = String(parseInt(upvotesCount.textContent || '0') + 1);
+        }
+        showToast(result.upvoted === false ? 'Upvote removed' : 'Upvoted!');
+      } catch (err: any) {
+        showToast(err.message || 'Could not upvote', true);
+      } finally {
+        upvoteBtn.disabled = false;
+      }
+    });
+
+    const saveBtn = document.getElementById('save-to-workspace-btn') as HTMLButtonElement | null;
+    const saveLabel = document.getElementById('save-workspace-label');
+
+    saveBtn?.addEventListener('click', async () => {
+      const raw = saveBtn.dataset.toolJson;
+      if (!raw) return;
+      let tool: any = null;
+      try {
+        tool = JSON.parse(raw);
+      } catch {
+        showToast('Invalid tool data', true);
+        return;
+      }
+      saveBtn.disabled = true;
+
+      try {
+        const { data: { session } } = await supabase.auth.getSession();
+        const norm = normalizeUrl(tool.url);
+
+        if (session) {
+          const { data: existingLinks } = await supabase
+            .from('links')
+            .select('id, url')
+            .eq('user_id', session.user.id);
+
+          const already = (existingLinks || []).some((l: any) => normalizeUrl(l.url) === norm);
+          if (already) {
+            showToast('Already in your workspace');
+            if (saveLabel) saveLabel.textContent = 'Saved in Workspace ✓';
+            return;
+          }
+
+          const { error } = await supabase.from('links').insert([
+            {
+              user_id: session.user.id,
+              url: tool.url,
+              title: tool.title,
+              description: tool.description,
+              favicon_url: tool.favicon_url,
+              type: tool.type === 'tool' ? 'tool' : 'website',
+              position: (existingLinks || []).length,
+            },
+          ]);
+          if (error) throw error;
+        } else {
+          const LS_LINKS = 'yt_links_v3';
+          const localLinks = safeParseJsonArray(localStorage.getItem(LS_LINKS));
+          const already = localLinks.some((l: any) => normalizeUrl(l.url) === norm);
+          if (already) {
+            showToast('Already in your guest workspace');
+            if (saveLabel) saveLabel.textContent = 'Saved in Workspace ✓';
+            return;
+          }
+          localLinks.push({
+            id: 'l_' + Date.now(),
+            url: tool.url,
+            title: tool.title,
+            description: tool.description,
+            favicon_url: tool.favicon_url,
+            category_id: null,
+            type: tool.type === 'tool' ? 'tool' : 'website',
+            tags: tool.category ? [tool.category.replace(/[^\w\s-]/g, '').trim().toLowerCase().split(' ')[0]].filter(Boolean) : [],
+            is_starred: false,
+            position: localLinks.length,
+            created_at: new Date().toISOString(),
+          });
+          localStorage.setItem(LS_LINKS, JSON.stringify(localLinks));
+        }
+
+        if (saveLabel) saveLabel.textContent = 'Saved to Workspace ✓';
+        showToast('Saved to Workspace!');
+      } catch (err: any) {
+        showToast(err.message || 'Failed to save', true);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('share-tool-btn')?.addEventListener('click', async () => {
+      const ok = await copyTextSafely(window.location.href);
+      showToast(ok ? 'Page link copied!' : 'Could not copy link automatically', !ok);
+    });
+  </script>
+</Layout>

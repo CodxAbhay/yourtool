@@ -1,9 +1,5 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { supabase } from '../lib/supabase';
-
-const { data: { session } } = await supabase.auth.getSession();
-const user = session?.user;
 ---
 
 <Layout title="My Workspace | yourtool.in" noindex={true}>
@@ -11,27 +7,30 @@ const user = session?.user;
     footer { display: none !important; }
     main { flex-grow: 1; display: flex; flex-direction: column; overflow: hidden; }
 
-    /* Workspace fills viewport below sticky navbar */
     .workspace-shell {
       flex: 1;
       display: flex;
       overflow: hidden;
       height: calc(100vh - 65px);
+      height: calc(100dvh - 65px);
     }
 
-    /* Sidebar */
     .ws-sidebar {
-      width: 280px;
-      min-width: 280px;
+      width: min(280px, 85vw);
+      min-width: min(280px, 85vw);
       display: flex;
       flex-direction: column;
       border-right: 1px solid;
       overflow: hidden;
       height: 100vh;
+      height: 100dvh;
     }
     @media (min-width: 1024px) {
       .ws-sidebar {
+        width: 280px;
+        min-width: 280px;
         height: calc(100vh - 65px);
+        height: calc(100dvh - 65px);
       }
     }
 
@@ -41,98 +40,60 @@ const user = session?.user;
       overflow-x: hidden;
     }
 
-    /* Custom thin scrollbar inside sidebar */
     .ws-sidebar-inner::-webkit-scrollbar { width: 4px; }
     .ws-sidebar-inner::-webkit-scrollbar-track { background: transparent; }
     .ws-sidebar-inner::-webkit-scrollbar-thumb { background: #a1a1aa; border-radius: 9999px; }
     .dark .ws-sidebar-inner::-webkit-scrollbar-thumb { background: #3f3f46; }
 
-    /* Main content scrollbar */
     .ws-main::-webkit-scrollbar { width: 6px; }
     .ws-main::-webkit-scrollbar-track { background: transparent; }
     .ws-main::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 9999px; }
     .dark .ws-main::-webkit-scrollbar-thumb { background: #3f3f46; }
 
-    /* Sortable ghost */
     .sortable-ghost { opacity: 0.25; }
     .sortable-drag { z-index: 999; }
     .sortable-chosen { cursor: grabbing; }
 
-    /* Link card drag handle */
     .link-card:hover .card-drag-handle { opacity: 1; }
 
-    /* Collection item active indicator */
     .collection-item.active {
       border-left-width: 3px;
       padding-left: 13px;
     }
 
-    /* Context menu */
-    .ctx-menu {
-      animation: ctxIn 0.15s ease-out;
-    }
+    .ctx-menu { animation: ctxIn 0.15s ease-out; }
     @keyframes ctxIn {
       from { opacity: 0; transform: scale(0.95); }
       to { opacity: 1; transform: scale(1); }
     }
 
-    /* Modal overlay animation */
-    .modal-overlay {
-      animation: fadeOverlay 0.2s ease-out;
-    }
-    @keyframes fadeOverlay {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-    .modal-content {
-      animation: zoomModal 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+    .modal-content { animation: zoomModal 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
     @keyframes zoomModal {
-      from { opacity: 0; transform: scale(0.92) translateY(10px); }
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    /* Mobile sidebar slide */
-    .sidebar-backdrop {
-      animation: fadeOverlay 0.2s ease-out;
-    }
-    .sidebar-slide-in {
-      animation: slideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    @keyframes slideIn {
-      from { transform: translateX(-100%); }
-      to { transform: translateX(0); }
-    }
-
-    /* Toast animation */
-    .toast-enter {
-      animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+    .toast-enter { animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
     @keyframes toastIn {
       from { opacity: 0; transform: translateX(100%); }
       to { opacity: 1; transform: translateX(0); }
     }
-    .toast-exit {
-      animation: toastOut 0.3s ease-in forwards;
-    }
+    .toast-exit { animation: toastOut 0.25s ease-in forwards; }
     @keyframes toastOut {
       to { opacity: 0; transform: translateX(100%); }
     }
 
-    /* Checkbox styling */
     .link-checkbox {
       appearance: none;
       width: 18px;
       height: 18px;
-      border: 2px solid #d4d4d8;
-      border-radius: 5px;
+      border: 2px solid rgba(0, 0, 0, 0.35);
+      border-radius: 4px;
       cursor: pointer;
       position: relative;
       flex-shrink: 0;
     }
-    .dark .link-checkbox {
-      border-color: #52525b;
-    }
+    .dark .link-checkbox { border-color: rgba(255, 255, 255, 0.35); }
     .link-checkbox:checked {
       background: #002B5C;
       border-color: #002B5C;
@@ -149,16 +110,9 @@ const user = session?.user;
       transform: rotate(45deg);
     }
 
-    /* Emoji / color grid hover */
-    .picker-item {
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    .picker-item:hover {
-      transform: scale(1.2);
-    }
+    .picker-item { cursor: pointer; transition: transform 0.15s ease; }
+    .picker-item:hover { transform: scale(1.15); }
 
-    /* Skeleton loader */
     .skeleton {
       background: linear-gradient(90deg, #EFEFEF 25%, #E3E3E3 50%, #EFEFEF 75%);
       background-size: 200% 100%;
@@ -174,48 +128,40 @@ const user = session?.user;
       100% { background-position: -200% 0; }
     }
 
-    /* Blocked links list scrollbar */
-    #blocked-links-list::-webkit-scrollbar { width: 4px; }
-    #blocked-links-list::-webkit-scrollbar-track { background: transparent; }
-    #blocked-links-list::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 9999px; }
-    .dark #blocked-links-list::-webkit-scrollbar-thumb { background: #3f3f46; }
-
-    /* Masonry view columns adjustments */
     .break-inside-avoid {
       break-inside: avoid-column;
       -webkit-column-break-inside: avoid;
     }
 
-    /* Collaborator list item styling */
-    .collab-item:hover .collab-remove {
-      opacity: 1;
-    }
+    .collab-item:hover .collab-remove { opacity: 1; }
   </style>
 
   <!-- WORKSPACE SHELL -->
   <div class="workspace-shell" id="workspace-shell">
-
-    <!-- MOBILE SIDEBAR BACKDROP -->
-    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-black/50 dark:bg-black/75 backdrop-blur-xs hidden lg:hidden sidebar-backdrop" aria-hidden="true"></div>
+    <!-- MOBILE & TABLET SIDEBAR BACKDROP -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-[55] bg-black/50 dark:bg-black/75 backdrop-blur-xs hidden lg:hidden" aria-hidden="true"></div>
 
     <!-- LEFT SIDEBAR -->
-    <aside id="ws-sidebar" class="ws-sidebar bg-[#F5F5F5] dark:bg-[#101010] border-black/15 dark:border-white/15 fixed top-0 left-0 lg:relative z-50 h-full -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
+    <aside id="ws-sidebar" class="ws-sidebar bg-[#F5F5F5] dark:bg-[#101010] border-black/15 dark:border-white/15 fixed top-0 left-0 lg:relative z-[60] lg:z-30 h-full -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out">
       <!-- Sidebar Header -->
       <div class="px-5 pt-5 pb-3 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <span class="h-2.5 w-2.5 rounded-full bg-[#E1FF00] border border-black inline-block"></span>
           <h2 class="font-ndot text-sm tracking-[0.08em] uppercase text-[#000000] dark:text-[#FFFFFF]">Workspace</h2>
         </div>
-        <button id="close-sidebar-btn" class="lg:hidden p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-[#525252] dark:text-[#A3A3A3]">
+        <button id="close-sidebar-btn" aria-label="Close sidebar" class="lg:hidden p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-[#525252] dark:text-[#A3A3A3] cursor-pointer">
           <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <!-- Global Search -->
-      <div class="px-4 pb-3">
+      <!-- Global Search + Command Palette Trigger -->
+      <div class="px-4 pb-3 space-y-2">
         <div class="relative">
           <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#000000] dark:text-[#F5F5F5]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input type="text" id="global-search" placeholder="SEARCH LINKS... (CTRL+K)" class="nothing-input w-full pl-9 pr-3 py-2 text-xs" />
+          <input type="text" id="global-search" placeholder="FILTER LINKS..." class="nothing-input w-full pl-9 pr-14 py-2 text-xs" />
+          <button type="button" id="open-cmd-palette-btn" title="Open Command Palette (Ctrl+K)" class="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[9px] uppercase px-2 py-0.5 rounded-full border border-black/25 dark:border-white/25 bg-white dark:bg-[#1A1A1A] text-[#525252] dark:text-[#A3A3A3] hover:bg-[#E1FF00] hover:text-black cursor-pointer">
+            ⌘K
+          </button>
         </div>
       </div>
 
@@ -231,12 +177,21 @@ const user = session?.user;
 
         <!-- All Collections -->
         <div class="mb-2">
-          <div class="flex items-center justify-between px-2 py-2">
-            <span class="font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#525252] dark:text-[#A3A3A3]">Collections</span>
-            <span id="collection-count-badge" class="font-mono text-[10px] font-medium text-[#525252] dark:text-[#A3A3A3]">0</span>
+          <div class="flex items-center justify-between px-2 py-2 gap-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-[#525252] dark:text-[#A3A3A3]">Collections</span>
+              <span id="collection-count-badge" class="font-mono text-[10px] font-medium text-[#525252] dark:text-[#A3A3A3]">0</span>
+            </div>
+            <select id="col-sort-select" aria-label="Sort collections" title="Sort collections" class="bg-transparent font-mono text-[9px] uppercase tracking-[0.04em] text-[#525252] dark:text-[#A3A3A3] hover:text-black dark:hover:text-[#E1FF00] focus:outline-none cursor-pointer">
+              <option value="custom">Custom</option>
+              <option value="newest">Last Added</option>
+              <option value="oldest">Oldest</option>
+              <option value="az">A–Z</option>
+              <option value="za">Z–A</option>
+              <option value="count">Most Links</option>
+            </select>
           </div>
           <div id="collections-list" class="space-y-0.5">
-            <!-- Skeleton loaders -->
             <div class="skeleton h-9 w-full mb-1"></div>
             <div class="skeleton h-9 w-full mb-1"></div>
             <div class="skeleton h-9 w-3/4"></div>
@@ -268,6 +223,12 @@ const user = session?.user;
             Export
           </button>
         </div>
+
+        <!-- Bookmarklet / Quick Save Link -->
+        <a href="/save" class="mt-3 flex items-center justify-between rounded-xl border border-black/15 dark:border-white/15 bg-white dark:bg-[#161616] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.04em] text-[#525252] dark:text-[#A3A3A3] hover:border-black dark:hover:border-[#E1FF00] hover:text-black dark:hover:text-[#E1FF00] transition-colors">
+          <span>+ Browser Bookmarklet</span>
+          <span>&rarr;</span>
+        </a>
       </div>
     </aside>
 
@@ -275,22 +236,21 @@ const user = session?.user;
     <div class="ws-main flex-1 flex flex-col overflow-y-auto bg-[#FFFFFF] dark:bg-[#080808]" id="ws-main">
       <!-- Top Bar -->
       <div class="sticky top-0 z-20 bg-white/95 dark:bg-[#080808]/95 backdrop-blur-md border-b border-black/15 dark:border-white/15">
-        <div class="flex items-center justify-between px-4 sm:px-6 py-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <!-- Mobile hamburger -->
-            <button id="open-sidebar-btn" class="lg:hidden p-2 -ml-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-[#000000] dark:text-[#F5F5F5]">
+        <div class="flex flex-wrap items-center justify-between px-3 sm:px-6 py-2.5 sm:py-3 gap-2">
+          <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button id="open-sidebar-btn" aria-label="Open sidebar" class="lg:hidden p-2 -ml-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 text-[#000000] dark:text-[#F5F5F5] cursor-pointer flex-shrink-0">
               <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
             </button>
-            <div class="flex items-center gap-2.5 min-w-0" id="topbar-collection-info">
-              <span id="topbar-emoji" class="text-xl">📋</span>
-              <h1 id="topbar-title" class="font-display text-xl sm:text-2xl text-[#000000] dark:text-[#FFFFFF] truncate">All Links</h1>
-              <span id="topbar-count" class="ml-1 font-mono text-[11px] font-medium text-[#000000] dark:text-[#000000] bg-[#E1FF00] border border-black rounded-full px-2.5 py-0.5">0</span>
+            <div class="flex items-center gap-2 min-w-0" id="topbar-collection-info">
+              <span id="topbar-emoji" class="text-lg sm:text-xl flex-shrink-0">📋</span>
+              <h1 id="topbar-title" class="font-display text-lg sm:text-2xl text-[#000000] dark:text-[#FFFFFF] truncate">My Workspace</h1>
+              <span id="topbar-count" class="font-mono text-[10px] sm:text-[11px] font-medium text-[#000000] bg-[#E1FF00] border border-black rounded-full px-2 sm:px-2.5 py-0.5 flex-shrink-0">0</span>
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             <!-- View toggles group -->
-            <div id="view-toggles-container" class="hidden sm:flex items-center border border-black/25 dark:border-white/25 rounded-full p-0.5 bg-[#F5F5F5] dark:bg-[#141414] flex-shrink-0">
+            <div id="view-toggles-container" class="hidden items-center border border-black/25 dark:border-white/25 rounded-full p-0.5 bg-[#F5F5F5] dark:bg-[#141414] flex-shrink-0">
               <button type="button" data-view-type="grid" class="p-1.5 rounded-full text-[#525252] hover:text-[#000000] transition-colors cursor-pointer" title="Grid View">
                 <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
               </button>
@@ -308,7 +268,7 @@ const user = session?.user;
               <span class="hidden sm:inline">Share</span>
             </button>
 
-            <!-- Open Selected (hidden by default) -->
+            <!-- Open Selected -->
             <button id="open-selected-btn" class="nothing-pill-accent hidden gap-1.5 px-3.5 py-2 text-[11px] cursor-pointer">
               <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
               <span class="hidden sm:inline">Open </span><span id="selected-count-text">0</span><span class="hidden sm:inline"> Selected</span>
@@ -329,17 +289,45 @@ const user = session?.user;
             </button>
           </div>
         </div>
+
+        <!-- Quick Filter & Sort Toolbar (visible when a collection is active) -->
+        <div id="ws-filter-bar" class="hidden border-t border-black/10 dark:border-white/10 px-3 sm:px-6 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#F5F5F5]/60 dark:bg-[#101010]/80">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap pb-0.5 sm:pb-0">
+            <button type="button" data-qf="all" class="qf-pill nothing-pill-accent px-2.5 py-1 text-[10px] uppercase cursor-pointer flex-shrink-0">All</button>
+            <button type="button" data-qf="starred" class="qf-pill font-mono text-[10px] uppercase px-2.5 py-1 rounded-full border border-black/20 dark:border-white/20 text-[#525252] dark:text-[#A3A3A3] cursor-pointer flex-shrink-0">★ Starred</button>
+            <button type="button" data-qf="tool" class="qf-pill font-mono text-[10px] uppercase px-2.5 py-1 rounded-full border border-black/20 dark:border-white/20 text-[#525252] dark:text-[#A3A3A3] cursor-pointer flex-shrink-0">Tools</button>
+            <button type="button" data-qf="website" class="qf-pill font-mono text-[10px] uppercase px-2.5 py-1 rounded-full border border-black/20 dark:border-white/20 text-[#525252] dark:text-[#A3A3A3] cursor-pointer flex-shrink-0">Websites</button>
+            <button type="button" data-qf="broken" class="qf-pill font-mono text-[10px] uppercase px-2.5 py-1 rounded-full border border-black/20 dark:border-white/20 text-[#525252] dark:text-[#A3A3A3] cursor-pointer flex-shrink-0">Broken</button>
+            <div id="tag-chips-container" class="flex items-center gap-1 ml-1 flex-shrink-0"></div>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-2">
+            <button type="button" id="scan-broken-btn" title="Check visible links for 404/broken URLs" class="font-mono text-[10px] uppercase tracking-[0.04em] px-2.5 py-1 rounded-full border border-black/20 dark:border-white/20 text-[#525252] dark:text-[#A3A3A3] hover:bg-[#E1FF00] hover:text-black hover:border-black transition-colors cursor-pointer whitespace-nowrap">
+              Scan Health
+            </button>
+            <select id="ws-sort-select" aria-label="Sort links" class="nothing-input px-3 py-1 font-mono text-[10px] uppercase appearance-none cursor-pointer">
+              <option value="custom">Custom Order</option>
+              <option value="newest">Last Added</option>
+              <option value="oldest">Oldest First</option>
+              <option value="last-opened">Recently Opened</option>
+              <option value="opened">Most Opened</option>
+              <option value="az">Title A–Z</option>
+              <option value="za">Title Z–A</option>
+              <option value="domain">Domain A–Z</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       <!-- Content Area -->
       <div class="flex-1 px-4 sm:px-6 py-6 nothing-grid-bg" id="content-area">
-        <!-- Welcome screen (initial state) -->
+        <!-- Welcome screen -->
         <div id="welcome-screen" class="flex flex-col items-center justify-center h-full min-h-[60vh]">
           <div class="nothing-window p-8 sm:p-10 text-center max-w-md">
             <span class="nothing-pill-accent px-3 py-1 mb-4">WORKSPACE // READY</span>
             <h2 class="font-display text-3xl text-[#000000] dark:text-[#FFFFFF] mb-3">Welcome to your Workspace</h2>
             <p class="text-sm text-[#525252] dark:text-[#A3A3A3] mb-6 leading-relaxed">
-              Organize your daily links into structured collections. Create a folder to begin, or save your first URL directly.
+              Organize daily links into structured collections. Tip: press <kbd class="px-1.5 py-0.5 rounded border border-black/20 dark:border-white/20 font-mono text-[10px]">Ctrl+V</kbd> anywhere here to quick-save a copied URL.
             </p>
             <hr class="nothing-dotted-rule mb-6" />
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -351,22 +339,24 @@ const user = session?.user;
                 Add a Link
               </button>
             </div>
-            <p class="mt-6 font-mono text-[11px] uppercase tracking-[0.04em] text-[#525252] dark:text-[#A3A3A3]">
-              {user ? 'SYNC: CLOUD ACCOUNT ACTIVE' : 'MODE: GUEST LOCAL STORAGE'}
+            <button id="welcome-starter-pack" class="mt-4 font-mono text-[11px] uppercase tracking-[0.04em] text-[#002B5C] dark:text-[#E1FF00] hover:underline cursor-pointer">
+              + Load 6 Developer Starter Links
+            </button>
+            <p id="welcome-mode-status" class="mt-5 font-mono text-[11px] uppercase tracking-[0.04em] text-[#525252] dark:text-[#A3A3A3]">
+              MODE: CHECKING SYNC...
             </p>
           </div>
         </div>
 
         <!-- Links grid -->
-        <div id="links-grid" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
-        </div>
+        <div id="links-grid" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4"></div>
 
         <!-- Empty collection state -->
         <div id="empty-collection" class="hidden flex flex-col items-center justify-center min-h-[50vh]">
           <div class="nothing-window p-8 text-center max-w-sm">
             <span class="font-mono text-[10px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3]">DIR_EMPTY // 0 LINKS</span>
             <h3 class="mt-2 font-display text-2xl text-[#000000] dark:text-[#FFFFFF] mb-2">No links yet</h3>
-            <p class="text-sm text-[#525252] dark:text-[#A3A3A3] mb-6">Add your first URL to populate this collection.</p>
+            <p class="text-sm text-[#525252] dark:text-[#A3A3A3] mb-6">Add a URL or paste one with Ctrl+V to populate this collection.</p>
             <button id="empty-add-link-btn" class="nothing-btn-primary gap-2 mx-auto px-6 py-3 cursor-pointer">
               <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
               Add Link
@@ -376,10 +366,10 @@ const user = session?.user;
 
         <!-- Search results empty -->
         <div id="search-empty" class="hidden flex flex-col items-center justify-center min-h-[50vh]">
-          <div class="text-center max-w-sm">
-            <div class="text-5xl mb-5">🔍</div>
-            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">No results found</h3>
-            <p class="text-sm text-gray-500 dark:text-zinc-400">Try adjusting your search term.</p>
+          <div class="nothing-window p-8 text-center max-w-sm">
+            <span class="nothing-pill-accent px-3 py-0.5 text-[10px] mb-3">QUERY // 0 MATCHES</span>
+            <h3 class="font-display text-2xl text-[#000000] dark:text-[#FFFFFF] mb-2">No results found</h3>
+            <p class="text-sm text-[#525252] dark:text-[#A3A3A3]">Try adjusting your search term or active filter.</p>
           </div>
         </div>
 
@@ -396,19 +386,31 @@ const user = session?.user;
 
   <!-- COLLECTION CONTEXT MENU -->
   <div id="ctx-menu" class="ctx-menu hidden fixed z-[80] w-44 nothing-window py-1.5 text-xs font-mono">
-    <button data-action="edit" class="w-full flex items-center gap-2.5 px-3 py-2 text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black rounded-md mx-1" style="width:calc(100% - 8px)">
+    <button data-action="edit" class="w-full flex items-center gap-2.5 px-3 py-2 text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black rounded-md mx-1 cursor-pointer" style="width:calc(100% - 8px)">
       <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
       Edit Collection
     </button>
-    <button data-action="pin" class="w-full flex items-center gap-2.5 px-3 py-2 text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black rounded-md mx-1" style="width:calc(100% - 8px)">
+    <button data-action="pin" class="w-full flex items-center gap-2.5 px-3 py-2 text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black rounded-md mx-1 cursor-pointer" style="width:calc(100% - 8px)">
       <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
       <span id="ctx-pin-text">Pin</span>
     </button>
-    <div class="my-1 mx-2 border-t border-black/15 dark:border-white/15"></div>
-    <button data-action="delete" class="w-full flex items-center gap-2.5 px-3 py-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-md mx-1" style="width:calc(100% - 8px)">
+    <div id="ctx-delete-divider" class="my-1 mx-2 border-t border-black/15 dark:border-white/15"></div>
+    <button data-action="delete" id="ctx-delete-btn" class="w-full flex items-center gap-2.5 px-3 py-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-md mx-1 cursor-pointer" style="width:calc(100% - 8px)">
       <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
       Delete Collection
     </button>
+  </div>
+
+  <!-- COMMAND PALETTE (Ctrl+K) -->
+  <div id="cmd-palette-modal" class="fixed inset-0 z-[90] hidden items-start justify-center pt-[12vh] bg-black/55 dark:bg-black/80 backdrop-blur-xs p-4">
+    <div class="modal-content w-full max-w-xl nothing-window overflow-hidden">
+      <div class="flex items-center gap-3 px-5 py-3.5 border-b border-black/15 dark:border-white/15 bg-[#F5F5F5] dark:bg-[#141414]">
+        <svg class="h-4 w-4 text-[#000000] dark:text-[#E1FF00] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input type="text" id="cmd-palette-input" placeholder="Search links, collections, tags, or type > for actions..." class="w-full bg-transparent text-sm text-[#000000] dark:text-[#FFFFFF] focus:outline-none font-mono" />
+        <kbd class="font-mono text-[10px] px-2 py-0.5 rounded border border-black/25 dark:border-white/25 text-[#525252] dark:text-[#A3A3A3]">ESC</kbd>
+      </div>
+      <div id="cmd-palette-results" class="max-h-[360px] overflow-y-auto divide-y divide-black/10 dark:divide-white/10"></div>
+    </div>
   </div>
 
   <!-- ADD/EDIT LINK MODAL -->
@@ -421,7 +423,6 @@ const user = session?.user;
         </button>
       </div>
       <form id="link-form" class="p-6 space-y-4">
-        <!-- URL -->
         <div>
           <label class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-1.5">URL</label>
           <div class="flex gap-2">
@@ -434,11 +435,10 @@ const user = session?.user;
           </div>
         </div>
 
-        <!-- Title -->
-        <div id="link-details-section" class="hidden space-y-4">
+        <div id="link-details-section" class="space-y-4">
           <div>
             <label class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-1.5">Title</label>
-            <input type="text" id="link-title" placeholder="Link title" class="nothing-input w-full px-4 py-2.5 text-sm" />
+            <input type="text" id="link-title" placeholder="Link title (auto-fetched or manual)" class="nothing-input w-full px-4 py-2.5 text-sm" />
           </div>
           <div>
             <label class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-1.5">Description</label>
@@ -447,13 +447,36 @@ const user = session?.user;
           <input type="hidden" id="link-favicon" />
         </div>
 
-        <!-- Collection Selector -->
-        <div>
-          <label class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-1.5">Collection</label>
-          <select id="link-collection" class="nothing-input w-full px-4 py-2.5 text-sm appearance-none cursor-pointer">
-            <option value="">General (No collection)</option>
-          </select>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-1.5">Collection</label>
+            <select id="link-collection" class="nothing-input w-full px-4 py-2.5 text-sm appearance-none cursor-pointer">
+              <option value="">General (No collection)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-1.5">Type</label>
+            <select id="link-type" class="nothing-input w-full px-4 py-2.5 text-sm appearance-none cursor-pointer">
+              <option value="website">Website / Article</option>
+              <option value="tool">Tool / Software</option>
+            </select>
+          </div>
         </div>
+
+        <div>
+          <label class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-1.5">Tags (comma separated)</label>
+          <input type="text" id="link-tags" placeholder="ai, ui, docs" class="nothing-input w-full px-4 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-1.5">Personal Note</label>
+          <input type="text" id="link-notes" placeholder="Why did you save this?" class="nothing-input w-full px-4 py-2.5 text-sm" />
+        </div>
+
+        <label class="flex items-center gap-2.5 cursor-pointer">
+          <input type="checkbox" id="link-starred" class="custom-checkbox" />
+          <span class="font-mono text-xs uppercase tracking-[0.04em] text-[#000000] dark:text-[#F5F5F5]">★ Star this link</span>
+        </label>
 
         <button type="submit" id="link-save-btn" class="nothing-btn-primary w-full py-3.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
           Save Link
@@ -472,30 +495,20 @@ const user = session?.user;
         </button>
       </div>
       <form id="collection-form" class="p-6 space-y-5">
-        <!-- Name -->
         <div>
           <label class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-1.5">Name</label>
           <input type="text" id="col-name" required placeholder="e.g. Design Tools" class="nothing-input w-full px-4 py-2.5 text-sm" />
         </div>
-
-        <!-- Emoji Picker -->
         <div>
           <label class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-2">Icon</label>
-          <div id="emoji-grid" class="grid grid-cols-10 gap-1">
-            <!-- Filled by JS -->
-          </div>
+          <div id="emoji-grid" class="grid grid-cols-10 gap-1"></div>
           <input type="hidden" id="col-icon" value="📁" />
         </div>
-
-        <!-- Color Picker -->
         <div>
           <label class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3] mb-2">Color</label>
-          <div id="color-grid" class="flex flex-wrap gap-2">
-            <!-- Filled by JS -->
-          </div>
+          <div id="color-grid" class="flex flex-wrap gap-2"></div>
           <input type="hidden" id="col-color" value="#6366f1" />
         </div>
-
         <button type="submit" id="col-save-btn" class="nothing-btn-primary w-full py-3.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
           Create Collection
         </button>
@@ -504,15 +517,12 @@ const user = session?.user;
   </div>
 
   <!-- POPUP BLOCKER WARNING MODAL -->
-  <div id="popup-blocker-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/50 dark:bg-black/75 backdrop-blur-xs p-4 animate-fadeOverlay">
+  <div id="popup-blocker-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-black/50 dark:bg-black/75 backdrop-blur-xs p-4">
     <div class="modal-content w-full max-w-lg max-h-[90vh] flex flex-col nothing-window overflow-hidden">
-      <!-- Header -->
       <div class="flex items-center justify-between px-6 py-4 border-b border-black/15 dark:border-white/15 bg-[#F5F5F5] dark:bg-[#141414]">
         <div class="flex items-center gap-3">
           <div class="h-9 w-9 rounded-full border border-black bg-[#E1FF00] flex items-center justify-center text-black">
-            <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/>
-            </svg>
+            <svg class="h-4.5 w-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
           </div>
           <div>
             <h2 class="font-display text-lg text-[#000000] dark:text-[#FFFFFF]">Pop-ups Blocked</h2>
@@ -524,100 +534,45 @@ const user = session?.user;
         </button>
       </div>
 
-      <!-- Scrollable content -->
       <div class="flex-1 overflow-y-auto p-6 space-y-6">
-        <!-- Instructions Panel -->
         <div class="space-y-3">
-          <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-zinc-500">How to allow pop-ups for this site</h3>
-          
-          <!-- Browser Tab Buttons -->
-          <div class="flex border-b border-gray-100 dark:border-zinc-800">
-            <button type="button" data-browser="chrome" class="browser-tab-btn flex-1 py-2 text-xs font-semibold border-b-2 border-indigo-650 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400 focus:outline-none">Chrome</button>
-            <button type="button" data-browser="safari" class="browser-tab-btn flex-1 py-2 text-xs font-medium text-gray-500 dark:text-zinc-400 border-b-2 border-transparent hover:text-gray-700 dark:hover:text-zinc-300 focus:outline-none">Safari</button>
-            <button type="button" data-browser="firefox" class="browser-tab-btn flex-1 py-2 text-xs font-medium text-gray-500 dark:text-zinc-400 border-b-2 border-transparent hover:text-gray-700 dark:hover:text-zinc-300 focus:outline-none">Firefox</button>
-            <button type="button" data-browser="edge" class="browser-tab-btn flex-1 py-2 text-xs font-medium text-gray-500 dark:text-zinc-400 border-b-2 border-transparent hover:text-gray-700 dark:hover:text-zinc-300 focus:outline-none">Edge</button>
+          <h3 class="font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3]">How to allow pop-ups for this site</h3>
+          <div class="flex border-b border-black/15 dark:border-white/15">
+            <button type="button" data-browser="chrome" class="browser-tab-btn flex-1 py-2 font-mono text-xs uppercase border-b-2 border-[#002B5C] dark:border-[#E1FF00] text-[#000000] dark:text-[#FFFFFF] cursor-pointer">Chrome</button>
+            <button type="button" data-browser="safari" class="browser-tab-btn flex-1 py-2 font-mono text-xs uppercase text-[#525252] dark:text-[#A3A3A3] border-b-2 border-transparent cursor-pointer">Safari</button>
+            <button type="button" data-browser="firefox" class="browser-tab-btn flex-1 py-2 font-mono text-xs uppercase text-[#525252] dark:text-[#A3A3A3] border-b-2 border-transparent cursor-pointer">Firefox</button>
+            <button type="button" data-browser="edge" class="browser-tab-btn flex-1 py-2 font-mono text-xs uppercase text-[#525252] dark:text-[#A3A3A3] border-b-2 border-transparent cursor-pointer">Edge</button>
           </div>
 
-          <!-- Browser Instructions Content -->
-          <div class="bg-gray-50 dark:bg-zinc-800/50 rounded-xl p-4 text-xs text-gray-600 dark:text-zinc-300 space-y-3 min-h-[90px] border border-gray-100 dark:border-zinc-800/30">
-            <!-- Chrome -->
-            <div id="inst-chrome" class="browser-inst-panel space-y-2">
-              <div class="flex items-start gap-2">
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">1</span>
-                <p>Look at the right end of your address bar for the <span class="font-semibold text-gray-900 dark:text-white">Pop-up blocked icon</span> (a small window with a red 'x').</p>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">2</span>
-                <p>Click it and select <span class="font-semibold text-gray-900 dark:text-white">"Always allow pop-ups and redirects from yourtool.in"</span>.</p>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">3</span>
-                <p>Click <span class="font-semibold text-gray-900 dark:text-white">Done</span>, then try opening the links again.</p>
-              </div>
+          <div class="bg-[#F5F5F5] dark:bg-[#141414] rounded-xl p-4 text-xs text-[#525252] dark:text-[#A3A3A3] space-y-2 border border-black/15 dark:border-white/15">
+            <div id="inst-chrome" class="browser-inst-panel space-y-1.5">
+              <p>1. Click the <strong>Pop-up blocked icon</strong> on the right of your address bar.</p>
+              <p>2. Select <strong>"Always allow pop-ups and redirects from yourtool.in"</strong>.</p>
+              <p>3. Click Done, then retry Open All.</p>
             </div>
-
-            <!-- Safari -->
-            <div id="inst-safari" class="browser-inst-panel hidden space-y-2">
-              <div class="flex items-start gap-2">
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">1</span>
-                <p>Go to <span class="font-semibold text-gray-900 dark:text-white">Safari &gt; Settings</span> (or Preferences) in the top menu.</p>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">2</span>
-                <p>Select the <span class="font-semibold text-gray-900 dark:text-white">Websites</span> tab and click <span class="font-semibold text-gray-900 dark:text-white">Pop-up Windows</span> in the left column.</p>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">3</span>
-                <p>Change the setting for <span class="font-semibold text-gray-900 dark:text-white">yourtool.in</span> to <span class="font-semibold text-indigo-600 dark:text-indigo-400 font-bold">Allow</span>.</p>
-              </div>
+            <div id="inst-safari" class="browser-inst-panel hidden space-y-1.5">
+              <p>1. Open <strong>Safari &gt; Settings &gt; Websites &gt; Pop-up Windows</strong>.</p>
+              <p>2. Change <strong>yourtool.in</strong> to <strong>Allow</strong>.</p>
             </div>
-
-            <!-- Firefox -->
-            <div id="inst-firefox" class="browser-inst-panel hidden space-y-2">
-              <div class="flex items-start gap-2">
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">1</span>
-                <p>Look at the top of the browser window or the address bar for the pop-up notification bar.</p>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">2</span>
-                <p>Click <span class="font-semibold text-gray-900 dark:text-white">Options</span> (or the address bar icon).</p>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">3</span>
-                <p>Select <span class="font-semibold text-gray-900 dark:text-white">"Allow pop-ups for yourtool.in"</span>.</p>
-              </div>
+            <div id="inst-firefox" class="browser-inst-panel hidden space-y-1.5">
+              <p>1. Click <strong>Options</strong> on the Firefox pop-up notification bar.</p>
+              <p>2. Select <strong>"Allow pop-ups for yourtool.in"</strong>.</p>
             </div>
-
-            <!-- Edge -->
-            <div id="inst-edge" class="browser-inst-panel hidden space-y-2">
-              <div class="flex items-start gap-2">
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">1</span>
-                <p>Click the <span class="font-semibold text-gray-900 dark:text-white">lock icon</span> (or the blocked pop-up icon) in the address bar.</p>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">2</span>
-                <p>Select <span class="font-semibold text-gray-900 dark:text-white">Permissions for this site</span>.</p>
-              </div>
-              <div class="flex items-start gap-2">
-                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[10px] font-bold text-indigo-600 dark:text-indigo-400">3</span>
-                <p>Find <span class="font-semibold text-gray-900 dark:text-white">Pop-ups and redirects</span> and change it to <span class="font-semibold text-indigo-600 dark:text-indigo-400 font-bold">Allow</span>.</p>
-              </div>
+            <div id="inst-edge" class="browser-inst-panel hidden space-y-1.5">
+              <p>1. Click the <strong>lock / blocked icon</strong> in the address bar.</p>
+              <p>2. Open <strong>Permissions for this site</strong> &rarr; set Pop-ups to <strong>Allow</strong>.</p>
             </div>
           </div>
         </div>
 
-        <!-- Blocked Links List -->
         <div class="space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-zinc-500">Blocked Links (<span id="blocked-count">0</span>)</h3>
-            <span class="text-[10px] text-zinc-400 dark:text-zinc-500">Click below to open manually:</span>
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3]">Blocked Links (<span id="blocked-count">0</span>)</h3>
+            <span class="font-mono text-[10px] text-[#525252] dark:text-[#A3A3A3]">Click manually:</span>
           </div>
-          <div id="blocked-links-list" class="max-h-[220px] overflow-y-auto space-y-2 pr-1">
-            <!-- Dynamic items go here -->
-          </div>
+          <div id="blocked-links-list" class="max-h-[220px] overflow-y-auto space-y-2 pr-1"></div>
         </div>
       </div>
-
     </div>
   </div>
 
@@ -632,7 +587,7 @@ const user = session?.user;
       </div>
       <div class="p-6 space-y-4">
         <p class="text-xs text-[#525252] dark:text-[#A3A3A3]">
-          Upload a standard browser bookmark export file (<code>.html</code>) or a <code>.csv</code> file containing <code>URL, Title, Description, Collection</code>.
+          Upload a browser bookmark export (<code>.html</code>) or <code>.csv</code> file (<code>URL, Title, Description, Collection</code>).
         </p>
         <div class="border border-dashed border-black/35 dark:border-white/30 rounded-xl p-8 text-center hover:border-black dark:hover:border-[#E1FF00] transition-colors relative cursor-pointer group">
           <input type="file" id="import-file-input" accept=".html,.csv" class="absolute inset-0 opacity-0 cursor-pointer" />
@@ -668,13 +623,11 @@ const user = session?.user;
         </button>
       </div>
       <div class="p-6 space-y-4">
-        <p class="text-xs text-[#525252] dark:text-[#A3A3A3]">
-          Backup your workspace in an interoperable export format.
-        </p>
+        <p class="text-xs text-[#525252] dark:text-[#A3A3A3]">Backup your workspace in an interoperable format.</p>
         <div class="grid grid-cols-1 gap-3">
           <button id="export-html-btn" class="nothing-card nothing-card-hover flex items-center gap-3 p-4 text-left active:scale-[0.98] cursor-pointer">
             <div class="h-9 w-9 rounded-full border border-black bg-[#E1FF00] flex items-center justify-center text-black flex-shrink-0">
-              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
             </div>
             <div>
               <h4 class="font-mono text-xs uppercase tracking-[0.04em] text-[#000000] dark:text-[#FFFFFF]">HTML Bookmark File</h4>
@@ -705,50 +658,64 @@ const user = session?.user;
         </button>
       </div>
       <div class="p-6 space-y-6">
-        <!-- Part 1: URL Share (Universal) -->
+        <!-- Part 1: Public Short URL (/c/[slug]) -->
+        <div id="public-share-section" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-mono text-xs uppercase tracking-[0.05em] text-[#000000] dark:text-[#FFFFFF]">Public Collection Page</h3>
+              <p class="text-[11px] text-[#525252] dark:text-[#A3A3A3]">Clean URL anyone can view or clone</p>
+            </div>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="public-toggle" class="custom-checkbox" />
+              <span class="font-mono text-[10px] uppercase">Public</span>
+            </label>
+          </div>
+          <div id="public-url-row" class="hidden flex gap-2">
+            <input type="text" id="public-url-input" readonly class="nothing-input flex-1 px-3 py-2 text-xs font-mono" />
+            <button type="button" id="public-url-copy-btn" class="nothing-btn-primary px-4 py-2 text-xs cursor-pointer">Copy</button>
+          </div>
+          <hr class="nothing-dotted-rule" />
+        </div>
+
+        <!-- Part 2: Universal Snapshot Link -->
         <div class="space-y-2">
-          <h3 class="font-mono text-xs uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3]">Copy Shareable Import Link</h3>
+          <h3 class="font-mono text-xs uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3]">Instant Snapshot Import Link</h3>
           <div class="flex gap-2">
             <input type="text" id="share-link-input" readonly class="nothing-input flex-1 px-3 py-2 text-xs focus:outline-none" />
-            <button id="share-link-copy-btn" class="nothing-btn-primary px-4 py-2 text-xs cursor-pointer">Copy</button>
+            <button id="share-link-copy-btn" class="nothing-btn-secondary px-4 py-2 text-xs cursor-pointer">Copy</button>
           </div>
           <p class="text-[11px] text-[#525252] dark:text-[#A3A3A3] leading-relaxed">
-            Anyone with this link can instantly import a copy of this collection and its links to their own workspace.
+            Anyone with this snapshot link can import a copy of these links directly into their workspace (even in Guest Mode).
           </p>
         </div>
 
         <hr class="nothing-dotted-rule" />
 
-        <!-- Part 2: Real-time Database Collaboration -->
+        <!-- Part 3: Real-time Database Collaboration -->
         <div id="db-collab-section" class="space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="font-mono text-xs uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3]">Real-time Collaboration</h3>
-            <span id="collab-status-badge" class="nothing-pill-accent text-[9px] px-2.5 py-0.5">Active</span>
+            <h3 class="font-mono text-xs uppercase tracking-[0.05em] text-[#525252] dark:text-[#A3A3A3]">Team Collaboration</h3>
+            <span id="collab-status-badge" class="nothing-pill-accent text-[9px] px-2.5 py-0.5">Live Sync</span>
           </div>
 
-          <!-- Guest Prompt -->
           <div id="collab-guest-prompt" class="hidden rounded-xl bg-[#F5F5F5] dark:bg-[#141414] border border-black/15 dark:border-white/15 p-4 text-xs text-[#525252] dark:text-[#A3A3A3] space-y-2">
-            <p>Real-time collaboration by email is a cloud-sync feature.</p>
-            <a href="/login" class="inline-block font-mono font-bold underline text-[#002B5C] dark:text-[#E1FF00]">Log In or Sign Up &rarr;</a>
+            <p>Team collaboration and public short URLs are cloud-sync features.</p>
+            <a href="/login?next=/my-tools" class="inline-block font-mono font-bold underline text-[#002B5C] dark:text-[#E1FF00]">Log In or Sign Up &rarr;</a>
           </div>
 
-          <!-- DB Disabled Prompt (if column shared_emails missing) -->
           <div id="collab-migration-prompt" class="hidden rounded-xl bg-[#F5F5F5] dark:bg-[#141414] border border-black/15 dark:border-white/15 p-4 text-xs text-[#525252] dark:text-[#A3A3A3] space-y-1">
             <p>Collaboration database columns are not installed yet.</p>
-            <p class="text-[10px]">Please apply the <code>migration_collaboration.sql</code> script to enable email invites.</p>
+            <p class="text-[10px]">Run <code>migration_v3_all.sql</code> in Supabase SQL editor to enable team invites and public URLs.</p>
           </div>
 
-          <!-- Authenticated Real-time share -->
           <div id="collab-auth-section" class="space-y-4 hidden">
             <div class="flex gap-2">
               <input type="email" id="collab-invite-email" placeholder="colleague@example.com" class="nothing-input flex-1 px-3 py-2 text-xs" />
               <button id="collab-invite-btn" class="nothing-btn-primary px-4 py-2 text-xs cursor-pointer">Invite</button>
             </div>
-            
             <div class="space-y-2">
               <h4 class="font-mono text-[11px] text-[#525252] dark:text-[#A3A3A3] uppercase tracking-[0.04em]">Shared with:</h4>
               <div id="collab-shared-list" class="space-y-2 max-h-[140px] overflow-y-auto pr-1">
-                <!-- Filled by JS -->
                 <p class="text-xs text-[#525252] dark:text-[#A3A3A3] italic">No one invited yet.</p>
               </div>
             </div>
@@ -761,7 +728,6 @@ const user = session?.user;
   <!-- IMPORT SHARED PREVIEW MODAL -->
   <div id="import-shared-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 dark:bg-black/75 backdrop-blur-xs p-4">
     <div class="modal-content w-full max-w-md nothing-window overflow-hidden">
-      <!-- Header with color strip -->
       <div id="import-shared-color-strip" class="h-2.5 w-full bg-[#E1FF00] border-b border-black"></div>
       <div class="flex items-center justify-between px-6 py-4 border-b border-black/15 dark:border-white/15 bg-[#F5F5F5] dark:bg-[#141414]">
         <h2 class="font-display text-lg text-[#000000] dark:text-[#FFFFFF] flex items-center gap-2">
@@ -786,9 +752,7 @@ const user = session?.user;
             <span id="import-shared-count" class="font-bold text-[#000000] dark:text-[#FFFFFF]">0</span>
           </div>
         </div>
-        <div id="import-shared-links-preview" class="max-h-[160px] overflow-y-auto space-y-1.5 pr-1 text-xs">
-          <!-- Small scrollable list of links -->
-        </div>
+        <div id="import-shared-links-preview" class="max-h-[160px] overflow-y-auto space-y-1.5 pr-1 text-xs"></div>
         <button id="import-shared-confirm-btn" class="nothing-btn-primary w-full py-3.5 cursor-pointer">
           Add to My Workspace
         </button>
@@ -797,14 +761,13 @@ const user = session?.user;
   </div>
 
   <!-- TOAST CONTAINER -->
-  <div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col items-end gap-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-[100] flex flex-col items-center sm:items-end gap-2 pointer-events-none pb-[env(safe-area-inset-bottom)]"></div>
 
-  <!-- MAIN SCRIPT -->
   <script>
     import { supabase } from '../lib/supabase';
+    import { copyTextSafely, getHostname, isSafeHttpUrl, normalizeUrl, safeParseJsonArray, sanitizeClientUrl, sanitizeHexColor, slugify } from '../lib/url';
     import Sortable from 'sortablejs';
 
-    // ─── Constants ───
     const COLLECTION_COLORS = [
       '#6366f1', '#8b5cf6', '#ec4899', '#f43f5e', '#ef4444', '#f97316',
       '#eab308', '#22c55e', '#14b8a6', '#06b6d4', '#3b82f6', '#64748b'
@@ -817,52 +780,51 @@ const user = session?.user;
     const LS_COLLECTIONS = 'yt_collections_v3';
     const LS_LINKS = 'yt_links_v3';
 
-    // ─── State ───
+    // State
     let collections: any[] = [];
     let links: any[] = [];
-    let activeCollectionId: string | null = null; // null = welcome, 'all' = all, 'general' = uncategorized, uuid = specific
+    let activeCollectionId: string | null = null;
     let editingLinkId: string | null = null;
     let editingCollectionId: string | null = null;
     let selectedLinkIds: Set<string> = new Set();
     let ctxTargetId: string | null = null;
     let sortableInstance: any = null;
     let searchTerm = '';
+    let quickFilter: 'all' | 'starred' | 'tool' | 'website' | 'broken' = 'all';
+    let activeTagFilter: string | null = null;
+    let sortMode: 'custom' | 'newest' | 'oldest' | 'last-opened' | 'opened' | 'az' | 'za' | 'domain' =
+      (localStorage.getItem('yt_workspace_sort') as any) || 'custom';
+    let colSortMode: 'custom' | 'newest' | 'oldest' | 'az' | 'za' | 'count' =
+      (localStorage.getItem('yt_collections_sort') as any) || 'custom';
     let currentView = localStorage.getItem('yt_workspace_view') || 'grid';
     let sharedImportData: any = null;
     let currentSession: any = null;
+    let realtimeInitialized = false;
 
-    // Database schema capabilities detection flags (Workspace V2)
+    // Schema capabilities (probed ONCE per session)
+    let schemaProbed = false;
     let hasPositionColumn = false;
     let hasIconColumn = false;
     let hasColorColumn = false;
     let hasPinnedColumn = false;
     let hasLinkPositionColumn = false;
     let hasSharedEmailsColumn = false;
+    let hasPublicColColumns = false;
+    let hasLinkV3Columns = false;
 
-    // ─── Helpers ───
     function escapeHtml(str: string): string {
       const div = document.createElement('div');
-      div.textContent = str;
+      div.textContent = str || '';
       return div.innerHTML;
     }
 
-    function isLoggedIn(): boolean {
-      // We determine this dynamically per operation
-      return false; // placeholder, actual check is async
-    }
-
-    async function getSession() {
-      const { data: { session } } = await supabase.auth.getSession();
-      return session;
-    }
-
-    function getHostname(url: string): string {
-      try { return new URL(url).hostname.replace('www.', ''); } catch { return url; }
-    }
-
     function getFaviconUrl(link: any): string {
-      if (link.favicon_url) return link.favicon_url;
-      try { return `https://www.google.com/s2/favicons?sz=64&domain=${new URL(link.url).hostname}`; } catch { return ''; }
+      if (link.favicon_url) return sanitizeClientUrl(link.favicon_url, '');
+      try {
+        return `https://www.google.com/s2/favicons?sz=64&domain=${new URL(link.url).hostname}`;
+      } catch {
+        return '';
+      }
     }
 
     function getLinkCountForCollection(colId: string): number {
@@ -881,22 +843,52 @@ const user = session?.user;
         result = links.filter(l => l.category_id === activeCollectionId);
       }
 
+      if (quickFilter === 'starred') result = result.filter(l => l.is_starred);
+      else if (quickFilter === 'tool') result = result.filter(l => l.type === 'tool');
+      else if (quickFilter === 'website') result = result.filter(l => (l.type || 'website') === 'website');
+      else if (quickFilter === 'broken') result = result.filter(l => l.link_status === 'broken');
+
+      if (activeTagFilter) {
+        result = result.filter(l => Array.isArray(l.tags) && l.tags.includes(activeTagFilter));
+      }
+
       if (searchTerm) {
         const term = searchTerm.toLowerCase();
         result = result.filter(l => {
           const catName = collections.find(c => c.id === l.category_id)?.name || '';
-          return (l.title || '').toLowerCase().includes(term) ||
-                 (l.url || '').toLowerCase().includes(term) ||
-                 (l.description || '').toLowerCase().includes(term) ||
-                 catName.toLowerCase().includes(term);
+          const tagStr = Array.isArray(l.tags) ? l.tags.join(' ') : '';
+          return (
+            (l.title || '').toLowerCase().includes(term) ||
+            (l.url || '').toLowerCase().includes(term) ||
+            (l.description || '').toLowerCase().includes(term) ||
+            (l.notes || '').toLowerCase().includes(term) ||
+            tagStr.toLowerCase().includes(term) ||
+            catName.toLowerCase().includes(term)
+          );
         });
       }
 
-      result.sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+      if (sortMode === 'newest') {
+        result.sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
+      } else if (sortMode === 'oldest') {
+        result.sort((a, b) => new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime());
+      } else if (sortMode === 'last-opened') {
+        result.sort((a, b) => new Date(b.last_opened_at || 0).getTime() - new Date(a.last_opened_at || 0).getTime());
+      } else if (sortMode === 'opened') {
+        result.sort((a, b) => (b.open_count || 0) - (a.open_count || 0));
+      } else if (sortMode === 'az') {
+        result.sort((a, b) => (a.title || a.url || '').localeCompare(b.title || b.url || ''));
+      } else if (sortMode === 'za') {
+        result.sort((a, b) => (b.title || b.url || '').localeCompare(a.title || a.url || ''));
+      } else if (sortMode === 'domain') {
+        result.sort((a, b) => getHostname(a.url || '').localeCompare(getHostname(b.url || '')));
+      } else {
+        result.sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+      }
       return result;
     }
 
-    // ─── DOM References ───
+    // DOM References
     const sidebar = document.getElementById('ws-sidebar')!;
     const sidebarBackdrop = document.getElementById('sidebar-backdrop')!;
     const collectionsList = document.getElementById('collections-list')!;
@@ -904,6 +896,7 @@ const user = session?.user;
     const pinnedSection = document.getElementById('pinned-section')!;
     const linksGrid = document.getElementById('links-grid')!;
     const welcomeScreen = document.getElementById('welcome-screen')!;
+    const welcomeModeStatus = document.getElementById('welcome-mode-status')!;
     const emptyCollection = document.getElementById('empty-collection')!;
     const searchEmpty = document.getElementById('search-empty')!;
     const loadingState = document.getElementById('loading-state')!;
@@ -911,11 +904,20 @@ const user = session?.user;
     const topbarTitle = document.getElementById('topbar-title')!;
     const topbarCount = document.getElementById('topbar-count')!;
     const openSelectedBtn = document.getElementById('open-selected-btn')!;
+    const openAllBtn = document.getElementById('open-all-btn')!;
     const selectedCountText = document.getElementById('selected-count-text')!;
     const globalSearchInput = document.getElementById('global-search') as HTMLInputElement;
     const ctxMenu = document.getElementById('ctx-menu')!;
     const ctxPinText = document.getElementById('ctx-pin-text')!;
+    const ctxDeleteBtn = document.getElementById('ctx-delete-btn')!;
+    const ctxDeleteDivider = document.getElementById('ctx-delete-divider')!;
     const toastContainer = document.getElementById('toast-container')!;
+    const wsFilterBar = document.getElementById('ws-filter-bar')!;
+    const tagChipsContainer = document.getElementById('tag-chips-container')!;
+    const wsSortSelect = document.getElementById('ws-sort-select') as HTMLSelectElement;
+    const colSortSelect = document.getElementById('col-sort-select') as HTMLSelectElement;
+    if (wsSortSelect) wsSortSelect.value = sortMode;
+    if (colSortSelect) colSortSelect.value = colSortMode;
 
     // Link modal
     const linkModal = document.getElementById('link-modal')!;
@@ -926,7 +928,10 @@ const user = session?.user;
     const linkDesc = document.getElementById('link-desc') as HTMLTextAreaElement;
     const linkFavicon = document.getElementById('link-favicon') as HTMLInputElement;
     const linkCollection = document.getElementById('link-collection') as HTMLSelectElement;
-    const linkDetailsSection = document.getElementById('link-details-section')!;
+    const linkType = document.getElementById('link-type') as HTMLSelectElement;
+    const linkTags = document.getElementById('link-tags') as HTMLInputElement;
+    const linkNotes = document.getElementById('link-notes') as HTMLInputElement;
+    const linkStarred = document.getElementById('link-starred') as HTMLInputElement;
     const linkSaveBtn = document.getElementById('link-save-btn') as HTMLButtonElement;
     const fetchMetaBtn = document.getElementById('fetch-meta-btn') as HTMLButtonElement;
     const duplicateWarning = document.getElementById('duplicate-warning')!;
@@ -949,15 +954,13 @@ const user = session?.user;
     const blockedCount = document.getElementById('blocked-count')!;
     const blockedLinksList = document.getElementById('blocked-links-list')!;
 
-    // Shared category sidebar items
+    // Shared sidebar items
     const sharedSection = document.getElementById('shared-section')!;
     const sharedList = document.getElementById('shared-list')!;
-
-    // Top bar actions
     const shareCollectionBtn = document.getElementById('share-collection-btn')!;
     const viewTogglesContainer = document.getElementById('view-toggles-container')!;
 
-    // Import modal elements
+    // Import / Export / Share modals
     const importModal = document.getElementById('import-modal')!;
     const importFileInput = document.getElementById('import-file-input') as HTMLInputElement;
     const importPreviewSection = document.getElementById('import-preview-section')!;
@@ -965,15 +968,18 @@ const user = session?.user;
     const importPreviewLinks = document.getElementById('import-preview-links')!;
     const importConfirmBtn = document.getElementById('import-confirm-btn') as HTMLButtonElement;
 
-    // Export modal elements
     const exportModal = document.getElementById('export-modal')!;
     const exportHtmlBtn = document.getElementById('export-html-btn')!;
     const exportCsvBtn = document.getElementById('export-csv-btn')!;
 
-    // Share modal elements
     const shareModal = document.getElementById('share-modal')!;
     const shareLinkInput = document.getElementById('share-link-input') as HTMLInputElement;
     const shareLinkCopyBtn = document.getElementById('share-link-copy-btn')!;
+    const publicShareSection = document.getElementById('public-share-section')!;
+    const publicToggle = document.getElementById('public-toggle') as HTMLInputElement;
+    const publicUrlRow = document.getElementById('public-url-row')!;
+    const publicUrlInput = document.getElementById('public-url-input') as HTMLInputElement;
+    const publicUrlCopyBtn = document.getElementById('public-url-copy-btn')!;
     const collabGuestPrompt = document.getElementById('collab-guest-prompt')!;
     const collabMigrationPrompt = document.getElementById('collab-migration-prompt')!;
     const collabAuthSection = document.getElementById('collab-auth-section')!;
@@ -981,7 +987,6 @@ const user = session?.user;
     const collabInviteBtn = document.getElementById('collab-invite-btn')!;
     const collabSharedList = document.getElementById('collab-shared-list')!;
 
-    // Import Shared Preview modal elements
     const importSharedModal = document.getElementById('import-shared-modal')!;
     const importSharedEmoji = document.getElementById('import-shared-emoji')!;
     const importSharedName = document.getElementById('import-shared-name')!;
@@ -989,58 +994,58 @@ const user = session?.user;
     const importSharedLinksPreview = document.getElementById('import-shared-links-preview')!;
     const importSharedConfirmBtn = document.getElementById('import-shared-confirm-btn')!;
 
-    // ─── Initialize Pickers ───
+    // Command palette
+    const cmdPaletteModal = document.getElementById('cmd-palette-modal')!;
+    const cmdPaletteInput = document.getElementById('cmd-palette-input') as HTMLInputElement;
+    const cmdPaletteResults = document.getElementById('cmd-palette-results')!;
+    let cmdSelectedIdx = 0;
+    let cmdItems: { label: string; sub: string; badge: string; action: () => void }[] = [];
+
     function initPickers() {
-      // Emoji grid
       emojiGrid.innerHTML = COLLECTION_ICONS.map(emoji => {
         const isActive = emoji === colIcon.value;
-        return `<button type="button" data-emoji="${emoji}" class="picker-item flex items-center justify-center h-8 w-8 rounded-lg text-lg ${isActive ? 'bg-indigo-100 dark:bg-indigo-950 ring-2 ring-indigo-500' : 'hover:bg-gray-100 dark:hover:bg-zinc-800'}">${emoji}</button>`;
+        return `<button type="button" data-emoji="${emoji}" class="picker-item flex items-center justify-center h-8 w-8 rounded-lg text-lg ${isActive ? 'bg-[#E1FF00] text-black ring-1 ring-black' : 'hover:bg-black/5 dark:hover:bg-white/10'}">${emoji}</button>`;
       }).join('');
 
       emojiGrid.querySelectorAll('[data-emoji]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const emoji = (btn as HTMLElement).dataset.emoji!;
-          colIcon.value = emoji;
-          initPickers(); // refresh active state
+          colIcon.value = (btn as HTMLElement).dataset.emoji!;
+          initPickers();
         });
       });
 
-      // Color grid
       colorGrid.innerHTML = COLLECTION_COLORS.map(color => {
         const isActive = color === colColor.value;
-        return `<button type="button" data-color="${color}" class="picker-item relative h-7 w-7 rounded-full border-2 ${isActive ? 'border-gray-900 dark:border-white scale-110' : 'border-transparent'}" style="background:${color}">
+        return `<button type="button" data-color="${color}" class="picker-item relative h-7 w-7 rounded-full border-2 ${isActive ? 'border-black dark:border-white scale-110' : 'border-transparent'}" style="background:${color}">
           ${isActive ? '<svg class="absolute inset-0 m-auto h-3.5 w-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>' : ''}
         </button>`;
       }).join('');
 
       colorGrid.querySelectorAll('[data-color]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const color = (btn as HTMLElement).dataset.color!;
-          colColor.value = color;
+          colColor.value = (btn as HTMLElement).dataset.color!;
           initPickers();
         });
       });
     }
 
-    // ─── Toast ───
     function showToast(message: string, type: 'success' | 'error' | 'warning' = 'success') {
       const colors = {
-        success: 'bg-gray-900 dark:bg-white text-white dark:text-gray-900',
-        error: 'bg-red-600 text-white',
-        warning: 'bg-amber-500 text-white'
+        success: 'bg-black dark:bg-[#E1FF00] text-[#E1FF00] dark:text-black border border-black',
+        error: 'bg-red-600 text-white border border-red-700',
+        warning: 'bg-[#E1FF00] text-black border border-black'
       };
       const toast = document.createElement('div');
-      toast.className = `toast-enter pointer-events-auto ${colors[type]} px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xl flex items-center gap-2 max-w-xs`;
+      toast.className = `toast-enter pointer-events-auto ${colors[type]} px-4 py-2.5 rounded-full font-mono text-[11px] uppercase tracking-[0.04em] shadow-xl flex items-center gap-2 max-w-xs`;
       toast.textContent = message;
       toastContainer.appendChild(toast);
       setTimeout(() => {
         toast.classList.remove('toast-enter');
         toast.classList.add('toast-exit');
-        setTimeout(() => toast.remove(), 300);
-      }, 3500);
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
     }
 
-    // ─── Sidebar Toggle (Mobile) ───
     function openSidebar() {
       sidebar.classList.remove('-translate-x-full');
       sidebar.classList.add('translate-x-0');
@@ -1053,12 +1058,10 @@ const user = session?.user;
       sidebarBackdrop.classList.add('hidden');
       document.body.style.overflow = '';
     }
-
     document.getElementById('open-sidebar-btn')?.addEventListener('click', openSidebar);
     document.getElementById('close-sidebar-btn')?.addEventListener('click', closeSidebar);
     sidebarBackdrop.addEventListener('click', closeSidebar);
 
-    // ─── Modal Helpers ───
     function openModal(modal: HTMLElement) {
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1070,123 +1073,97 @@ const user = session?.user;
       document.body.style.overflow = '';
     }
 
-    // ─── Popup Blocker Modal Helpers ───
-    function openPopupBlockerModal(blockedLinks: any[], openedCount: number) {
+    // Popup Blocker Modal
+    function openPopupBlockerModal(blockedLinks: any[]) {
       blockedCount.textContent = blockedLinks.length.toString();
       blockedLinksList.innerHTML = '';
-      
+
       blockedLinks.forEach(link => {
-        const hostname = getHostname(link.url);
+        const safeUrl = sanitizeClientUrl(link.url, '#');
+        const hostname = getHostname(safeUrl);
         const faviconUrl = getFaviconUrl(link);
-        
+
         const card = document.createElement('a');
-        card.href = link.url;
+        card.href = safeUrl;
         card.target = '_blank';
         card.rel = 'noopener noreferrer';
-        card.className = 'flex items-center justify-between p-3 rounded-xl border border-gray-100 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:border-indigo-500 dark:hover:border-indigo-500 hover:shadow-sm transition-all group cursor-pointer';
-        
+        card.className = 'nothing-card nothing-card-hover flex items-center justify-between p-3 cursor-pointer';
+
         card.innerHTML = `
           <div class="flex items-center gap-3 min-w-0">
-            <div class="h-8 w-8 rounded-lg bg-gray-50 dark:bg-zinc-800 flex items-center justify-center shrink-0 border border-gray-100 dark:border-zinc-700/50 overflow-hidden">
-              ${faviconUrl ? `<img src="${faviconUrl}" class="h-4.5 w-4.5 object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />` : ''}
-              <span class="text-xs" style="${faviconUrl ? 'display: none;' : ''}">🔗</span>
+            <div class="h-8 w-8 rounded-md border border-black/15 dark:border-white/15 bg-[#F5F5F5] dark:bg-[#1A1A1A] flex items-center justify-center shrink-0 overflow-hidden">
+              ${faviconUrl ? `<img src="${escapeHtml(faviconUrl)}" class="h-4.5 w-4.5 object-contain" />` : '<span class="text-xs">🔗</span>'}
             </div>
             <div class="min-w-0">
-              <h4 class="text-xs font-semibold text-gray-800 dark:text-zinc-200 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${escapeHtml(link.title || hostname)}</h4>
-              <p class="text-[10px] text-gray-400 dark:text-zinc-500 truncate max-w-[280px]">${escapeHtml(link.url)}</p>
+              <h4 class="font-display text-sm text-[#000000] dark:text-[#FFFFFF] truncate">${escapeHtml(link.title || hostname)}</h4>
+              <p class="font-mono text-[10px] text-[#525252] dark:text-[#A3A3A3] truncate max-w-[260px]">${escapeHtml(safeUrl)}</p>
             </div>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="status-indicator text-[10px] font-semibold text-amber-500 bg-amber-50 dark:bg-amber-950/20 px-2 py-0.5 rounded-full shrink-0">Blocked</span>
-            <div class="h-6 w-6 rounded-full bg-gray-50 dark:bg-zinc-800 flex items-center justify-center text-gray-400 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors shrink-0">
-              <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-              </svg>
-            </div>
-          </div>
+          <span class="status-indicator font-mono text-[10px] uppercase px-2.5 py-0.5 rounded-full bg-[#E1FF00] text-black border border-black shrink-0">Open &rarr;</span>
         `;
-        
+
         card.addEventListener('click', () => {
           card.classList.add('opacity-50');
-          card.classList.remove('hover:border-indigo-500', 'dark:hover:border-indigo-500');
-          const indicator = card.querySelector('.status-indicator');
-          if (indicator) {
-            indicator.textContent = 'Opened';
-            indicator.className = 'status-indicator text-[10px] font-semibold text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-950/20 px-2 py-0.5 rounded-full shrink-0';
-          }
+          const ind = card.querySelector('.status-indicator');
+          if (ind) ind.textContent = 'Opened ✓';
         });
-        
         blockedLinksList.appendChild(card);
       });
 
-      // Active Chrome tab by default
-      const chromeTab = document.querySelector('.browser-tab-btn[data-browser="chrome"]') as HTMLButtonElement;
-      chromeTab?.click();
-
       openModal(popupBlockerModal);
     }
-    
-    function closePopupBlockerModal() {
-      closeModal(popupBlockerModal);
-    }
-    
-    // Bind Pop-up blocker close events
-    document.getElementById('close-popup-blocker-modal')?.addEventListener('click', closePopupBlockerModal);
-    document.getElementById('popup-blocker-ok-btn')?.addEventListener('click', closePopupBlockerModal);
-    popupBlockerModal.addEventListener('click', (e) => { if (e.target === popupBlockerModal) closePopupBlockerModal(); });
 
-    // Browser instruction tabs
+    document.getElementById('close-popup-blocker-modal')?.addEventListener('click', () => closeModal(popupBlockerModal));
+    popupBlockerModal.addEventListener('click', (e) => { if (e.target === popupBlockerModal) closeModal(popupBlockerModal); });
+
     const tabBtns = document.querySelectorAll('.browser-tab-btn');
     const instPanels = document.querySelectorAll('.browser-inst-panel');
-    
     tabBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        const targetBrowser = btn.getAttribute('data-browser');
-        
+        const target = btn.getAttribute('data-browser');
         tabBtns.forEach(b => {
-          b.classList.remove('border-indigo-600', 'text-indigo-600', 'dark:border-indigo-400', 'dark:text-indigo-400');
-          b.classList.add('border-transparent', 'text-gray-500', 'dark:text-zinc-400');
+          b.classList.remove('border-[#002B5C]', 'dark:border-[#E1FF00]', 'text-[#000000]', 'dark:text-[#FFFFFF]');
+          b.classList.add('border-transparent', 'text-[#525252]', 'dark:text-[#A3A3A3]');
         });
-        btn.classList.add('border-indigo-600', 'text-indigo-600', 'dark:border-indigo-400', 'dark:text-indigo-400');
-        btn.classList.remove('border-transparent', 'text-gray-500', 'dark:text-zinc-400');
-        
+        btn.classList.add('border-[#002B5C]', 'dark:border-[#E1FF00]', 'text-[#000000]', 'dark:text-[#FFFFFF]');
+        btn.classList.remove('border-transparent', 'text-[#525252]', 'dark:text-[#A3A3A3]');
         instPanels.forEach(p => p.classList.add('hidden'));
-        document.getElementById(`inst-${targetBrowser}`)?.classList.remove('hidden');
+        document.getElementById(`inst-${target}`)?.classList.remove('hidden');
       });
     });
 
-    // Helper to open multiple links with popup blocker fallback detection
     function openMultipleLinks(targetLinks: any[]) {
       if (targetLinks.length === 0) return;
-      
       const blockedLinks: any[] = [];
       let openedCount = 0;
-      
+
       targetLinks.forEach(link => {
+        const safeUrl = sanitizeClientUrl(link.url, '');
+        if (!safeUrl) return;
         try {
-          const newWin = window.open(link.url, '_blank');
+          const newWin = window.open(safeUrl, '_blank', 'noopener,noreferrer');
           if (!newWin || newWin.closed || typeof newWin.closed === 'undefined') {
             blockedLinks.push(link);
           } else {
             openedCount++;
           }
-        } catch (e) {
-          console.error('Failed to open link:', link.url, e);
+        } catch {
           blockedLinks.push(link);
         }
       });
-      
+
       if (blockedLinks.length > 0) {
-        openPopupBlockerModal(blockedLinks, openedCount);
+        openPopupBlockerModal(blockedLinks);
       } else {
-        showToast(`Successfully opened ${openedCount} links`, 'success');
+        showToast(`Opened ${openedCount} links`);
       }
     }
 
-    // ─── Link Modal ───
-    function openLinkModal(linkId?: string) {
+    // Link Modal
+    function openLinkModal(linkId?: string, prefillUrl?: string) {
       editingLinkId = linkId || null;
       duplicateWarning.classList.add('hidden');
+      populateLinkCollectionDropdown();
 
       if (editingLinkId) {
         const link = links.find(l => l.id?.toString() === editingLinkId);
@@ -1198,39 +1175,42 @@ const user = session?.user;
         linkDesc.value = link.description || '';
         linkFavicon.value = link.favicon_url || '';
         linkCollection.value = link.category_id || '';
-        linkDetailsSection.classList.remove('hidden');
+        linkType.value = link.type === 'tool' ? 'tool' : 'website';
+        linkTags.value = Array.isArray(link.tags) ? link.tags.join(', ') : '';
+        linkNotes.value = link.notes || '';
+        linkStarred.checked = !!link.is_starred;
       } else {
         linkModalTitle.textContent = 'Add Link';
         linkSaveBtn.textContent = 'Save Link';
         linkForm.reset();
-        linkDetailsSection.classList.add('hidden');
-        // Pre-select active collection
+        linkType.value = 'website';
         if (activeCollectionId && activeCollectionId !== 'all' && activeCollectionId !== 'general') {
           linkCollection.value = activeCollectionId;
         }
+        if (prefillUrl) {
+          linkUrl.value = prefillUrl;
+          checkDuplicate(prefillUrl);
+          fetchMeta(prefillUrl);
+        }
       }
 
-      populateLinkCollectionDropdown();
       linkSaveBtn.disabled = false;
       openModal(linkModal);
-      if (!editingLinkId) linkUrl.focus();
+      if (!editingLinkId && !prefillUrl) linkUrl.focus();
     }
 
     function closeLinkModal() {
       closeModal(linkModal);
       linkForm.reset();
       editingLinkId = null;
-      linkDetailsSection.classList.add('hidden');
       duplicateWarning.classList.add('hidden');
     }
-
     document.getElementById('close-link-modal')?.addEventListener('click', closeLinkModal);
     linkModal.addEventListener('click', (e) => { if (e.target === linkModal) closeLinkModal(); });
 
-    // ─── Collection Modal ───
+    // Collection Modal
     function openCollectionModal(colId?: string) {
       editingCollectionId = colId || null;
-
       if (editingCollectionId) {
         const col = collections.find(c => c.id?.toString() === editingCollectionId);
         if (!col) return;
@@ -1246,38 +1226,29 @@ const user = session?.user;
         colIcon.value = '📁';
         colColor.value = '#6366f1';
       }
-
       initPickers();
       colSaveBtn.disabled = false;
       openModal(collectionModal);
       colName.focus();
     }
-
     function closeCollectionModal() {
       closeModal(collectionModal);
       collectionForm.reset();
       editingCollectionId = null;
     }
-
     document.getElementById('close-collection-modal')?.addEventListener('click', closeCollectionModal);
     collectionModal.addEventListener('click', (e) => { if (e.target === collectionModal) closeCollectionModal(); });
 
-    // ─── Populate Link Collection Dropdown ───
     function populateLinkCollectionDropdown() {
       linkCollection.innerHTML = '<option value="">General (No collection)</option>' +
         collections.map(c => `<option value="${c.id}">${escapeHtml(c.icon || '📁')} ${escapeHtml(c.name)}</option>`).join('');
-
-      // Restore selection
-      if (editingLinkId) {
-        const link = links.find(l => l.id?.toString() === editingLinkId);
-        if (link) linkCollection.value = link.category_id || '';
-      } else if (activeCollectionId && activeCollectionId !== 'all' && activeCollectionId !== 'general') {
-        linkCollection.value = activeCollectionId;
-      }
     }
 
-    // ─── Fetch Meta ───
     async function fetchMeta(url: string) {
+      if (!isSafeHttpUrl(url)) {
+        showToast('Enter a valid http/https URL', 'error');
+        return;
+      }
       fetchMetaBtn.textContent = '...';
       fetchMetaBtn.disabled = true;
       try {
@@ -1291,10 +1262,9 @@ const user = session?.user;
           showToast(meta.error || 'Failed to fetch metadata', 'error');
           return;
         }
-        linkTitle.value = meta.title || '';
-        linkDesc.value = meta.description || '';
-        linkFavicon.value = meta.favicon_url || '';
-        linkDetailsSection.classList.remove('hidden');
+        if (meta.title && !linkTitle.value) linkTitle.value = meta.title;
+        if (meta.description && !linkDesc.value) linkDesc.value = meta.description;
+        if (meta.favicon_url) linkFavicon.value = meta.favicon_url;
       } catch {
         showToast('Network error fetching metadata', 'error');
       } finally {
@@ -1304,24 +1274,22 @@ const user = session?.user;
     }
 
     fetchMetaBtn.addEventListener('click', () => {
-      if (linkUrl.value) fetchMeta(linkUrl.value);
+      if (linkUrl.value) fetchMeta(linkUrl.value.trim());
     });
 
-    // Auto-fetch on paste
-    linkUrl.addEventListener('paste', (e) => {
+    linkUrl.addEventListener('paste', () => {
       setTimeout(() => {
         const val = linkUrl.value.trim();
-        if (val && (val.startsWith('http://') || val.startsWith('https://'))) {
+        if (isSafeHttpUrl(val)) {
           fetchMeta(val);
           checkDuplicate(val);
         }
-      }, 100);
+      }, 80);
     });
 
-    // Duplicate detection
     function checkDuplicate(url: string) {
-      const normalizedUrl = url.replace(/\/+$/, '').toLowerCase();
-      const existing = links.find(l => l.url?.replace(/\/+$/, '').toLowerCase() === normalizedUrl);
+      const norm = normalizeUrl(url);
+      const existing = links.find(l => normalizeUrl(l.url || '') === norm);
       if (existing && (!editingLinkId || existing.id?.toString() !== editingLinkId)) {
         const colName = collections.find(c => c.id === existing.category_id)?.name || 'General';
         duplicateText.textContent = `This link already exists in "${colName}"`;
@@ -1330,48 +1298,85 @@ const user = session?.user;
         duplicateWarning.classList.add('hidden');
       }
     }
-
     linkUrl.addEventListener('input', () => {
       const val = linkUrl.value.trim();
-      if (val.length > 5) checkDuplicate(val);
+      if (val.length > 7) checkDuplicate(val);
       else duplicateWarning.classList.add('hidden');
     });
 
-    // ─── Data Loading ───
+    // Probe schema capabilities ONCE per session
+    async function ensureSchemaCapabilities() {
+      if (schemaProbed) return;
+      schemaProbed = true;
+      try {
+        const [
+          { error: pPos },
+          { error: pIcon },
+          { error: pColor },
+          { error: pPin },
+          { error: pShare },
+          { error: pPublic },
+          { error: pLinkPos },
+          { error: pLinkV3 }
+        ] = await Promise.all([
+          supabase.from('categories').select('position').limit(1),
+          supabase.from('categories').select('icon').limit(1),
+          supabase.from('categories').select('color').limit(1),
+          supabase.from('categories').select('is_pinned').limit(1),
+          supabase.from('categories').select('shared_emails').limit(1),
+          supabase.from('categories').select('is_public, slug').limit(1),
+          supabase.from('links').select('position').limit(1),
+          supabase.from('links').select('tags, notes, is_starred, open_count, link_status').limit(1)
+        ]);
+        hasPositionColumn = !pPos;
+        hasIconColumn = !pIcon;
+        hasColorColumn = !pColor;
+        hasPinnedColumn = !pPin;
+        hasSharedEmailsColumn = !pShare;
+        hasPublicColColumns = !pPublic;
+        hasLinkPositionColumn = !pLinkPos;
+        hasLinkV3Columns = !pLinkV3;
+      } catch {
+        // leave defaults false
+      }
+    }
+
+    let realtimeTimer: number | undefined;
+    function setupRealtime(userId: string) {
+      if (realtimeInitialized) return;
+      realtimeInitialized = true;
+      const scheduleReload = () => {
+        window.clearTimeout(realtimeTimer);
+        realtimeTimer = window.setTimeout(() => {
+          loadData();
+        }, 500);
+      };
+      supabase
+        .channel(`workspace-${userId}`)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'links' }, scheduleReload)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'categories' }, scheduleReload)
+        .subscribe();
+    }
+
+    // Data Loading
     async function loadData() {
       try {
-        const session = await getSession();
+        const { data: { session } } = await supabase.auth.getSession();
         currentSession = session;
 
-        if (session) {
-          // Probe columns first to ensure we don't cause postgres syntax/column errors
-          try {
-            const [
-              { error: pPos }, { error: pIcon }, { error: pColor }, { error: pPin }, { error: pShare }
-            ] = await Promise.all([
-              supabase.from('categories').select('position').limit(1),
-              supabase.from('categories').select('icon').limit(1),
-              supabase.from('categories').select('color').limit(1),
-              supabase.from('categories').select('is_pinned').limit(1),
-              supabase.from('categories').select('shared_emails').limit(1)
-            ]);
-            hasPositionColumn = !pPos;
-            hasIconColumn = !pIcon;
-            hasColorColumn = !pColor;
-            hasPinnedColumn = !pPin;
-            hasSharedEmailsColumn = !pShare;
-          } catch (e) {
-            hasPositionColumn = false;
-            hasIconColumn = false;
-            hasColorColumn = false;
-            hasPinnedColumn = false;
-            hasSharedEmailsColumn = false;
-          }
+        if (welcomeModeStatus) {
+          welcomeModeStatus.textContent = session
+            ? `SYNC: CLOUD ACCOUNT ACTIVE (${session.user.email})`
+            : 'MODE: GUEST LOCAL STORAGE';
+        }
 
-          // Build queries based on detected column availability
+        if (session) {
+          await ensureSchemaCapabilities();
+
           let categoriesQuery = supabase.from('categories').select('*');
-          if (hasSharedEmailsColumn && session.user?.email) {
-            categoriesQuery = categoriesQuery.or(`user_id.eq.${session.user.id},shared_emails.cs.{"${session.user.email}"}`);
+          const userEmail = (session.user?.email || '').toLowerCase();
+          if (hasSharedEmailsColumn && userEmail) {
+            categoriesQuery = categoriesQuery.or(`user_id.eq.${session.user.id},shared_emails.cs.{"${userEmail}"}`);
           } else {
             categoriesQuery = categoriesQuery.eq('user_id', session.user.id);
           }
@@ -1387,18 +1392,6 @@ const user = session?.user;
           collections = catData || [];
           links = linkData || [];
 
-          if (links.length > 0) {
-            hasLinkPositionColumn = 'position' in links[0];
-          } else {
-            try {
-              const { error: probeLinkError } = await supabase.from('links').select('position').limit(1);
-              hasLinkPositionColumn = !probeLinkError;
-            } catch (e) {
-              hasLinkPositionColumn = false;
-            }
-          }
-
-          // Sort in memory using detected capabilities
           if (hasPositionColumn) {
             collections.sort((a: any, b: any) => (a.position ?? 0) - (b.position ?? 0));
           } else {
@@ -1406,32 +1399,34 @@ const user = session?.user;
           }
 
           if (hasLinkPositionColumn) {
-            links = links.map((l: any, idx: number) => ({
-              ...l,
-              position: l.position ?? idx
-            }));
+            links = links.map((l: any, idx: number) => ({ ...l, position: l.position ?? idx }));
             links.sort((a: any, b: any) => (a.position ?? 0) - (b.position ?? 0));
           } else {
             links.sort((a: any, b: any) => new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime());
           }
 
           await migrateGuestData(session.user.id);
+          setupRealtime(session.user.id);
         } else {
-          const localCols = localStorage.getItem(LS_COLLECTIONS);
-          collections = localCols ? JSON.parse(localCols) : [];
-          const localLinks = localStorage.getItem(LS_LINKS);
-          links = localLinks ? JSON.parse(localLinks) : [];
+          collections = safeParseJsonArray(localStorage.getItem(LS_COLLECTIONS));
+          links = safeParseJsonArray(localStorage.getItem(LS_LINKS));
 
-          // Enable all capabilities in guest mode
           hasPositionColumn = true;
           hasIconColumn = true;
           hasColorColumn = true;
           hasPinnedColumn = true;
           hasLinkPositionColumn = true;
-          hasSharedEmailsColumn = true; // Guest mode will simulate URL sharing anyway
+          hasSharedEmailsColumn = true;
+          hasPublicColColumns = false;
+          hasLinkV3Columns = true;
 
           collections.sort((a: any, b: any) => (a.position ?? 0) - (b.position ?? 0));
           links.sort((a: any, b: any) => (a.position ?? 0) - (b.position ?? 0));
+        }
+
+        // Auto-switch off welcome screen if user already has links/collections
+        if (!activeCollectionId && (links.length > 0 || collections.length > 0)) {
+          activeCollectionId = 'all';
         }
 
         renderSidebar();
@@ -1444,80 +1439,106 @@ const user = session?.user;
       }
     }
 
-    // ─── Guest Data Migration ───
     async function migrateGuestData(userId: string) {
       try {
         const localColsRaw = localStorage.getItem(LS_COLLECTIONS);
         const localLinksRaw = localStorage.getItem(LS_LINKS);
-
         if (!localColsRaw && !localLinksRaw) return;
 
-        const localCols = localColsRaw ? JSON.parse(localColsRaw) : [];
-        const localLinks = localLinksRaw ? JSON.parse(localLinksRaw) : [];
-
+        const localCols = safeParseJsonArray(localColsRaw);
+        const localLinks = safeParseJsonArray(localLinksRaw);
         if (localCols.length === 0 && localLinks.length === 0) return;
 
         const catIdMap: Record<string, string> = {};
-
+        const remainingCols: any[] = [];
         for (const col of localCols) {
-          const catInsertPayload: any = {
-            name: col.name,
-            user_id: userId
-          };
-          if (hasIconColumn) catInsertPayload.icon = col.icon || '📁';
-          if (hasColorColumn) catInsertPayload.color = col.color || '#6366f1';
-          if (hasPinnedColumn) catInsertPayload.is_pinned = col.is_pinned || false;
-          if (hasPositionColumn) catInsertPayload.position = col.position || 0;
+          const payload: any = { name: col.name, user_id: userId };
+          if (hasIconColumn) payload.icon = col.icon || '📁';
+          if (hasColorColumn) payload.color = sanitizeHexColor(col.color, '#6366f1');
+          if (hasPinnedColumn) payload.is_pinned = !!col.is_pinned;
+          if (hasPositionColumn) payload.position = col.position || 0;
 
-          const { data, error } = await supabase
-            .from('categories')
-            .insert(catInsertPayload)
-            .select('id')
-            .single();
-
+          const { data, error } = await supabase.from('categories').insert(payload).select('id').single();
           if (!error && data) {
             catIdMap[col.id] = data.id;
+          } else {
+            remainingCols.push(col);
           }
         }
 
+        let linksInsertError: any = null;
         if (localLinks.length > 0) {
           const linksToInsert = localLinks.map((link: any, idx: number) => {
-            const linkInsertPayload: any = {
+            const payload: any = {
               user_id: userId,
               url: link.url,
               title: link.title || '',
               description: link.description || '',
               favicon_url: link.favicon_url || '',
               category_id: link.category_id ? (catIdMap[link.category_id] || null) : null,
-              type: link.type || 'website'
+              type: link.type === 'tool' ? 'tool' : 'website',
             };
-            if (hasLinkPositionColumn) linkInsertPayload.position = link.position ?? idx;
-            return linkInsertPayload;
+            if (hasLinkPositionColumn) payload.position = link.position ?? idx;
+            if (hasLinkV3Columns) {
+              payload.tags = Array.isArray(link.tags) ? link.tags : [];
+              payload.notes = link.notes || '';
+              payload.is_starred = !!link.is_starred;
+            }
+            return payload;
           });
-          await supabase.from('links').insert(linksToInsert);
+          const { error } = await supabase.from('links').insert(linksToInsert);
+          if (error) linksInsertError = error;
+        }
+
+        if (linksInsertError || remainingCols.length > 0) {
+          if (remainingCols.length > 0) {
+            localStorage.setItem(LS_COLLECTIONS, JSON.stringify(remainingCols));
+          } else {
+            localStorage.removeItem(LS_COLLECTIONS);
+          }
+          if (!linksInsertError) {
+            localStorage.removeItem(LS_LINKS);
+          }
+          showToast('Some guest items could not sync and were kept locally', 'error');
+          return;
         }
 
         localStorage.removeItem(LS_COLLECTIONS);
         localStorage.removeItem(LS_LINKS);
-
-        const total = localCols.length + localLinks.length;
-        if (total > 0) showToast(`Migrated ${localLinks.length} links from guest mode`);
+        showToast(`Synced ${localLinks.length} guest link(s) to cloud`);
       } catch (err) {
         console.error('Migration error:', err);
       }
     }
 
-    // ─── Render Sidebar ───
-    function renderSidebar() {
-      // Partition collections into owned and shared
-      const owned = collections.filter(c => !c.user_id || c.user_id === currentSession?.user?.id);
-      const shared = collections.filter(c => c.user_id && c.user_id !== currentSession?.user?.id);
+    function sortCollectionList(list: any[]): any[] {
+      const copy = [...list];
+      if (colSortMode === 'newest') {
+        return copy.sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
+      }
+      if (colSortMode === 'oldest') {
+        return copy.sort((a, b) => new Date(a.created_at || 0).getTime() - new Date(b.created_at || 0).getTime());
+      }
+      if (colSortMode === 'az') {
+        return copy.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+      }
+      if (colSortMode === 'za') {
+        return copy.sort((a, b) => (b.name || '').localeCompare(a.name || ''));
+      }
+      if (colSortMode === 'count') {
+        return copy.sort((a, b) => getLinkCountForCollection(b.id) - getLinkCountForCollection(a.id));
+      }
+      return copy.sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+    }
 
-      const pinned = collections.filter(c => c.is_pinned);
+    // Sidebar
+    function renderSidebar() {
+      const owned = sortCollectionList(collections.filter(c => !c.user_id || c.user_id === currentSession?.user?.id));
+      const shared = sortCollectionList(collections.filter(c => c.user_id && c.user_id !== currentSession?.user?.id));
+      const pinned = sortCollectionList(collections.filter(c => c.is_pinned));
 
       collectionCountBadge.textContent = owned.length.toString();
 
-      // Pinned
       if (pinned.length > 0) {
         pinnedSection.classList.remove('hidden');
         pinnedList.innerHTML = pinned.map(c => renderCollectionItem(c)).join('');
@@ -1526,13 +1547,11 @@ const user = session?.user;
         pinnedList.innerHTML = '';
       }
 
-      // Owned Collections - show "All Links" + "General" first, then owned user collections
       let html = renderSpecialCollectionItem('all', '📋', 'All Links', links.length);
       html += renderSpecialCollectionItem('general', '📎', 'General', links.filter(l => !l.category_id).length);
       html += owned.map(c => renderCollectionItem(c)).join('');
       collectionsList.innerHTML = html;
 
-      // Shared with Me Collections
       if (shared.length > 0) {
         sharedSection.classList.remove('hidden');
         sharedList.innerHTML = shared.map(c => renderCollectionItem(c)).join('');
@@ -1541,7 +1560,6 @@ const user = session?.user;
         sharedList.innerHTML = '';
       }
 
-      // Bind events
       const allListItems = [
         ...Array.from(collectionsList.querySelectorAll('.collection-item')),
         ...Array.from(sharedList.querySelectorAll('.collection-item')),
@@ -1549,7 +1567,7 @@ const user = session?.user;
       ];
 
       allListItems.forEach(el => {
-        el.addEventListener('click', (e) => {
+        el.addEventListener('click', () => {
           const id = (el as HTMLElement).dataset.colId!;
           setActiveCollection(id);
           closeSidebar();
@@ -1561,12 +1579,10 @@ const user = session?.user;
         });
       });
 
-      // 3-dot menu buttons
       document.querySelectorAll('.col-menu-btn').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const id = (btn as HTMLElement).dataset.colId!;
-          showCtxMenu(e as MouseEvent, id);
+          showCtxMenu(e as MouseEvent, (btn as HTMLElement).dataset.colId!);
         });
       });
     }
@@ -1583,77 +1599,72 @@ const user = session?.user;
     function renderCollectionItem(col: any): string {
       const isActive = activeCollectionId === col.id;
       const count = getLinkCountForCollection(col.id);
-      const color = col.color || '#002B5C';
+      const color = sanitizeHexColor(col.color, '#002B5C');
       return `<div data-col-id="${col.id}" class="collection-item group flex items-center gap-2.5 px-3 py-2 rounded-full cursor-pointer text-sm select-none ${isActive ? 'active bg-black text-white dark:bg-white dark:text-black font-semibold' : 'hover:bg-black/5 dark:hover:bg-white/10 text-[#525252] dark:text-[#A3A3A3]'}" style="border-left: 3px solid ${isActive ? '#E1FF00' : 'transparent'}; ${isActive ? 'padding-left: 11px;' : ''}">
         <span class="h-2 w-2 rounded-full flex-shrink-0" style="background:${color}"></span>
-        <span class="text-sm flex-shrink-0">${col.icon || '📁'}</span>
+        <span class="text-sm flex-shrink-0">${escapeHtml(col.icon || '📁')}</span>
         <span class="flex-1 truncate font-mono text-[11px] uppercase tracking-[0.03em]">${escapeHtml(col.name)}</span>
+        ${col.is_public ? '<span title="Public collection" class="font-mono text-[9px] px-1.5 rounded-full bg-[#E1FF00] text-black">PUB</span>' : ''}
         <span class="font-mono text-[10px] font-medium ${isActive ? 'bg-[#E1FF00] text-black' : 'bg-black/10 dark:bg-white/10 text-[#525252] dark:text-[#A3A3A3]'} rounded-full px-1.5 py-0.5 min-w-[20px] text-center">${count}</span>
-        <button data-col-id="${col.id}" class="col-menu-btn opacity-100 lg:opacity-0 lg:group-hover:opacity-100 p-0.5 rounded hover:bg-black/10 dark:hover:bg-white/15 flex-shrink-0" title="More">
+        <button data-col-id="${col.id}" class="col-menu-btn opacity-100 lg:opacity-0 lg:group-hover:opacity-100 p-0.5 rounded hover:bg-black/10 dark:hover:bg-white/15 flex-shrink-0 cursor-pointer" title="More">
           <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01"/></svg>
         </button>
       </div>`;
     }
 
-    // ─── Context Menu ───
     function showCtxMenu(e: MouseEvent, colId: string) {
       ctxTargetId = colId;
       const col = collections.find(c => c.id === colId);
       if (!col) return;
-
       ctxPinText.textContent = col.is_pinned ? 'Unpin' : 'Pin';
 
-      // Position menu
-      const x = Math.min(e.clientX, window.innerWidth - 200);
-      const y = Math.min(e.clientY, window.innerHeight - 160);
+      const isOwner = !col.user_id || col.user_id === currentSession?.user?.id;
+      ctxDeleteBtn.classList.toggle('hidden', !isOwner);
+      ctxDeleteDivider.classList.toggle('hidden', !isOwner);
+
+      const x = Math.max(8, Math.min(e.clientX, window.innerWidth - 200));
+      const y = Math.max(8, Math.min(e.clientY, window.innerHeight - 160));
       ctxMenu.style.left = `${x}px`;
       ctxMenu.style.top = `${y}px`;
       ctxMenu.classList.remove('hidden');
     }
-
     function hideCtxMenu() {
       ctxMenu.classList.add('hidden');
       ctxTargetId = null;
     }
-
     document.addEventListener('click', hideCtxMenu);
     document.addEventListener('contextmenu', () => hideCtxMenu());
 
-    // Context menu actions
     ctxMenu.querySelector('[data-action="edit"]')?.addEventListener('click', (e) => {
       e.stopPropagation();
       const targetId = ctxTargetId;
       hideCtxMenu();
       if (targetId) openCollectionModal(targetId);
     });
-
     ctxMenu.querySelector('[data-action="pin"]')?.addEventListener('click', async (e) => {
       e.stopPropagation();
       const targetId = ctxTargetId;
       hideCtxMenu();
-      if (!targetId) return;
-      await togglePinCollection(targetId);
+      if (targetId) await togglePinCollection(targetId);
     });
-
     ctxMenu.querySelector('[data-action="delete"]')?.addEventListener('click', async (e) => {
       e.stopPropagation();
       const targetId = ctxTargetId;
       hideCtxMenu();
-      if (!targetId) return;
-      await deleteCollection(targetId);
+      if (targetId) await deleteCollection(targetId);
     });
 
-    // ─── Set Active Collection ───
     function setActiveCollection(id: string) {
       activeCollectionId = id;
       selectedLinkIds.clear();
+      activeTagFilter = null;
       updateSelectedUI();
       renderSidebar();
       renderMainContent();
     }
 
     function applyViewLayout() {
-      linksGrid.className = ''; // reset classes
+      linksGrid.className = '';
       if (currentView === 'grid') {
         linksGrid.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4';
       } else if (currentView === 'list') {
@@ -1662,24 +1673,49 @@ const user = session?.user;
         linksGrid.className = 'block columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-0 [column-fill:balance]';
       }
 
-      // Highlight active view toggle button
       document.querySelectorAll('[data-view-type]').forEach(btn => {
         const type = btn.getAttribute('data-view-type');
-        if (type === currentView) {
-          btn.className = 'p-1.5 rounded-full bg-[#E1FF00] text-[#000000] border border-black transition-colors cursor-pointer';
-        } else {
-          btn.className = 'p-1.5 rounded-full text-[#525252] hover:text-[#000000] dark:text-[#A3A3A3] dark:hover:text-[#FFFFFF] transition-colors cursor-pointer';
-        }
+        btn.className = type === currentView
+          ? 'p-1.5 rounded-full bg-[#E1FF00] text-[#000000] border border-black transition-colors cursor-pointer'
+          : 'p-1.5 rounded-full text-[#525252] hover:text-[#000000] dark:text-[#A3A3A3] dark:hover:text-[#FFFFFF] transition-colors cursor-pointer';
       });
     }
 
-    // ─── Render Main Content ───
+    function renderTagChips() {
+      const baseLinks = !activeCollectionId || activeCollectionId === 'all'
+        ? links
+        : activeCollectionId === 'general'
+        ? links.filter(l => !l.category_id)
+        : links.filter(l => l.category_id === activeCollectionId);
+
+      const tagSet = new Set<string>();
+      baseLinks.forEach(l => {
+        if (Array.isArray(l.tags)) l.tags.forEach((t: string) => tagSet.add(t));
+      });
+
+      const tags = Array.from(tagSet).slice(0, 8);
+      tagChipsContainer.innerHTML = tags.map(t => {
+        const isActive = activeTagFilter === t;
+        return `<button type="button" data-tag-chip="${escapeHtml(t)}" class="font-mono text-[10px] px-2.5 py-0.5 rounded-full border cursor-pointer ${
+          isActive
+            ? 'bg-black text-[#E1FF00] border-black dark:bg-[#E1FF00] dark:text-black'
+            : 'border-black/20 dark:border-white/20 text-[#525252] dark:text-[#A3A3A3] hover:border-black'
+        }">#${escapeHtml(t)}</button>`;
+      }).join('');
+
+      tagChipsContainer.querySelectorAll('[data-tag-chip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tag = (btn as HTMLElement).dataset.tagChip!;
+          activeTagFilter = activeTagFilter === tag ? null : tag;
+          renderMainContent();
+        });
+      });
+    }
+
     function renderMainContent() {
       const viewLinks = getLinksForView();
 
-      // Update topbar
       if (!activeCollectionId) {
-        // Welcome screen
         topbarEmoji.textContent = '🚀';
         topbarTitle.textContent = 'My Workspace';
         topbarCount.textContent = `${links.length}`;
@@ -1687,18 +1723,23 @@ const user = session?.user;
         linksGrid.classList.add('hidden');
         emptyCollection.classList.add('hidden');
         searchEmpty.classList.add('hidden');
+        wsFilterBar.classList.add('hidden');
         viewTogglesContainer.classList.add('hidden');
-        viewTogglesContainer.classList.remove('sm:flex');
+        viewTogglesContainer.classList.remove('flex');
         shareCollectionBtn.classList.add('hidden');
         shareCollectionBtn.classList.remove('flex');
+        openAllBtn.classList.add('hidden');
+        openAllBtn.classList.remove('flex');
         return;
       }
 
       welcomeScreen.classList.add('hidden');
+      wsFilterBar.classList.remove('hidden');
       viewTogglesContainer.classList.remove('hidden');
-      viewTogglesContainer.classList.add('sm:flex');
+      viewTogglesContainer.classList.add('flex');
+      openAllBtn.classList.toggle('hidden', viewLinks.length === 0);
+      openAllBtn.classList.toggle('flex', viewLinks.length > 0);
 
-      // Update Share Button visibility: only for regular categories (not 'all' or 'general')
       if (activeCollectionId !== 'all' && activeCollectionId !== 'general') {
         shareCollectionBtn.classList.remove('hidden');
         shareCollectionBtn.classList.add('flex');
@@ -1721,10 +1762,11 @@ const user = session?.user;
         }
       }
       topbarCount.textContent = `${viewLinks.length}`;
+      renderTagChips();
 
       if (viewLinks.length === 0) {
         linksGrid.classList.add('hidden');
-        if (searchTerm) {
+        if (searchTerm || quickFilter !== 'all' || activeTagFilter) {
           searchEmpty.classList.remove('hidden');
           emptyCollection.classList.add('hidden');
         } else {
@@ -1741,127 +1783,185 @@ const user = session?.user;
       applyViewLayout();
       linksGrid.innerHTML = viewLinks.map((link: any) => renderLinkCard(link)).join('');
 
-      // Bind link card events
       bindLinkCardEvents();
       initSortable();
     }
 
     function renderLinkCard(link: any): string {
       const id = link.id?.toString() || '';
+      const safeUrl = sanitizeClientUrl(link.url, '#');
       const favicon = getFaviconUrl(link);
-      const hostname = getHostname(link.url || '');
+      const hostname = getHostname(safeUrl);
       const isChecked = selectedLinkIds.has(id);
+      const isStarred = !!link.is_starred;
+      const isBroken = link.link_status === 'broken';
+      const tags: string[] = Array.isArray(link.tags) ? link.tags : [];
 
       if (currentView === 'list') {
         return `<div data-link-id="${escapeHtml(id)}" class="link-card nothing-card nothing-card-hover group relative px-4 py-3 cursor-pointer select-none">
           <div class="flex items-center justify-between gap-4">
             <div class="flex items-center gap-3 min-w-0 flex-1">
               <input type="checkbox" data-check-id="${escapeHtml(id)}" class="link-checkbox flex-shrink-0" ${isChecked ? 'checked' : ''} />
-              
               <div class="h-8 w-8 rounded-md border border-black/15 dark:border-white/15 bg-[#F5F5F5] dark:bg-[#181818] flex items-center justify-center flex-shrink-0 overflow-hidden">
-                <img src="${escapeHtml(favicon)}" class="h-4.5 w-4.5 object-contain" alt="" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<svg class=\\'h-4 w-4 text-[#525252]\\' fill=\\'none\\' viewBox=\\'0 0 24 24\\' stroke=\\'currentColor\\'><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' stroke-width=\\'2\\' d=\\'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101\\'/></svg>'" />
+                ${favicon ? `<img src="${escapeHtml(favicon)}" class="h-4.5 w-4.5 object-contain" alt="" loading="lazy" />` : '<span class="text-xs">🔗</span>'}
               </div>
-              
               <div class="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
-                <h3 class="font-display text-base text-[#000000] dark:text-[#FFFFFF] truncate max-w-[240px]" title="${escapeHtml(link.title || '')}">${escapeHtml(link.title || 'Untitled')}</h3>
+                <h3 class="font-display text-base text-[#000000] dark:text-[#FFFFFF] truncate max-w-[220px]">${escapeHtml(link.title || 'Untitled')}</h3>
                 <span class="text-[11px] font-mono text-[#525252] dark:text-[#A3A3A3] truncate hidden md:inline shrink-0">${escapeHtml(hostname)}</span>
-                <p class="text-xs text-[#525252] dark:text-[#A3A3A3] truncate flex-1 hidden sm:inline-block">${escapeHtml(link.description || 'No description')}</p>
+                ${isBroken ? '<span class="font-mono text-[9px] uppercase px-2 py-0.5 rounded-full bg-red-600 text-white shrink-0">BROKEN</span>' : ''}
+                ${tags.slice(0, 2).map(t => `<span class="font-mono text-[9px] px-2 py-0.5 rounded-full border border-black/15 dark:border-white/15 text-[#525252] dark:text-[#A3A3A3] hidden lg:inline">#${escapeHtml(t)}</span>`).join('')}
+                <p class="text-xs text-[#525252] dark:text-[#A3A3A3] truncate flex-1 hidden sm:inline-block">${escapeHtml(link.notes || link.description || '')}</p>
               </div>
             </div>
-            
-            <div class="flex items-center gap-2">
-              <div class="card-drag-handle opacity-100 md:opacity-0 md:group-hover:opacity-100 p-1 rounded text-[#525252] hover:text-[#000000] dark:hover:text-[#FFFFFF] transition-opacity">
+            <div class="flex items-center gap-1.5">
+              <button data-star-link="${escapeHtml(id)}" class="p-1.5 rounded-full ${isStarred ? 'text-amber-500' : 'text-[#525252] dark:text-[#A3A3A3] opacity-100 md:opacity-0 md:group-hover:opacity-100'} hover:bg-[#E1FF00] hover:text-black" title="Star">
+                ${isStarred ? '★' : '☆'}
+              </button>
+              <div class="card-drag-handle opacity-100 md:opacity-0 md:group-hover:opacity-100 p-1 rounded text-[#525252] hover:text-[#000000] dark:hover:text-[#FFFFFF] cursor-grab">
                 <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M7 2a2 2 0 10.001 4.001A2 2 0 007 2zm0 6a2 2 0 10.001 4.001A2 2 0 007 8zm0 6a2 2 0 10.001 4.001A2 2 0 007 14zm6-8a2 2 0 10-.001-4.001A2 2 0 0013 6zm0 2a2 2 0 10.001 4.001A2 2 0 0013 8zm0 6a2 2 0 10.001 4.001A2 2 0 0013 14z"/></svg>
               </div>
-              <div class="flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-                <button data-edit-link="${escapeHtml(id)}" class="p-1.5 rounded-full hover:bg-[#E1FF00] hover:text-black text-[#525252] dark:text-[#A3A3A3]" title="Edit">
-                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                </button>
-                <button data-delete-link="${escapeHtml(id)}" class="p-1.5 rounded-full hover:bg-red-50 dark:hover:bg-red-950/30 text-[#525252] hover:text-red-600" title="Delete">
-                  <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                </button>
-              </div>
+              <button data-edit-link="${escapeHtml(id)}" class="opacity-100 md:opacity-0 md:group-hover:opacity-100 p-1.5 rounded-full hover:bg-[#E1FF00] hover:text-black text-[#525252] dark:text-[#A3A3A3]" title="Edit">
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+              </button>
+              <button data-delete-link="${escapeHtml(id)}" class="opacity-100 md:opacity-0 md:group-hover:opacity-100 p-1.5 rounded-full hover:bg-red-50 dark:hover:bg-red-950/30 text-[#525252] hover:text-red-600" title="Delete">
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
             </div>
           </div>
         </div>`;
       }
 
-      // Grid or Masonry (Masonry adds mb-4 break-inside-avoid class)
       const masonryClass = currentView === 'masonry' ? 'masonry-item break-inside-avoid mb-4' : '';
       return `<div data-link-id="${escapeHtml(id)}" class="link-card nothing-card nothing-card-hover group relative p-5 cursor-pointer select-none ${masonryClass}" style="${currentView === 'masonry' ? 'display: inline-block; width: 100%;' : ''}">
-        <div class="card-drag-handle absolute top-2.5 right-2.5 opacity-100 md:opacity-0 cursor-grab active:cursor-grabbing p-1 rounded text-[#525252] hover:text-[#000000] dark:hover:text-[#FFFFFF] z-10">
-          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M7 2a2 2 0 10.001 4.001A2 2 0 007 2zm0 6a2 2 0 10.001 4.001A2 2 0 007 8zm0 6a2 2 0 10.001 4.001A2 2 0 007 14zm6-8a2 2 0 10-.001-4.001A2 2 0 0013 6zm0 2a2 2 0 10.001 4.001A2 2 0 0013 8zm0 6a2 2 0 10.001 4.001A2 2 0 0013 14z"/></svg>
+        <div class="absolute top-2.5 right-2.5 flex items-center gap-1 z-10">
+          <button data-star-link="${escapeHtml(id)}" class="p-1 rounded-full text-sm leading-none ${isStarred ? 'text-amber-500' : 'text-[#525252] dark:text-[#A3A3A3] opacity-100 md:opacity-0 md:group-hover:opacity-100'} hover:bg-[#E1FF00] hover:text-black cursor-pointer" title="Star">
+            ${isStarred ? '★' : '☆'}
+          </button>
+          <div class="card-drag-handle opacity-100 md:opacity-0 cursor-grab active:cursor-grabbing p-1 rounded text-[#525252] hover:text-[#000000] dark:hover:text-[#FFFFFF]">
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path d="M7 2a2 2 0 10.001 4.001A2 2 0 007 2zm0 6a2 2 0 10.001 4.001A2 2 0 007 8zm0 6a2 2 0 10.001 4.001A2 2 0 007 14zm6-8a2 2 0 10-.001-4.001A2 2 0 0013 6zm0 2a2 2 0 10.001 4.001A2 2 0 0013 8zm0 6a2 2 0 10.001 4.001A2 2 0 0013 14z"/></svg>
+          </div>
         </div>
-        <div class="flex items-start gap-3">
+
+        <div class="flex items-start gap-3 pr-8">
           <input type="checkbox" data-check-id="${escapeHtml(id)}" class="link-checkbox mt-1 flex-shrink-0" ${isChecked ? 'checked' : ''} />
           <div class="h-10 w-10 rounded-md border border-black/15 dark:border-white/15 bg-[#F5F5F5] dark:bg-[#181818] flex items-center justify-center flex-shrink-0 overflow-hidden">
-            <img src="${escapeHtml(favicon)}" class="h-5 w-5 object-contain" alt="" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<svg class=\\'h-4 w-4 text-[#525252]\\' fill=\\'none\\' viewBox=\\'0 0 24 24\\' stroke=\\'currentColor\\'><path stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\' stroke-width=\\'2\\' d=\\'M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101\\'/></svg>'" />
+            ${favicon ? `<img src="${escapeHtml(favicon)}" class="h-5 w-5 object-contain" alt="" loading="lazy" />` : '<span class="text-xs">🔗</span>'}
           </div>
           <div class="flex-1 min-w-0">
             <h3 class="font-display text-lg leading-tight text-[#000000] dark:text-[#FFFFFF] truncate group-hover:underline underline-offset-4" title="${escapeHtml(link.title || '')}">${escapeHtml(link.title || 'Untitled')}</h3>
             <p class="text-xs text-[#525252] dark:text-[#A3A3A3] line-clamp-2 mt-1.5 leading-relaxed">${escapeHtml(link.description || 'No description')}</p>
-            <span class="font-mono text-[10px] uppercase tracking-[0.04em] text-[#525252] dark:text-[#A3A3A3] mt-2.5 block truncate">${escapeHtml(hostname)}</span>
+            ${link.notes ? `<p class="mt-1.5 font-mono text-[10px] text-[#002B5C] dark:text-[#E1FF00] truncate">Note: ${escapeHtml(link.notes)}</p>` : ''}
+            <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+              <span class="font-mono text-[10px] uppercase tracking-[0.04em] text-[#525252] dark:text-[#A3A3A3] truncate">${escapeHtml(hostname)}</span>
+              ${link.type === 'tool' ? '<span class="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-[#F5F5F5] dark:bg-[#1A1A1A] border border-black/15 dark:border-white/15">TOOL</span>' : ''}
+              ${isBroken ? '<span class="font-mono text-[9px] uppercase px-1.5 py-0.5 rounded bg-red-600 text-white">BROKEN</span>' : ''}
+              ${tags.slice(0, 2).map(t => `<span class="font-mono text-[9px] px-1.5 py-0.5 rounded-full bg-[#E1FF00]/60 text-black">#${escapeHtml(t)}</span>`).join('')}
+            </div>
           </div>
         </div>
+
         <div class="absolute bottom-3 right-3 flex items-center gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100" style="transition: opacity 0.15s;">
-          <button data-edit-link="${escapeHtml(id)}" class="p-1.5 rounded-full hover:bg-[#E1FF00] hover:text-black text-[#525252] dark:text-[#A3A3A3]" title="Edit">
+          <button data-edit-link="${escapeHtml(id)}" class="p-1.5 rounded-full hover:bg-[#E1FF00] hover:text-black text-[#525252] dark:text-[#A3A3A3] cursor-pointer" title="Edit">
             <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
           </button>
-          <button data-delete-link="${escapeHtml(id)}" class="p-1.5 rounded-full hover:bg-red-50 dark:hover:bg-red-950/30 text-[#525252] hover:text-red-600" title="Delete">
+          <button data-delete-link="${escapeHtml(id)}" class="p-1.5 rounded-full hover:bg-red-50 dark:hover:bg-red-950/30 text-[#525252] hover:text-red-600 cursor-pointer" title="Delete">
             <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
           </button>
         </div>
       </div>`;
     }
 
-    // ─── Bind Link Card Events ───
     function bindLinkCardEvents() {
-      // Checkbox
       linksGrid.querySelectorAll('.link-checkbox').forEach(cb => {
         cb.addEventListener('change', (e) => {
           e.stopPropagation();
           const id = (cb as HTMLInputElement).dataset.checkId!;
-          if ((cb as HTMLInputElement).checked) {
-            selectedLinkIds.add(id);
-          } else {
-            selectedLinkIds.delete(id);
-          }
+          if ((cb as HTMLInputElement).checked) selectedLinkIds.add(id);
+          else selectedLinkIds.delete(id);
           updateSelectedUI();
         });
         cb.addEventListener('click', (e) => e.stopPropagation());
       });
 
-      // Card click -> open link
       linksGrid.querySelectorAll('.link-card').forEach(card => {
         card.addEventListener('click', (e) => {
           const target = e.target as HTMLElement;
-          if (target.closest('.link-checkbox') || target.closest('[data-edit-link]') || target.closest('[data-delete-link]') || target.closest('.card-drag-handle')) return;
+          if (
+            target.closest('.link-checkbox') ||
+            target.closest('[data-edit-link]') ||
+            target.closest('[data-delete-link]') ||
+            target.closest('[data-star-link]') ||
+            target.closest('.card-drag-handle')
+          ) return;
           const id = (card as HTMLElement).dataset.linkId!;
           const link = links.find(l => l.id?.toString() === id);
-          if (link) window.open(link.url, '_blank');
+          if (!link) return;
+          const safeUrl = sanitizeClientUrl(link.url, '');
+          if (safeUrl) {
+            window.open(safeUrl, '_blank', 'noopener,noreferrer');
+            recordLinkOpen(link);
+          }
         });
       });
 
-      // Edit
+      linksGrid.querySelectorAll('[data-star-link]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleStarLink((btn as HTMLElement).dataset.starLink!);
+        });
+      });
+
       linksGrid.querySelectorAll('[data-edit-link]').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const id = (btn as HTMLElement).dataset.editLink!;
-          openLinkModal(id);
+          openLinkModal((btn as HTMLElement).dataset.editLink!);
         });
       });
 
-      // Delete
       linksGrid.querySelectorAll('[data-delete-link]').forEach(btn => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
-          const id = (btn as HTMLElement).dataset.deleteLink!;
-          deleteLink(id);
+          deleteLink((btn as HTMLElement).dataset.deleteLink!);
         });
       });
     }
 
-    // ─── Selected UI ───
+    async function recordLinkOpen(link: any) {
+      link.open_count = (link.open_count || 0) + 1;
+      link.last_opened_at = new Date().toISOString();
+      if (currentSession) {
+        if (hasLinkV3Columns) {
+          supabase
+            .from('links')
+            .update({ open_count: link.open_count, last_opened_at: link.last_opened_at })
+            .eq('id', link.id)
+            .then(() => {});
+        }
+      } else {
+        localStorage.setItem(LS_LINKS, JSON.stringify(links));
+      }
+    }
+
+    async function toggleStarLink(id: string) {
+      const link = links.find(l => l.id?.toString() === id);
+      if (!link) return;
+      link.is_starred = !link.is_starred;
+      if (currentSession) {
+        if (hasLinkV3Columns) {
+          const { error } = await supabase.from('links').update({ is_starred: link.is_starred }).eq('id', id);
+          if (error) {
+            showToast(error.message, 'error');
+            return;
+          }
+        } else {
+          showToast('Run migration_v3_all.sql to persist Stars in cloud', 'warning');
+        }
+      } else {
+        localStorage.setItem(LS_LINKS, JSON.stringify(links));
+      }
+      renderMainContent();
+    }
+
     function updateSelectedUI() {
       if (selectedLinkIds.size > 0) {
         openSelectedBtn.classList.remove('hidden');
@@ -1873,105 +1973,131 @@ const user = session?.user;
       }
     }
 
-    // ─── Sortable ───
     function initSortable() {
       if (sortableInstance) {
         sortableInstance.destroy();
         sortableInstance = null;
       }
-
       if (!linksGrid || linksGrid.children.length === 0) return;
+      // Disable drag-drop when masonry or non-custom sort/search filter is active
+      if (currentView === 'masonry' || sortMode !== 'custom' || searchTerm || quickFilter !== 'all' || activeTagFilter) return;
 
       sortableInstance = new Sortable(linksGrid, {
-        animation: 200,
+        animation: 180,
         handle: '.card-drag-handle',
+        delay: 150,
+        delayOnTouchOnly: true,
+        touchStartThreshold: 5,
         ghostClass: 'sortable-ghost',
         chosenClass: 'sortable-chosen',
         dragClass: 'sortable-drag',
         onEnd: async () => {
           const items = Array.from(linksGrid.querySelectorAll('[data-link-id]'));
-          const newOrder = items.map((item, index) => ({
-            id: (item as HTMLElement).dataset.linkId!,
-            position: index
-          }));
-          await saveOrder(newOrder);
+          const changed: { id: string; position: number }[] = [];
+          items.forEach((item, index) => {
+            const id = (item as HTMLElement).dataset.linkId!;
+            const existing = links.find(l => l.id?.toString() === id);
+            if (existing && existing.position !== index) {
+              existing.position = index;
+              changed.push({ id, position: index });
+            }
+          });
+          if (changed.length > 0) await saveOrder(changed);
         }
       });
     }
 
-    async function saveOrder(newOrder: { id: string; position: number }[]) {
+    async function saveOrder(changed: { id: string; position: number }[]) {
       try {
-        const session = await getSession();
-        if (session) {
+        if (currentSession) {
           if (hasLinkPositionColumn) {
-            const updates = newOrder.map(item =>
-              supabase.from('links').update({ position: item.position }).eq('id', item.id)
-            );
-            await Promise.all(updates);
+            const { error: rpcErr } = await supabase.rpc('batch_reorder_links', { p_updates: changed });
+            if (rpcErr) {
+              await Promise.all(
+                changed.map(item => supabase.from('links').update({ position: item.position }).eq('id', item.id))
+              );
+            }
           }
         } else {
-          newOrder.forEach(item => {
-            const link = links.find(l => l.id?.toString() === item.id);
-            if (link) link.position = item.position;
-          });
           localStorage.setItem(LS_LINKS, JSON.stringify(links));
         }
-        // Always update local state for drag-drop UX
-        newOrder.forEach(item => {
-          const link = links.find(l => l.id?.toString() === item.id);
-          if (link) link.position = item.position;
-        });
       } catch (err: any) {
         console.error('Error saving order:', err);
         showToast('Failed to save order', 'error');
       }
     }
 
-    // ─── CRUD: Links ───
+    // CRUD: Links
     linkForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      linkSaveBtn.disabled = true;
+      const rawUrl = linkUrl.value.trim();
+      if (!isSafeHttpUrl(rawUrl)) {
+        showToast('Please enter a valid public HTTP/HTTPS URL', 'error');
+        return;
+      }
 
+      linkSaveBtn.disabled = true;
       try {
-        const session = await getSession();
-        const linkData: any = {
-          url: linkUrl.value.trim(),
-          title: linkTitle.value.trim() || linkUrl.value.trim(),
+        const parsedTags = linkTags.value
+          .split(',')
+          .map(t => t.trim().toLowerCase())
+          .filter(Boolean);
+
+        const baseData: any = {
+          url: rawUrl,
+          title: linkTitle.value.trim() || rawUrl,
           description: linkDesc.value.trim(),
           favicon_url: linkFavicon.value.trim(),
           category_id: linkCollection.value || null,
-          type: 'website'
+          type: linkType.value === 'tool' ? 'tool' : 'website'
         };
 
-        if (session) {
+        if (currentSession) {
+          const payload = hasLinkV3Columns
+            ? {
+                ...baseData,
+                tags: parsedTags,
+                notes: linkNotes.value.trim(),
+                is_starred: linkStarred.checked,
+              }
+            : baseData;
+
           if (editingLinkId) {
-            const { error } = await supabase.from('links').update(linkData).eq('id', editingLinkId);
+            const { error } = await supabase.from('links').update(payload).eq('id', editingLinkId);
             if (error) throw error;
           } else {
-            const insertPayload: any = { ...linkData, user_id: session.user.id };
+            const insertPayload: any = { ...payload, user_id: currentSession.user.id };
             if (hasLinkPositionColumn) insertPayload.position = links.length;
             const { error } = await supabase.from('links').insert([insertPayload]);
             if (error) throw error;
           }
         } else {
+          const localPayload = {
+            ...baseData,
+            tags: parsedTags,
+            notes: linkNotes.value.trim(),
+            is_starred: linkStarred.checked,
+          };
           if (editingLinkId) {
             const idx = links.findIndex(l => l.id?.toString() === editingLinkId);
-            if (idx !== -1) links[idx] = { ...links[idx], ...linkData };
+            if (idx !== -1) links[idx] = { ...links[idx], ...localPayload };
           } else {
-            links.push({ ...linkData, id: Date.now().toString(), created_at: new Date().toISOString(), position: links.length });
+            links.push({
+              ...localPayload,
+              id: 'l_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              created_at: new Date().toISOString(),
+              position: links.length,
+              open_count: 0
+            });
           }
           localStorage.setItem(LS_LINKS, JSON.stringify(links));
         }
 
         showToast(editingLinkId ? 'Link updated' : 'Link added');
         closeLinkModal();
-
-        // If we were on the welcome screen, switch to all
         if (!activeCollectionId) activeCollectionId = 'all';
-
         await loadData();
       } catch (err: any) {
-        console.error('Error saving link:', err);
         showToast(err.message || 'Failed to save link', 'error');
         linkSaveBtn.disabled = false;
       }
@@ -1980,8 +2106,7 @@ const user = session?.user;
     async function deleteLink(id: string) {
       if (!confirm('Delete this link?')) return;
       try {
-        const session = await getSession();
-        if (session) {
+        if (currentSession) {
           const { error } = await supabase.from('links').delete().eq('id', id);
           if (error) throw error;
         } else {
@@ -1992,72 +2117,61 @@ const user = session?.user;
         showToast('Link deleted');
         await loadData();
       } catch (err: any) {
-        console.error('Error deleting link:', err);
         showToast(err.message || 'Failed to delete', 'error');
       }
     }
 
-    // ─── CRUD: Collections ───
+    // CRUD: Collections
     collectionForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       colSaveBtn.disabled = true;
-
       try {
-        const session = await getSession();
-        
-        // Build payload based on database capabilities to avoid column errors
-        const colData: any = {
-          name: colName.value.trim()
-        };
+        const colData: any = { name: colName.value.trim() };
+        if (!colData.name) {
+          showToast('Collection name is required', 'error');
+          return;
+        }
         if (hasIconColumn) colData.icon = colIcon.value;
-        if (hasColorColumn) colData.color = colColor.value;
+        if (hasColorColumn) colData.color = sanitizeHexColor(colColor.value, '#6366f1');
 
-        if (!colData.name) return;
-
-        if (session) {
+        if (currentSession) {
           if (editingCollectionId) {
             const { error } = await supabase.from('categories').update(colData).eq('id', editingCollectionId);
             if (error) throw error;
           } else {
-            const colInsertPayload: any = { ...colData, user_id: session.user.id };
-            if (hasPositionColumn) colInsertPayload.position = collections.length;
-            const { error } = await supabase.from('categories').insert([colInsertPayload]);
+            const insertPayload: any = { ...colData, user_id: currentSession.user.id };
+            if (hasPositionColumn) insertPayload.position = collections.length;
+            if (hasPublicColColumns) insertPayload.slug = slugify(colData.name, Math.random().toString(36).slice(2, 6));
+            const { error } = await supabase.from('categories').insert([insertPayload]);
             if (error) throw error;
           }
         } else {
-          // In guest mode, always save icon and color in localStorage
-          const localColData = {
-            ...colData,
-            icon: colIcon.value,
-            color: colColor.value
-          };
+          const localColData = { ...colData, icon: colIcon.value, color: colColor.value };
           if (editingCollectionId) {
             const idx = collections.findIndex(c => c.id?.toString() === editingCollectionId);
             if (idx !== -1) collections[idx] = { ...collections[idx], ...localColData };
           } else {
-            collections.push({ ...localColData, id: Date.now().toString(), is_pinned: false, position: collections.length });
+            collections.push({
+              ...localColData,
+              id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              is_pinned: false,
+              position: collections.length,
+              created_at: new Date().toISOString()
+            });
           }
           localStorage.setItem(LS_COLLECTIONS, JSON.stringify(collections));
         }
 
-        showToast(editingCollectionId ? 'Collection updated' : 'Collection created');
+        const wasEditing = !!editingCollectionId;
+        showToast(wasEditing ? 'Collection updated' : 'Collection created');
         closeCollectionModal();
-
-        // Auto-select new collection
-        if (!editingCollectionId && !activeCollectionId) {
-          // Will set active after reload
-        }
-
         await loadData();
-
-        // If this was a new collection, select it
-        if (!editingCollectionId) {
-          const newest = collections[collections.length - 1];
-          if (newest) setActiveCollection(newest.id);
+        if (!wasEditing && collections.length > 0) {
+          setActiveCollection(collections[collections.length - 1].id);
         }
       } catch (err: any) {
-        console.error('Error saving collection:', err);
         showToast(err.message || 'Failed to save', 'error');
+      } finally {
         colSaveBtn.disabled = false;
       }
     });
@@ -2067,24 +2181,18 @@ const user = session?.user;
         const col = collections.find(c => c.id === id);
         if (!col) return;
         const newPinned = !col.is_pinned;
-
-        const session = await getSession();
-        if (session) {
+        if (currentSession) {
           if (hasPinnedColumn) {
-            const { error: pinErr } = await supabase.from('categories').update({ is_pinned: newPinned }).eq('id', id);
-            if (pinErr) throw pinErr;
-          } else {
-            console.warn('is_pinned column not found on categories table');
+            const { error } = await supabase.from('categories').update({ is_pinned: newPinned }).eq('id', id);
+            if (error) throw error;
           }
         } else {
           col.is_pinned = newPinned;
           localStorage.setItem(LS_COLLECTIONS, JSON.stringify(collections));
         }
-
         showToast(newPinned ? 'Collection pinned' : 'Collection unpinned');
         await loadData();
       } catch (err: any) {
-        console.error('Error toggling pin:', err);
         showToast(err.message || 'Failed', 'error');
       }
     }
@@ -2098,16 +2206,14 @@ const user = session?.user;
       if (!confirm(msg)) return;
 
       try {
-        const session = await getSession();
-        if (session) {
-          // Move links to general first
+        if (currentSession) {
           if (linkCount > 0) {
-            await supabase.from('links').update({ category_id: null }).eq('category_id', id);
+            const { error: unlinkErr } = await supabase.from('links').update({ category_id: null }).eq('category_id', id);
+            if (unlinkErr) throw unlinkErr;
           }
           const { error } = await supabase.from('categories').delete().eq('id', id);
           if (error) throw error;
         } else {
-          // Move links to general
           links.forEach(l => { if (l.category_id === id) l.category_id = null; });
           collections = collections.filter(c => c.id !== id);
           localStorage.setItem(LS_COLLECTIONS, JSON.stringify(collections));
@@ -2118,45 +2224,166 @@ const user = session?.user;
         showToast('Collection deleted');
         await loadData();
       } catch (err: any) {
-        console.error('Error deleting collection:', err);
         showToast(err.message || 'Failed to delete', 'error');
       }
     }
 
-    // ─── Open All / Open Selected ───
-    document.getElementById('open-all-btn')?.addEventListener('click', () => {
-      const viewLinks = getLinksForView();
+    // Starter Pack
+    document.getElementById('welcome-starter-pack')?.addEventListener('click', async () => {
+      const starterLinks = [
+        { url: 'https://developer.mozilla.org', title: 'MDN Web Docs', description: 'Web standards documentation for HTML, CSS, and JavaScript.', type: 'website', tags: ['docs', 'web'] },
+        { url: 'https://caniuse.com', title: 'Can I Use', description: 'Browser support tables for modern web features.', type: 'tool', tags: ['css', 'web'] },
+        { url: 'https://excalidraw.com', title: 'Excalidraw', description: 'Virtual whiteboard for sketching hand-drawn diagrams.', type: 'tool', tags: ['design', 'diagrams'] },
+        { url: 'https://regex101.com', title: 'Regex101', description: 'Build, test, and debug regular expressions live.', type: 'tool', tags: ['dev'] },
+        { url: 'https://coolors.co', title: 'Coolors', description: 'Fast color palette generator for designers.', type: 'tool', tags: ['design', 'colors'] },
+        { url: 'https://yourtool.in/directory', title: 'YourTool Hidden Gems', description: 'Curated community directory of tech utilities.', type: 'website', tags: ['directory'] },
+      ];
+      try {
+        if (currentSession) {
+          const { data: col, error: colErr } = await supabase
+            .from('categories')
+            .insert([{ name: 'Starter Stack', user_id: currentSession.user.id, ...(hasIconColumn ? { icon: '🚀' } : {}) }])
+            .select('id')
+            .single();
+          if (colErr) throw colErr;
+          const payload = starterLinks.map((s, idx) => ({
+            user_id: currentSession.user.id,
+            url: s.url,
+            title: s.title,
+            description: s.description,
+            favicon_url: `https://www.google.com/s2/favicons?sz=64&domain=${new URL(s.url).hostname}`,
+            category_id: col.id,
+            type: s.type,
+            ...(hasLinkPositionColumn ? { position: idx } : {}),
+            ...(hasLinkV3Columns ? { tags: s.tags } : {}),
+          }));
+          await supabase.from('links').insert(payload);
+        } else {
+          const colId = 'c_' + Date.now();
+          collections.push({ id: colId, name: 'Starter Stack', icon: '🚀', color: '#6366f1', is_pinned: true, position: 0 });
+          starterLinks.forEach((s, idx) => {
+            links.push({
+              id: 'l_' + Date.now() + '_' + idx,
+              url: s.url,
+              title: s.title,
+              description: s.description,
+              favicon_url: `https://www.google.com/s2/favicons?sz=64&domain=${new URL(s.url).hostname}`,
+              category_id: colId,
+              type: s.type,
+              tags: s.tags,
+              is_starred: idx === 0,
+              position: idx,
+              created_at: new Date().toISOString(),
+            });
+          });
+          localStorage.setItem(LS_COLLECTIONS, JSON.stringify(collections));
+          localStorage.setItem(LS_LINKS, JSON.stringify(links));
+        }
+        activeCollectionId = 'all';
+        showToast('Starter Stack loaded!');
+        await loadData();
+      } catch (err: any) {
+        showToast(err.message || 'Could not load starter pack', 'error');
+      }
+    });
+
+    // Scan Broken Links
+    async function scanVisibleLinkHealth() {
+      const btn = document.getElementById('scan-broken-btn') as HTMLButtonElement;
+      const viewLinks = getLinksForView().slice(0, 15);
       if (viewLinks.length === 0) {
-        showToast('No links to open', 'warning');
+        showToast('No links in view to scan', 'warning');
         return;
       }
+      btn.disabled = true;
+      btn.textContent = 'Scanning...';
+      try {
+        const res = await fetch('/api/check-links', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ urls: viewLinks.map(l => l.url) })
+        });
+        const data = await res.json();
+        if (!res.ok || !Array.isArray(data.results)) {
+          throw new Error(data.error || 'Scan failed');
+        }
+        let brokenCount = 0;
+        const updates: Promise<any>[] = [];
+        for (const r of data.results) {
+          const match = viewLinks.find(l => l.url === r.url);
+          if (match) {
+            const nextStatus = r.ok ? 'ok' : 'broken';
+            if (!r.ok) brokenCount++;
+            match.link_status = nextStatus;
+            if (currentSession && hasLinkV3Columns) {
+              updates.push(
+                Promise.resolve(supabase.from('links').update({ link_status: nextStatus }).eq('id', match.id))
+              );
+            }
+          }
+        }
+        if (updates.length) await Promise.all(updates);
+        if (!currentSession) localStorage.setItem(LS_LINKS, JSON.stringify(links));
+        renderMainContent();
+        showToast(brokenCount > 0 ? `Found ${brokenCount} broken link(s)` : 'All scanned links are healthy!', brokenCount > 0 ? 'warning' : 'success');
+      } catch (err: any) {
+        showToast(err.message || 'Health scan failed', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Scan Health';
+      }
+    }
+    document.getElementById('scan-broken-btn')?.addEventListener('click', scanVisibleLinkHealth);
+
+    // Quick Filters & Sort
+    document.querySelectorAll('[data-qf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        quickFilter = (btn as HTMLElement).dataset.qf as any;
+        document.querySelectorAll('[data-qf]').forEach(p => {
+          const active = (p as HTMLElement).dataset.qf === quickFilter;
+          p.className = active
+            ? 'qf-pill nothing-pill-accent px-2.5 py-1 text-[10px] uppercase cursor-pointer flex-shrink-0'
+            : 'qf-pill font-mono text-[10px] uppercase px-2.5 py-1 rounded-full border border-black/20 dark:border-white/20 text-[#525252] dark:text-[#A3A3A3] cursor-pointer flex-shrink-0';
+        });
+        renderMainContent();
+      });
+    });
+
+    wsSortSelect?.addEventListener('change', () => {
+      sortMode = wsSortSelect.value as any;
+      localStorage.setItem('yt_workspace_sort', sortMode);
+      renderMainContent();
+    });
+
+    colSortSelect?.addEventListener('change', () => {
+      colSortMode = colSortSelect.value as any;
+      localStorage.setItem('yt_collections_sort', colSortMode);
+      renderSidebar();
+    });
+
+    // Open All / Open Selected
+    openAllBtn.addEventListener('click', () => {
+      const viewLinks = getLinksForView();
+      if (viewLinks.length === 0) return;
       if (viewLinks.length > 10 && !confirm(`Open ${viewLinks.length} links in new tabs?`)) return;
       openMultipleLinks(viewLinks);
     });
 
     openSelectedBtn.addEventListener('click', () => {
-      const targetLinks: any[] = [];
-      selectedLinkIds.forEach(id => {
-        const link = links.find(l => l.id?.toString() === id);
-        if (link) targetLinks.push(link);
-      });
-      if (targetLinks.length === 0) {
-        showToast('No links selected', 'warning');
-        return;
-      }
+      const targetLinks = links.filter(l => selectedLinkIds.has(l.id?.toString()));
+      if (targetLinks.length === 0) return;
       if (targetLinks.length > 10 && !confirm(`Open ${targetLinks.length} selected links in new tabs?`)) return;
       openMultipleLinks(targetLinks);
     });
 
-    // ─── Global Search ───
     globalSearchInput.addEventListener('input', () => {
       searchTerm = globalSearchInput.value.trim();
       if (searchTerm && !activeCollectionId) activeCollectionId = 'all';
       renderMainContent();
     });
 
-    // ─── Import Logic ───
-    let parsedImportData: { collections: string[], links: any[] } = { collections: [], links: [] };
+    // Import Logic (with CSV collection bug fixed!)
+    let parsedImportData: { collections: string[]; links: any[] } = { collections: [], links: [] };
 
     function openImportModal() {
       importPreviewSection.classList.add('hidden');
@@ -2165,29 +2392,27 @@ const user = session?.user;
       parsedImportData = { collections: [], links: [] };
       openModal(importModal);
     }
-
-    function closeImportModal() {
-      closeModal(importModal);
-    }
-
+    function closeImportModal() { closeModal(importModal); }
     document.getElementById('sidebar-import-btn')?.addEventListener('click', openImportModal);
     document.getElementById('close-import-modal')?.addEventListener('click', closeImportModal);
     importModal.addEventListener('click', (e) => { if (e.target === importModal) closeImportModal(); });
 
-    importFileInput.addEventListener('change', async (e) => {
+    importFileInput.addEventListener('change', () => {
       const file = importFileInput.files?.[0];
       if (!file) return;
-
       const reader = new FileReader();
-      reader.onload = async (evt) => {
+      reader.onload = (evt) => {
         const text = evt.target?.result as string;
         if (!text) return;
-
         try {
-          if (file.name.endsWith('.html')) {
+          if (file.name.toLowerCase().endsWith('.html')) {
             parsedImportData = parseNetscapeBookmarks(text);
-          } else if (file.name.endsWith('.csv')) {
-            parsedImportData = { collections: [], links: parseCSVBookmarks(text) };
+          } else if (file.name.toLowerCase().endsWith('.csv')) {
+            const csvLinks = parseCSVBookmarks(text);
+            const csvCols = Array.from(
+              new Set(csvLinks.map((l: any) => l.folder).filter((f: any) => f && f.toLowerCase() !== 'general'))
+            ) as string[];
+            parsedImportData = { collections: csvCols, links: csvLinks };
           } else {
             showToast('Unsupported file format', 'error');
             return;
@@ -2197,13 +2422,9 @@ const user = session?.user;
           importPreviewLinks.textContent = parsedImportData.links.length.toString();
           importPreviewSection.classList.remove('hidden');
 
-          if (parsedImportData.links.length > 0) {
-            importConfirmBtn.disabled = false;
-          } else {
-            showToast('No valid links found in file', 'warning');
-          }
+          if (parsedImportData.links.length > 0) importConfirmBtn.disabled = false;
+          else showToast('No valid links found in file', 'warning');
         } catch (err: any) {
-          console.error(err);
           showToast('Failed to parse file: ' + (err.message || ''), 'error');
         }
       };
@@ -2213,19 +2434,15 @@ const user = session?.user;
     importConfirmBtn.addEventListener('click', async () => {
       importConfirmBtn.disabled = true;
       importConfirmBtn.textContent = 'Importing...';
-
       try {
-        const session = currentSession;
         const colIdMap: Record<string, string> = {};
 
-        // In Guest Mode
-        if (!session) {
-          // Import collections
+        if (!currentSession) {
           parsedImportData.collections.forEach(colName => {
             let col = collections.find(c => c.name?.toLowerCase() === colName.toLowerCase());
             if (!col) {
               col = {
-                id: 'c_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
+                id: 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
                 name: colName,
                 icon: '📁',
                 color: '#6366f1',
@@ -2237,16 +2454,13 @@ const user = session?.user;
             colIdMap[colName.toLowerCase()] = col.id;
           });
 
-          // Import links
           parsedImportData.links.forEach((link, idx) => {
             const folderName = link.folder || 'General';
-            const colId = folderName === 'General' ? null : (colIdMap[folderName.toLowerCase()] || null);
-
-            // Avoid duplicate URLs in same collection
-            const exists = links.find(l => l.url === link.url && l.category_id === colId);
+            const colId = folderName.toLowerCase() === 'general' ? null : (colIdMap[folderName.toLowerCase()] || null);
+            const exists = links.find(l => normalizeUrl(l.url) === normalizeUrl(link.url) && l.category_id === colId);
             if (!exists) {
               links.push({
-                id: 'l_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).substr(2, 5),
+                id: 'l_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6),
                 url: link.url,
                 title: link.title || link.url,
                 description: link.description || '',
@@ -2257,51 +2471,33 @@ const user = session?.user;
               });
             }
           });
-
           localStorage.setItem(LS_COLLECTIONS, JSON.stringify(collections));
           localStorage.setItem(LS_LINKS, JSON.stringify(links));
-        } 
-        // In Logged-in Mode
-        else {
-          // Import collections
+        } else {
           for (const colName of parsedImportData.collections) {
-            let col = collections.find(c => c.name?.toLowerCase() === colName.toLowerCase());
-            if (!col) {
-              const insertColPayload: any = {
-                name: colName,
-                user_id: session.user.id
-              };
-              if (hasIconColumn) insertColPayload.icon = '📁';
-              if (hasColorColumn) insertColPayload.color = '#6366f1';
-              if (hasPinnedColumn) insertColPayload.is_pinned = false;
-              if (hasPositionColumn) insertColPayload.position = collections.length;
-
-              const { data, error } = await supabase
-                .from('categories')
-                .insert([insertColPayload])
-                .select('id')
-                .single();
-
+            const existing = collections.find(c => c.name?.toLowerCase() === colName.toLowerCase());
+            if (!existing) {
+              const payload: any = { name: colName, user_id: currentSession.user.id };
+              if (hasIconColumn) payload.icon = '📁';
+              if (hasColorColumn) payload.color = '#6366f1';
+              if (hasPinnedColumn) payload.is_pinned = false;
+              if (hasPositionColumn) payload.position = collections.length;
+              const { data, error } = await supabase.from('categories').insert([payload]).select('id').single();
               if (error) throw error;
-              if (data) {
-                colIdMap[colName.toLowerCase()] = data.id;
-              }
+              if (data) colIdMap[colName.toLowerCase()] = data.id;
             } else {
-              colIdMap[colName.toLowerCase()] = col.id;
+              colIdMap[colName.toLowerCase()] = existing.id;
             }
           }
 
-          // Import links
-          const linksToInsert = [];
+          const linksToInsert: any[] = [];
           for (const link of parsedImportData.links) {
             const folderName = link.folder || 'General';
-            const colId = folderName === 'General' ? null : (colIdMap[folderName.toLowerCase()] || null);
-
-            // Check duplicate in db memory state
-            const exists = links.find(l => l.url === link.url && l.category_id === colId);
+            const colId = folderName.toLowerCase() === 'general' ? null : (colIdMap[folderName.toLowerCase()] || null);
+            const exists = links.find(l => normalizeUrl(l.url) === normalizeUrl(link.url) && l.category_id === colId);
             if (!exists) {
-              const linkPayload: any = {
-                user_id: session.user.id,
+              const payload: any = {
+                user_id: currentSession.user.id,
                 url: link.url,
                 title: link.title || link.url,
                 description: link.description || '',
@@ -2309,22 +2505,21 @@ const user = session?.user;
                 category_id: colId,
                 type: 'website'
               };
-              if (hasLinkPositionColumn) linkPayload.position = links.length + linksToInsert.length;
-              linksToInsert.push(linkPayload);
+              if (hasLinkPositionColumn) payload.position = links.length + linksToInsert.length;
+              linksToInsert.push(payload);
             }
           }
-
           if (linksToInsert.length > 0) {
             const { error } = await supabase.from('links').insert(linksToInsert);
             if (error) throw error;
           }
         }
 
-        showToast(`Imported ${parsedImportData.links.length} bookmarks successfully`);
+        showToast(`Imported ${parsedImportData.links.length} bookmarks`);
         closeImportModal();
+        activeCollectionId = 'all';
         await loadData();
       } catch (err: any) {
-        console.error(err);
         showToast('Import failed: ' + (err.message || ''), 'error');
       } finally {
         importConfirmBtn.disabled = false;
@@ -2335,23 +2530,18 @@ const user = session?.user;
     function parseNetscapeBookmarks(htmlText: string) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(htmlText, 'text/html');
-      
       const folders: string[] = [];
       const parsedLinks: any[] = [];
-      
-      const allElements = doc.querySelectorAll('h3, a');
       let currentFolder: string | null = null;
-      
-      allElements.forEach(el => {
+
+      doc.querySelectorAll('h3, a').forEach(el => {
         if (el.tagName.toLowerCase() === 'h3') {
           currentFolder = el.textContent?.trim() || null;
-          if (currentFolder && !folders.includes(currentFolder)) {
-            folders.push(currentFolder);
-          }
+          if (currentFolder && !folders.includes(currentFolder)) folders.push(currentFolder);
         } else if (el.tagName.toLowerCase() === 'a') {
-          const url = el.getAttribute('href');
+          const url = el.getAttribute('href') || '';
           const title = el.textContent?.trim() || '';
-          if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+          if (isSafeHttpUrl(url)) {
             parsedLinks.push({
               url,
               title,
@@ -2362,27 +2552,22 @@ const user = session?.user;
           }
         }
       });
-      
       return { collections: folders, links: parsedLinks };
     }
 
     function parseCSVBookmarks(csvText: string) {
       const lines = csvText.split(/\r?\n/);
       const parsedLinks: any[] = [];
-      
       lines.forEach((line, idx) => {
-        if (idx === 0) return; // skip header
-        if (!line.trim()) return;
-        
-        // Robust CSV line parser that handles quotes and commas correctly
+        if (idx === 0 || !line.trim()) return;
         const fields: string[] = [];
         let currentField = '';
         let inQuotes = false;
-        
         for (let i = 0; i < line.length; i++) {
           const char = line[i];
           if (char === '"') {
-            inQuotes = !inQuotes;
+            if (inQuotes && line[i + 1] === '"') { currentField += '"'; i++; }
+            else inQuotes = !inQuotes;
           } else if (char === ',' && !inQuotes) {
             fields.push(currentField.trim());
             currentField = '';
@@ -2392,60 +2577,39 @@ const user = session?.user;
         }
         fields.push(currentField.trim());
 
-        if (fields.length >= 1) {
-          const url = fields[0].replace(/^"|"$/g, '').trim();
-          const title = fields[1] ? fields[1].replace(/^"|"$/g, '').trim() : '';
-          const description = fields[2] ? fields[2].replace(/^"|"$/g, '').trim() : '';
-          const folder = fields[3] ? fields[3].replace(/^"|"$/g, '').trim() : null;
-          
-          if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
-            parsedLinks.push({
-              url,
-              title: title || url,
-              description,
-              folder: folder || null,
-              favicon_url: `https://www.google.com/s2/favicons?sz=64&domain=${new URL(url).hostname}`
-            });
-          }
+        const url = (fields[0] || '').trim();
+        const title = (fields[1] || '').trim();
+        const description = (fields[2] || '').trim();
+        const folder = (fields[3] || '').trim() || null;
+        if (isSafeHttpUrl(url)) {
+          parsedLinks.push({
+            url,
+            title: title || url,
+            description,
+            folder,
+            favicon_url: `https://www.google.com/s2/favicons?sz=64&domain=${new URL(url).hostname}`
+          });
         }
       });
-      
       return parsedLinks;
     }
 
-    // ─── Export Logic ───
-    function openExportModal() {
-      openModal(exportModal);
-    }
-
-    function closeExportModal() {
-      closeModal(exportModal);
-    }
-
+    // Export Logic
+    function openExportModal() { openModal(exportModal); }
+    function closeExportModal() { closeModal(exportModal); }
     document.getElementById('sidebar-export-btn')?.addEventListener('click', openExportModal);
     document.getElementById('close-export-modal')?.addEventListener('click', closeExportModal);
     exportModal.addEventListener('click', (e) => { if (e.target === exportModal) closeExportModal(); });
 
     exportHtmlBtn.addEventListener('click', () => {
-      try {
-        const htmlContent = exportBookmarksToHTML(collections, links);
-        triggerDownload(htmlContent, 'yourtool_bookmarks.html', 'text/html');
-        showToast('Bookmarks exported to HTML');
-        closeExportModal();
-      } catch (err: any) {
-        showToast('Export failed', 'error');
-      }
+      triggerDownload(exportBookmarksToHTML(collections, links), 'yourtool_bookmarks.html', 'text/html');
+      showToast('Exported HTML');
+      closeExportModal();
     });
-
     exportCsvBtn.addEventListener('click', () => {
-      try {
-        const csvContent = exportBookmarksToCSV(collections, links);
-        triggerDownload(csvContent, 'yourtool_bookmarks.csv', 'text/csv');
-        showToast('Bookmarks exported to CSV');
-        closeExportModal();
-      } catch (err: any) {
-        showToast('Export failed', 'error');
-      }
+      triggerDownload(exportBookmarksToCSV(collections, links), 'yourtool_bookmarks.csv', 'text/csv');
+      showToast('Exported CSV');
+      closeExportModal();
     });
 
     function triggerDownload(content: string, filename: string, contentType: string) {
@@ -2454,7 +2618,6 @@ const user = session?.user;
       const link = document.createElement('a');
       link.href = url;
       link.setAttribute('download', filename);
-      link.style.display = 'none';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -2462,35 +2625,22 @@ const user = session?.user;
     }
 
     function exportBookmarksToHTML(collectionsData: any[], linksData: any[]): string {
-      let html = `<!DOCTYPE NETSCAPE-Bookmark-file-1>
-<!-- This is an automatically generated file.
-     It will be read and written by your browser.
-     Do Not Edit! -->
-<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">
-<TITLE>Bookmarks</TITLE>
-<H1>Bookmarks</H1>
-<DL><p>
-`;
-      // Group by collections
+      let html = `<!DOCTYPE NETSCAPE-Bookmark-file-1>\n<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">\n<TITLE>Bookmarks</TITLE>\n<H1>Bookmarks</H1>\n<DL><p>\n`;
       collectionsData.forEach(col => {
         html += `    <DT><H3>${escapeHtml(col.name)}</H3>\n    <DL><p>\n`;
-        const colLinks = linksData.filter(l => l.category_id === col.id);
-        colLinks.forEach(link => {
-          html += `        <DT><A HREF="${escapeHtml(link.url)}" ADD_DATE="${Math.floor(Date.now()/1000)}">${escapeHtml(link.title || link.url)}</A>\n`;
+        linksData.filter(l => l.category_id === col.id).forEach(link => {
+          html += `        <DT><A HREF="${escapeHtml(sanitizeClientUrl(link.url, ''))}">${escapeHtml(link.title || link.url)}</A>\n`;
         });
         html += `    </DL><p>\n`;
       });
-      
-      // General links (uncategorized)
       const generalLinks = linksData.filter(l => !l.category_id);
       if (generalLinks.length > 0) {
         html += `    <DT><H3>General</H3>\n    <DL><p>\n`;
         generalLinks.forEach(link => {
-          html += `        <DT><A HREF="${escapeHtml(link.url)}" ADD_DATE="${Math.floor(Date.now()/1000)}">${escapeHtml(link.title || link.url)}</A>\n`;
+          html += `        <DT><A HREF="${escapeHtml(sanitizeClientUrl(link.url, ''))}">${escapeHtml(link.title || link.url)}</A>\n`;
         });
         html += `    </DL><p>\n`;
       }
-      
       html += `</DL><p>\n`;
       return html;
     }
@@ -2499,13 +2649,57 @@ const user = session?.user;
       let csv = 'URL,Title,Description,Collection\n';
       linksData.forEach(link => {
         const colName = collectionsData.find(c => c.id === link.category_id)?.name || 'General';
-        const escapeCSV = (str: string) => `"${(str || '').replace(/"/g, '""')}"`;
-        csv += `${escapeCSV(link.url)},${escapeCSV(link.title)},${escapeCSV(link.description)},${escapeCSV(colName)}\n`;
+        const esc = (str: string) => `"${(str || '').replace(/"/g, '""')}"`;
+        csv += `${esc(link.url)},${esc(link.title)},${esc(link.description)},${esc(colName)}\n`;
       });
       return csv;
     }
 
-    // ─── Share / Collaboration Logic ───
+    // Share / Collaboration / Public URL
+    function updatePublicUrlUI(col: any) {
+      if (!currentSession || !hasPublicColColumns) {
+        publicShareSection.classList.add('hidden');
+        return;
+      }
+      publicShareSection.classList.remove('hidden');
+      publicToggle.checked = !!col.is_public;
+      if (col.is_public) {
+        const colSlug = col.slug || col.id;
+        publicUrlInput.value = `${window.location.origin}/c/${encodeURIComponent(colSlug)}`;
+        publicUrlRow.classList.remove('hidden');
+      } else {
+        publicUrlRow.classList.add('hidden');
+      }
+    }
+
+    publicToggle.addEventListener('change', async () => {
+      const activeCol = collections.find(c => c.id === activeCollectionId);
+      if (!activeCol || !currentSession) return;
+      const nextPublic = publicToggle.checked;
+      const nextSlug = activeCol.slug || slugify(activeCol.name || 'collection', String(activeCol.id).slice(0, 6));
+
+      const { error } = await supabase
+        .from('categories')
+        .update({ is_public: nextPublic, slug: nextSlug })
+        .eq('id', activeCol.id);
+
+      if (error) {
+        publicToggle.checked = !nextPublic;
+        showToast(error.message, 'error');
+        return;
+      }
+      activeCol.is_public = nextPublic;
+      activeCol.slug = nextSlug;
+      updatePublicUrlUI(activeCol);
+      renderSidebar();
+      showToast(nextPublic ? 'Public link enabled!' : 'Collection set to private');
+    });
+
+    publicUrlCopyBtn.addEventListener('click', async () => {
+      const ok = await copyTextSafely(publicUrlInput.value);
+      showToast(ok ? 'Public URL copied!' : 'Copy failed — copy the URL manually', ok ? 'success' : 'error');
+    });
+
     async function openShareModal() {
       const activeCol = collections.find(c => c.id === activeCollectionId);
       if (!activeCol) {
@@ -2513,31 +2707,29 @@ const user = session?.user;
         return;
       }
 
-      // Generate URL import link
       const colLinks = links.filter(l => l.category_id === activeCollectionId);
       const dataToShare = {
         name: activeCol.name,
         icon: activeCol.icon || '📁',
         color: activeCol.color || '#6366f1',
         links: colLinks.map(l => ({
-          url: l.url,
+          url: sanitizeClientUrl(l.url, ''),
           title: l.title || '',
           description: l.description || '',
           favicon_url: l.favicon_url || ''
-        }))
+        })).filter(l => l.url)
       };
-      
-      // Encode as Base64 safely
-      const serialized = btoa(unescape(encodeURIComponent(JSON.stringify(dataToShare))));
+
+      const bytes = new TextEncoder().encode(JSON.stringify(dataToShare));
+      let bin = '';
+      bytes.forEach(b => (bin += String.fromCharCode(b)));
+      const serialized = btoa(bin);
       shareLinkInput.value = `${window.location.origin}${window.location.pathname}#import=${serialized}`;
-
-      // Reset Copy Button status
       shareLinkCopyBtn.textContent = 'Copy';
-      shareLinkCopyBtn.classList.remove('bg-[#E1FF00]', 'text-black');
 
-      // Setup Real-time Collaboration GUI based on user login state and db schema
-      const session = currentSession;
-      if (!session) {
+      updatePublicUrlUI(activeCol);
+
+      if (!currentSession) {
         collabGuestPrompt.classList.remove('hidden');
         collabMigrationPrompt.classList.add('hidden');
         collabAuthSection.classList.add('hidden');
@@ -2549,42 +2741,35 @@ const user = session?.user;
         collabGuestPrompt.classList.add('hidden');
         collabMigrationPrompt.classList.add('hidden');
         collabAuthSection.classList.remove('hidden');
-        
-        // Render current collaborator list
         renderCollaborators(activeCol);
       }
-
       openModal(shareModal);
     }
-
-    function closeShareModal() {
-      closeModal(shareModal);
-    }
-
+    function closeShareModal() { closeModal(shareModal); }
     shareCollectionBtn.addEventListener('click', openShareModal);
     document.getElementById('close-share-modal')?.addEventListener('click', closeShareModal);
     shareModal.addEventListener('click', (e) => { if (e.target === shareModal) closeShareModal(); });
 
-    // Copy share link button
-    shareLinkCopyBtn.addEventListener('click', () => {
-      shareLinkInput.select();
-      shareLinkInput.setSelectionRange(0, 99999);
-      navigator.clipboard.writeText(shareLinkInput.value);
-      
-      shareLinkCopyBtn.textContent = 'Copied!';
-      shareLinkCopyBtn.classList.add('bg-[#E1FF00]', 'text-black');
-      showToast('Share link copied to clipboard');
+    shareLinkCopyBtn.addEventListener('click', async () => {
+      const ok = await copyTextSafely(shareLinkInput.value);
+      if (ok) {
+        shareLinkCopyBtn.textContent = 'Copied!';
+        showToast('Share link copied');
+      } else {
+        showToast('Copy failed — copy the link manually', 'error');
+      }
     });
 
-    // Real-time Collaboration email invite logic
     collabInviteBtn.addEventListener('click', async () => {
       const email = collabInviteEmail.value.trim().toLowerCase();
-      if (!email) return;
-
+      if (!email || !email.includes('@')) {
+        showToast('Enter a valid email address', 'warning');
+        return;
+      }
       const activeCol = collections.find(c => c.id === activeCollectionId);
       if (!activeCol) return;
 
-      const currentEmails = activeCol.shared_emails || [];
+      const currentEmails = (activeCol.shared_emails || []).map((e: string) => e.toLowerCase());
       if (currentEmails.includes(email)) {
         showToast('Email already invited', 'warning');
         return;
@@ -2593,16 +2778,11 @@ const user = session?.user;
       collabInviteBtn.textContent = '...';
       try {
         const updatedEmails = [...currentEmails, email];
-        const { error } = await supabase
-          .from('categories')
-          .update({ shared_emails: updatedEmails })
-          .eq('id', activeCol.id);
-        
+        const { error } = await supabase.from('categories').update({ shared_emails: updatedEmails }).eq('id', activeCol.id);
         if (error) throw error;
-        
         activeCol.shared_emails = updatedEmails;
         collabInviteEmail.value = '';
-        showToast(`Invited ${email} successfully`);
+        showToast(`Invited ${email}`);
         renderCollaborators(activeCol);
       } catch (err: any) {
         showToast(err.message || 'Invitation failed', 'error');
@@ -2614,14 +2794,13 @@ const user = session?.user;
     function renderCollaborators(col: any) {
       const emails = col.shared_emails || [];
       if (emails.length === 0) {
-        collabSharedList.innerHTML = '<p class="text-xs text-gray-400 dark:text-zinc-650 italic">No one invited yet.</p>';
+        collabSharedList.innerHTML = '<p class="text-xs text-[#525252] dark:text-[#A3A3A3] italic">No one invited yet.</p>';
         return;
       }
-
       collabSharedList.innerHTML = emails.map((email: string) => `
-        <div class="collab-item flex items-center justify-between p-2 rounded-lg bg-gray-50 dark:bg-zinc-800 border border-gray-150 dark:border-zinc-750/30">
-          <span class="text-xs font-medium text-gray-700 dark:text-zinc-300 truncate max-w-[280px]">${escapeHtml(email)}</span>
-          <button data-remove-email="${escapeHtml(email)}" class="collab-remove opacity-0 focus:opacity-100 hover:opacity-100 text-red-500 hover:text-red-700 p-1 rounded transition-opacity" title="Remove Collaborator">
+        <div class="collab-item flex items-center justify-between p-2.5 rounded-lg bg-[#F5F5F5] dark:bg-[#141414] border border-black/15 dark:border-white/15">
+          <span class="font-mono text-xs text-[#000000] dark:text-[#F5F5F5] truncate max-w-[260px]">${escapeHtml(email)}</span>
+          <button data-remove-email="${escapeHtml(email)}" class="collab-remove opacity-100 sm:opacity-0 sm:group-hover:opacity-100 text-red-600 p-1 rounded cursor-pointer" title="Remove">
             <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
@@ -2630,53 +2809,36 @@ const user = session?.user;
       collabSharedList.querySelectorAll('[data-remove-email]').forEach(btn => {
         btn.addEventListener('click', async () => {
           const email = btn.getAttribute('data-remove-email')!;
-          if (!confirm(`Revoke workspace access for ${email}?`)) return;
-
-          try {
-            const updatedEmails = (col.shared_emails || []).filter((e: string) => e !== email);
-            const { error } = await supabase
-              .from('categories')
-              .update({ shared_emails: updatedEmails })
-              .eq('id', col.id);
-            
-            if (error) throw error;
-            
+          if (!confirm(`Revoke access for ${email}?`)) return;
+          const updatedEmails = (col.shared_emails || []).filter((e: string) => e !== email);
+          const { error } = await supabase.from('categories').update({ shared_emails: updatedEmails }).eq('id', col.id);
+          if (error) showToast(error.message, 'error');
+          else {
             col.shared_emails = updatedEmails;
-            showToast(`Revoked access for ${email}`);
+            showToast(`Revoked ${email}`);
             renderCollaborators(col);
-          } catch (err: any) {
-            showToast(err.message || 'Failed to revoke access', 'error');
           }
         });
       });
     }
 
-    // ─── Import Shared Preview Modal Logic ───
+    // Import Shared Snapshot Preview
     function openImportSharedModal(data: any) {
-      sharedImportData = data;
-      
-      const emoji = data.icon || '📋';
-      const name = data.name || 'Shared Collection';
-      const color = data.color || '#6366f1';
-      const linksCount = data.links?.length || 0;
+      const safeLinks = (data.links || []).filter((l: any) => isSafeHttpUrl(l.url));
+      sharedImportData = { ...data, links: safeLinks };
+      (document.getElementById('import-shared-color-strip')!).style.backgroundColor = data.color || '#E1FF00';
+      importSharedEmoji.textContent = data.icon || '📋';
+      importSharedName.textContent = data.name || 'Shared Collection';
+      importSharedCount.textContent = safeLinks.length.toString();
 
-      const colorStrip = document.getElementById('import-shared-color-strip')!;
-      colorStrip.style.backgroundColor = color;
-      
-      importSharedEmoji.textContent = emoji;
-      importSharedName.textContent = name;
-      importSharedCount.textContent = linksCount.toString();
-
-      if (data.links && data.links.length > 0) {
-        importSharedLinksPreview.innerHTML = data.links.map((link: any) => `
-          <div class="flex items-center gap-2 p-1.5 rounded bg-gray-50 dark:bg-zinc-800/40 truncate max-w-full">
-            <span class="text-xs shrink-0">🔗</span>
-            <span class="truncate font-semibold text-gray-800 dark:text-zinc-350 flex-1">${escapeHtml(link.title || getHostname(link.url))}</span>
-          </div>
-        `).join('');
-      } else {
-        importSharedLinksPreview.innerHTML = '<p class="text-xs text-gray-400 italic">No links in this collection.</p>';
-      }
+      importSharedLinksPreview.innerHTML = safeLinks.length > 0
+        ? safeLinks.map((link: any) => `
+            <div class="flex items-center gap-2 p-2 rounded-lg bg-[#F5F5F5] dark:bg-[#141414] border border-black/10 dark:border-white/10 truncate">
+              <span class="text-xs shrink-0">🔗</span>
+              <span class="truncate font-medium text-[#000000] dark:text-[#F5F5F5] flex-1">${escapeHtml(link.title || getHostname(link.url))}</span>
+            </div>
+          `).join('')
+        : '<p class="text-xs text-[#525252] italic">No valid links in this collection.</p>';
 
       openModal(importSharedModal);
     }
@@ -2685,23 +2847,17 @@ const user = session?.user;
       closeModal(importSharedModal);
       sharedImportData = null;
     }
-
     document.getElementById('close-import-shared-modal')?.addEventListener('click', closeImportSharedModal);
     importSharedModal.addEventListener('click', (e) => { if (e.target === importSharedModal) closeImportSharedModal(); });
 
     importSharedConfirmBtn.addEventListener('click', async () => {
       if (!sharedImportData) return;
-      
       importSharedConfirmBtn.textContent = 'Importing...';
       const data = sharedImportData;
-
       try {
-        const session = currentSession;
         let colId: string | null = null;
-
-        // Guest Mode import
-        if (!session) {
-          colId = 'c_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5);
+        if (!currentSession) {
+          colId = 'c_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
           collections.push({
             id: colId,
             name: data.name,
@@ -2710,10 +2866,9 @@ const user = session?.user;
             is_pinned: false,
             position: collections.length
           });
-
-          data.links?.forEach((link: any, idx: number) => {
+          data.links.forEach((link: any, idx: number) => {
             links.push({
-              id: 'l_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).substr(2, 5),
+              id: 'l_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6),
               url: link.url,
               title: link.title || link.url,
               description: link.description || '',
@@ -2723,130 +2878,225 @@ const user = session?.user;
               position: links.length
             });
           });
-
           localStorage.setItem(LS_COLLECTIONS, JSON.stringify(collections));
           localStorage.setItem(LS_LINKS, JSON.stringify(links));
-        }
-        // Logged-in import
-        else {
-          const insertColPayload: any = {
-            name: data.name,
-            user_id: session.user.id
-          };
-          if (hasIconColumn) insertColPayload.icon = data.icon || '📁';
-          if (hasColorColumn) insertColPayload.color = data.color || '#6366f1';
-          if (hasPinnedColumn) insertColPayload.is_pinned = false;
-          if (hasPositionColumn) insertColPayload.position = collections.length;
-
-          const { data: newCol, error: colErr } = await supabase
-            .from('categories')
-            .insert([insertColPayload])
-            .select('id')
-            .single();
-
+        } else {
+          const colPayload: any = { name: data.name, user_id: currentSession.user.id };
+          if (hasIconColumn) colPayload.icon = data.icon || '📁';
+          if (hasColorColumn) colPayload.color = data.color || '#6366f1';
+          if (hasPinnedColumn) colPayload.is_pinned = false;
+          if (hasPositionColumn) colPayload.position = collections.length;
+          const { data: newCol, error: colErr } = await supabase.from('categories').insert([colPayload]).select('id').single();
           if (colErr) throw colErr;
           if (newCol) {
             colId = newCol.id;
-            const linksToInsert = (data.links || []).map((link: any, idx: number) => {
-              const linkPayload: any = {
-                user_id: session.user.id,
-                url: link.url,
-                title: link.title || link.url,
-                description: link.description || '',
-                favicon_url: link.favicon_url || '',
-                category_id: colId,
-                type: 'website'
-              };
-              if (hasLinkPositionColumn) linkPayload.position = links.length + idx;
-              return linkPayload;
-            });
-
-            if (linksToInsert.length > 0) {
-              const { error: linkErr } = await supabase.from('links').insert(linksToInsert);
+            const linksPayload = data.links.map((link: any, idx: number) => ({
+              user_id: currentSession.user.id,
+              url: link.url,
+              title: link.title || link.url,
+              description: link.description || '',
+              favicon_url: link.favicon_url || '',
+              category_id: colId,
+              type: 'website',
+              ...(hasLinkPositionColumn ? { position: links.length + idx } : {})
+            }));
+            if (linksPayload.length) {
+              const { error: linkErr } = await supabase.from('links').insert(linksPayload);
               if (linkErr) throw linkErr;
             }
           }
         }
-
-        showToast(`Imported collection "${data.name}" successfully`);
+        showToast(`Imported "${data.name}"`);
         closeImportSharedModal();
         await loadData();
-        
-        // Auto-select the newly imported collection
         if (colId) setActiveCollection(colId);
       } catch (err: any) {
-        console.error(err);
-        showToast('Failed to import shared collection: ' + (err.message || ''), 'error');
+        showToast('Failed to import: ' + (err.message || ''), 'error');
       } finally {
         importSharedConfirmBtn.textContent = 'Add to My Workspace';
       }
     });
 
-    // Detect hash import on page load
     function checkHashImport() {
       const hash = window.location.hash;
       if (hash && hash.startsWith('#import=')) {
         try {
           const base64 = hash.replace('#import=', '');
-          const data = JSON.parse(decodeURIComponent(escape(atob(base64))));
-          if (data && data.name && data.links) {
+          const bin = atob(base64);
+          const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+          const data = JSON.parse(new TextDecoder().decode(bytes));
+          if (data && data.name && Array.isArray(data.links)) {
             openImportSharedModal(data);
           }
-        } catch (e) {
-          console.error('Failed to parse share URL:', e);
+        } catch {
           showToast('Invalid share link format', 'error');
         }
-        // Clear hash to prevent duplicate prompts on reload
-        history.replaceState(null, "", window.location.pathname + window.location.search);
+        history.replaceState(null, '', window.location.pathname + window.location.search);
       }
     }
 
-    // ─── Button Bindings ───
+    // Command Palette (Ctrl+K)
+    function openCommandPalette() {
+      cmdPaletteInput.value = '';
+      renderCommandPalette('');
+      openModal(cmdPaletteModal);
+      setTimeout(() => cmdPaletteInput.focus(), 20);
+    }
+    function closeCommandPalette() { closeModal(cmdPaletteModal); }
+
+    function renderCommandPalette(rawQuery: string) {
+      const q = rawQuery.trim().toLowerCase();
+      const actionItems = [
+        { label: '+ Add New Link', sub: 'Open link creator modal', badge: 'ACTION', action: () => { closeCommandPalette(); openLinkModal(); } },
+        { label: '+ New Collection', sub: 'Create a folder in sidebar', badge: 'ACTION', action: () => { closeCommandPalette(); openCollectionModal(); } },
+        { label: 'Scan Broken Links', sub: 'Check visible URLs for 404/timeouts', badge: 'HEALTH', action: () => { closeCommandPalette(); scanVisibleLinkHealth(); } },
+        { label: 'Explore Hidden Gems Directory', sub: 'Browse community curated tools', badge: 'NAV', action: () => { window.location.href = '/directory'; } },
+        { label: 'Quick Save & Bookmarklet', sub: 'Install 1-click browser saver', badge: 'NAV', action: () => { window.location.href = '/save'; } },
+        { label: 'Toggle Light / Dark Theme', sub: 'Switch interface theme', badge: 'THEME', action: () => { document.getElementById('theme-toggle')?.click(); closeCommandPalette(); } },
+      ];
+
+      if (q.startsWith('>')) {
+        const aq = q.slice(1).trim();
+        cmdItems = actionItems.filter(a => a.label.toLowerCase().includes(aq) || a.sub.toLowerCase().includes(aq));
+      } else {
+        const matchedCols = collections
+          .filter(c => !q || c.name.toLowerCase().includes(q))
+          .slice(0, 4)
+          .map(c => ({
+            label: `${c.icon || '📁'} ${c.name}`,
+            sub: `${getLinkCountForCollection(c.id)} links`,
+            badge: 'COLLECTION',
+            action: () => { closeCommandPalette(); setActiveCollection(c.id); }
+          }));
+
+        const matchedLinks = links
+          .filter(l =>
+            !q ||
+            (l.title || '').toLowerCase().includes(q) ||
+            (l.url || '').toLowerCase().includes(q) ||
+            (l.notes || '').toLowerCase().includes(q) ||
+            (Array.isArray(l.tags) && l.tags.some((t: string) => t.toLowerCase().includes(q)))
+          )
+          .slice(0, 8)
+          .map(l => ({
+            label: l.title || getHostname(l.url),
+            sub: getHostname(l.url),
+            badge: l.is_starred ? '★ LINK' : 'LINK',
+            action: () => {
+              closeCommandPalette();
+              const safe = sanitizeClientUrl(l.url, '');
+              if (safe) {
+                window.open(safe, '_blank', 'noopener,noreferrer');
+                recordLinkOpen(l);
+              }
+            }
+          }));
+
+        const matchedActions = q
+          ? actionItems.filter(a => a.label.toLowerCase().includes(q))
+          : actionItems.slice(0, 3);
+
+        cmdItems = [...matchedLinks, ...matchedCols, ...matchedActions];
+      }
+
+      cmdSelectedIdx = 0;
+      paintCmdPaletteRows();
+    }
+
+    function paintCmdPaletteRows() {
+      if (cmdItems.length === 0) {
+        cmdPaletteResults.innerHTML = '<div class="p-6 text-center font-mono text-xs text-[#525252] dark:text-[#A3A3A3]">No matching links or commands.</div>';
+        return;
+      }
+      cmdPaletteResults.innerHTML = cmdItems.map((item, idx) => `
+        <button type="button" data-cmd-idx="${idx}" class="w-full px-5 py-3 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+          idx === cmdSelectedIdx ? 'bg-[#E1FF00] text-black' : 'hover:bg-black/5 dark:hover:bg-white/5 text-[#000000] dark:text-[#FFFFFF]'
+        }">
+          <div class="min-w-0">
+            <div class="font-display text-base truncate">${escapeHtml(item.label)}</div>
+            <div class="font-mono text-[10px] truncate ${idx === cmdSelectedIdx ? 'text-black/75' : 'text-[#525252] dark:text-[#A3A3A3]'}">${escapeHtml(item.sub)}</div>
+          </div>
+          <span class="font-mono text-[9px] uppercase px-2 py-0.5 rounded-full border ${
+            idx === cmdSelectedIdx ? 'border-black bg-black text-[#E1FF00]' : 'border-black/20 dark:border-white/20 text-[#525252] dark:text-[#A3A3A3]'
+          } shrink-0">${escapeHtml(item.badge)}</span>
+        </button>
+      `).join('');
+
+      cmdPaletteResults.querySelectorAll('[data-cmd-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = parseInt((btn as HTMLElement).dataset.cmdIdx || '0', 10);
+          cmdItems[i]?.action();
+        });
+      });
+    }
+
+    document.getElementById('open-cmd-palette-btn')?.addEventListener('click', openCommandPalette);
+    cmdPaletteModal.addEventListener('click', (e) => { if (e.target === cmdPaletteModal) closeCommandPalette(); });
+    cmdPaletteInput.addEventListener('input', () => renderCommandPalette(cmdPaletteInput.value));
+    cmdPaletteInput.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (cmdItems.length) { cmdSelectedIdx = (cmdSelectedIdx + 1) % cmdItems.length; paintCmdPaletteRows(); }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (cmdItems.length) { cmdSelectedIdx = (cmdSelectedIdx - 1 + cmdItems.length) % cmdItems.length; paintCmdPaletteRows(); }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        cmdItems[cmdSelectedIdx]?.action();
+      }
+    });
+
+    // Paste-anywhere quick capture
+    document.addEventListener('paste', (e) => {
+      const activeTag = document.activeElement?.tagName.toLowerCase();
+      if (activeTag === 'input' || activeTag === 'textarea' || activeTag === 'select') return;
+      const pasted = e.clipboardData?.getData('text')?.trim() || '';
+      if (isSafeHttpUrl(pasted)) {
+        e.preventDefault();
+        openLinkModal(undefined, pasted);
+      }
+    });
+
+    // Button Bindings
     document.getElementById('add-link-btn')?.addEventListener('click', () => openLinkModal());
     document.getElementById('empty-add-link-btn')?.addEventListener('click', () => openLinkModal());
     document.getElementById('welcome-add-link')?.addEventListener('click', () => openLinkModal());
     document.getElementById('new-collection-btn')?.addEventListener('click', () => openCollectionModal());
     document.getElementById('welcome-new-collection')?.addEventListener('click', () => openCollectionModal());
 
-    // Bind view toggles
     document.querySelectorAll('[data-view-type]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const view = btn.getAttribute('data-view-type')!;
-        currentView = view;
-        localStorage.setItem('yt_workspace_view', view);
+        currentView = btn.getAttribute('data-view-type')!;
+        localStorage.setItem('yt_workspace_view', currentView);
         applyViewLayout();
         renderMainContent();
       });
     });
 
-    // ─── Keyboard Shortcuts ───
+    // Keyboard Shortcuts
     document.addEventListener('keydown', (e) => {
-      // Close modals on Escape
       if (e.key === 'Escape') {
+        if (!cmdPaletteModal.classList.contains('hidden')) { closeCommandPalette(); return; }
         if (!linkModal.classList.contains('hidden')) { closeLinkModal(); return; }
         if (!collectionModal.classList.contains('hidden')) { closeCollectionModal(); return; }
         if (!importModal.classList.contains('hidden')) { closeImportModal(); return; }
         if (!exportModal.classList.contains('hidden')) { closeExportModal(); return; }
         if (!shareModal.classList.contains('hidden')) { closeShareModal(); return; }
         if (!importSharedModal.classList.contains('hidden')) { closeImportSharedModal(); return; }
+        if (!popupBlockerModal.classList.contains('hidden')) { closeModal(popupBlockerModal); return; }
         hideCtxMenu();
       }
 
-      // Ctrl/Cmd + K = Focus search
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        globalSearchInput.focus();
-        globalSearchInput.select();
+        openCommandPalette();
       }
-
-      // Ctrl/Cmd + N = New collection
-      if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n') {
         e.preventDefault();
         openCollectionModal();
       }
     });
 
-    // ─── Initialize ───
     checkHashImport();
     loadData();
   </script>

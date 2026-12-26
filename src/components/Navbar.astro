@@ -3,19 +3,20 @@ const currentPath = Astro.url.pathname;
 const isActive = (path: string) => currentPath === path || (path !== '/' && currentPath.startsWith(path));
 ---
 <header class="sticky top-0 z-50 w-full border-b border-black/15 dark:border-white/15 bg-white/95 dark:bg-[#080808]/95 backdrop-blur-md">
-  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10">
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-10 gap-2">
     <!-- Left Navigation Links (Desktop) + Brand -->
-    <div class="flex items-center gap-6 lg:gap-8">
-      <a href="/" class="flex items-center gap-2.5 group">
+    <div class="flex items-center gap-4 lg:gap-8 min-w-0">
+      <a href="/" class="flex items-center gap-2 sm:gap-2.5 group flex-shrink-0">
         <span class="flex h-7 w-7 items-center justify-center rounded-full border border-black dark:border-white bg-[#E1FF00] text-black">
           <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
           </svg>
         </span>
-        <span class="font-ndot text-lg sm:text-xl tracking-[0.08em] text-[#000000] dark:text-[#FFFFFF] uppercase">YOURTOOL.IN</span>
+        <span class="font-ndot text-base sm:text-xl tracking-[0.08em] text-[#000000] dark:text-[#FFFFFF] uppercase">YOURTOOL.IN</span>
       </a>
 
-      <div class="hidden md:flex md:items-center md:gap-1 lg:gap-2">
+      <!-- Desktop nav (lg+ so tablets get the clean drawer instead of cramped wrap) -->
+      <div class="hidden lg:flex lg:items-center lg:gap-1.5">
         <a
           href="/directory"
           class={`px-3 py-1.5 rounded-full font-ndot text-sm tracking-[0.08em] uppercase transition-colors ${isActive('/directory') ? 'bg-[#E1FF00] text-[#000000] border border-black' : 'text-[#525252] dark:text-[#A3A3A3] hover:text-[#000000] dark:hover:text-[#FFFFFF]'}`}
@@ -44,12 +45,12 @@ const isActive = (path: string) => currentPath === path || (path !== '/' && curr
     </div>
 
     <!-- Flanking Utility Controls & Primary Action -->
-    <div class="flex items-center gap-2 sm:gap-2.5">
+    <div class="flex items-center gap-2 sm:gap-2.5 flex-shrink-0">
       <a
         href="/directory"
         aria-label="Search Hidden Gems"
         title="Search Directory"
-        class="hidden sm:flex h-9 w-9 items-center justify-center rounded-full border border-black/20 dark:border-white/25 text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-[#000000] hover:border-black transition-colors"
+        class="flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-black/20 dark:border-white/25 text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-[#000000] hover:border-black transition-colors"
       >
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -60,7 +61,7 @@ const isActive = (path: string) => currentPath === path || (path !== '/' && curr
       <button
         id="theme-toggle"
         aria-label="Toggle color theme"
-        class="flex h-9 w-9 items-center justify-center rounded-full border border-black/20 dark:border-white/25 text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-[#000000] hover:border-black transition-colors cursor-pointer"
+        class="flex h-10 w-10 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-black/20 dark:border-white/25 text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-[#000000] hover:border-black transition-colors cursor-pointer"
       >
         <svg id="sun-icon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
@@ -70,15 +71,17 @@ const isActive = (path: string) => currentPath === path || (path !== '/' && curr
         </svg>
       </button>
 
-      <a href="/submit" class="nothing-btn-primary hidden sm:inline-flex px-5 py-2.5">
+      <a href="/submit" class="nothing-btn-primary hidden sm:inline-flex px-5 py-2.5 whitespace-nowrap">
         Submit Tool
       </a>
 
-      <!-- Mobile Menu Button -->
+      <!-- Mobile & Tablet Menu Button -->
       <button
         id="mobile-menu-btn"
-        aria-label="Toggle mobile menu"
-        class="flex md:hidden h-9 w-9 items-center justify-center rounded-full border border-black/25 dark:border-white/25 text-[#000000] dark:text-[#F5F5F5] cursor-pointer"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-black/25 dark:border-white/25 text-[#000000] dark:text-[#F5F5F5] cursor-pointer"
       >
         <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -86,32 +89,36 @@ const isActive = (path: string) => currentPath === path || (path !== '/' && curr
         </svg>
       </button>
 
-      <div id="auth-buttons" class="hidden md:flex items-center gap-2">
+      <div id="auth-buttons" class="hidden lg:flex items-center gap-2">
         <div id="logged-out-view" class="flex items-center gap-2">
           <a href="/login" class="nothing-btn-secondary px-4 py-2">Login</a>
         </div>
         <div id="logged-in-view" class="hidden items-center gap-2.5">
-          <span id="user-email" class="hidden lg:inline font-mono text-[11px] uppercase tracking-[0.04em] text-[#525252] dark:text-[#A3A3A3] truncate max-w-[140px]"></span>
+          <a id="user-profile-link" href="/profile" title="Profile & My Submissions" class="inline-flex items-center gap-1.5 rounded-full border border-black/20 dark:border-white/25 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[#525252] dark:text-[#A3A3A3] hover:bg-[#E1FF00] hover:text-black hover:border-black transition-colors truncate max-w-[160px]">
+            <span id="user-email" class="truncate"></span>
+          </a>
           <button id="logout-btn" class="nothing-btn-secondary px-4 py-2 cursor-pointer">Logout</button>
         </div>
       </div>
     </div>
   </nav>
 
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-black/15 dark:border-white/15 bg-white dark:bg-[#080808] px-4 py-5 space-y-4">
-    <div class="flex flex-col gap-1.5">
-      <a href="/directory" class="px-4 py-2.5 rounded-full font-ndot text-base tracking-[0.08em] uppercase text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black transition-colors">Hidden Gems</a>
-      <a href="/my-tools" class="px-4 py-2.5 rounded-full font-ndot text-base tracking-[0.08em] uppercase text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black transition-colors">Workspace</a>
-      <a href="/about-us" class="px-4 py-2.5 rounded-full font-ndot text-base tracking-[0.08em] uppercase text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black transition-colors">About</a>
-      <a href="/how-to-use" class="px-4 py-2.5 rounded-full font-ndot text-base tracking-[0.08em] uppercase text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black transition-colors">How To Use</a>
+  <!-- Mobile & Tablet Menu -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-black/15 dark:border-white/15 bg-white dark:bg-[#080808] px-4 sm:px-6 py-5 space-y-4 max-h-[calc(100dvh-64px)] overflow-y-auto">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <a href="/directory" class={`px-4 py-3 rounded-full font-ndot text-base tracking-[0.08em] uppercase transition-colors ${isActive('/directory') ? 'bg-[#E1FF00] text-black border border-black' : 'text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black'}`}>Hidden Gems</a>
+      <a href="/my-tools" class={`px-4 py-3 rounded-full font-ndot text-base tracking-[0.08em] uppercase transition-colors ${isActive('/my-tools') ? 'bg-[#E1FF00] text-black border border-black' : 'text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black'}`}>Workspace</a>
+      <a href="/save" class={`px-4 py-3 rounded-full font-ndot text-base tracking-[0.08em] uppercase transition-colors ${isActive('/save') ? 'bg-[#E1FF00] text-black border border-black' : 'text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black'}`}>Quick Save</a>
+      <a href="/how-to-use" class={`px-4 py-3 rounded-full font-ndot text-base tracking-[0.08em] uppercase transition-colors ${isActive('/how-to-use') ? 'bg-[#E1FF00] text-black border border-black' : 'text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black'}`}>How To Use</a>
+      <a href="/about-us" class={`px-4 py-3 rounded-full font-ndot text-base tracking-[0.08em] uppercase transition-colors ${isActive('/about-us') ? 'bg-[#E1FF00] text-black border border-black' : 'text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black'}`}>About</a>
+      <a href="/contact-us" class={`px-4 py-3 rounded-full font-ndot text-base tracking-[0.08em] uppercase transition-colors ${isActive('/contact-us') ? 'bg-[#E1FF00] text-black border border-black' : 'text-[#000000] dark:text-[#F5F5F5] hover:bg-[#E1FF00] hover:text-black'}`}>Contact</a>
     </div>
     <hr class="nothing-dotted-rule" />
-    <div class="flex flex-col gap-2.5">
-      <a href="/submit" class="nothing-btn-primary py-3 px-6">
+    <div class="flex flex-col sm:flex-row gap-2.5">
+      <a href="/submit" class="nothing-btn-primary py-3 px-6 sm:flex-1">
         Submit Tool
       </a>
-      <div id="mobile-auth-buttons" class="flex flex-col gap-2.5">
+      <div id="mobile-auth-buttons" class="flex flex-col sm:flex-row gap-2.5 sm:flex-1">
         <!-- Auth state handled by script -->
       </div>
     </div>
@@ -149,16 +156,22 @@ const isActive = (path: string) => currentPath === path || (path !== '/' && curr
     const menuIcon = document.getElementById('menu-icon');
     const closeIcon = document.getElementById('close-icon');
 
+    function setMobileMenu(open) {
+      if (!mobileMenu || !mobileMenuBtn) return;
+      mobileMenu.classList.toggle('hidden', !open);
+      menuIcon?.classList.toggle('hidden', open);
+      closeIcon?.classList.toggle('hidden', !open);
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    }
+
     mobileMenuBtn?.addEventListener('click', () => {
       const isHidden = mobileMenu?.classList.contains('hidden');
-      if (isHidden) {
-        mobileMenu?.classList.remove('hidden');
-        menuIcon?.classList.add('hidden');
-        closeIcon?.classList.remove('hidden');
-      } else {
-        mobileMenu?.classList.add('hidden');
-        menuIcon?.classList.remove('hidden');
-        closeIcon?.classList.add('hidden');
+      setMobileMenu(!!isHidden);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu && !mobileMenu.classList.contains('hidden')) {
+        setMobileMenu(false);
       }
     });
   })();
@@ -184,9 +197,9 @@ const isActive = (path: string) => currentPath === path || (path !== '/' && curr
 
       if (mobileAuthButtons) {
         mobileAuthButtons.innerHTML = `
-          <div class="flex flex-col gap-2">
-            <p class="font-mono text-[11px] uppercase tracking-[0.04em] text-[#525252] dark:text-[#A3A3A3] px-1">${session.user.email}</p>
-            <button id="mobile-logout-btn" class="nothing-btn-secondary w-full py-3 px-6 cursor-pointer">Logout</button>
+          <div class="flex flex-col sm:flex-row gap-2 w-full">
+            <a href="/profile" class="nothing-btn-secondary w-full py-3 px-4 text-center truncate">${session.user.email} (Profile)</a>
+            <button id="mobile-logout-btn" class="nothing-btn-secondary w-full sm:w-auto py-3 px-6 cursor-pointer">Logout</button>
           </div>
         `;
         document.getElementById('mobile-logout-btn')?.addEventListener('click', async () => {

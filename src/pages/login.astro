@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Authentication | yourtool.in" description="Sign in or sign up to yourtool.in to access your personal link toolkit, customize your workspace, and sync your collections.">
-  <div class="nothing-grid-bg min-h-[calc(100vh-140px)] flex items-center justify-center px-4 py-14 sm:py-20 sm:px-6 lg:px-8">
+  <div class="nothing-grid-bg min-h-[calc(100dvh-140px)] flex items-center justify-center px-4 py-10 sm:py-20 sm:px-6 lg:px-8">
     <div class="w-full max-w-md nothing-window overflow-hidden">
       <!-- Window Chrome Bar -->
       <div class="flex items-center justify-between border-b border-black dark:border-white/25 bg-[#F5F5F5] dark:bg-[#141414] px-5 py-2.5">
@@ -15,7 +15,7 @@ import Layout from '../layouts/Layout.astro';
       </div>
 
       <!-- Tabs -->
-      <div class="flex border-b border-black/15 dark:border-white/15 bg-[#FFFFFF] dark:bg-[#080808]">
+      <div id="auth-tabs" class="flex border-b border-black/15 dark:border-white/15 bg-[#FFFFFF] dark:bg-[#080808]">
         <button id="tab-login" class="flex-1 py-3.5 font-mono text-xs uppercase tracking-[0.05em] border-b-2 border-[#002B5C] dark:border-[#E1FF00] text-[#000000] dark:text-[#FFFFFF] font-semibold transition-colors cursor-pointer">
           Sign In
         </button>
@@ -25,9 +25,32 @@ import Layout from '../layouts/Layout.astro';
       </div>
 
       <div class="p-7 sm:p-9 bg-[#FFFFFF] dark:bg-[#0A0A0A]">
-        <div class="mb-7">
+        <div class="mb-6">
           <h1 id="auth-title" class="font-display text-3xl text-[#000000] dark:text-[#FFFFFF]">Welcome back</h1>
           <p id="auth-subtitle" class="mt-2 text-sm text-[#525252] dark:text-[#A3A3A3]">Sign in to your personal workspace.</p>
+        </div>
+
+        <!-- OAuth Providers -->
+        <div id="oauth-section" class="space-y-2.5 mb-6">
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="oauth-google" class="nothing-btn-secondary py-2.5 px-3 gap-2 cursor-pointer">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"/>
+              </svg>
+              <span>Google</span>
+            </button>
+            <button type="button" id="oauth-github" class="nothing-btn-secondary py-2.5 px-3 gap-2 cursor-pointer">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/>
+              </svg>
+              <span>GitHub</span>
+            </button>
+          </div>
+          <div class="relative flex items-center py-2">
+            <div class="flex-grow border-t border-black/15 dark:border-white/15"></div>
+            <span class="mx-3 font-mono text-[10px] uppercase tracking-[0.06em] text-[#525252] dark:text-[#A3A3A3]">Or with email</span>
+            <div class="flex-grow border-t border-black/15 dark:border-white/15"></div>
+          </div>
         </div>
 
         <form id="auth-form" class="space-y-4">
@@ -41,7 +64,7 @@ import Layout from '../layouts/Layout.astro';
               class="nothing-input mt-1.5 block w-full text-sm px-5 py-3" 
             />
           </div>
-          <div>
+          <div id="email-field">
             <label for="email" class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#000000] dark:text-[#F5F5F5]">Email address</label>
             <input 
               type="email" 
@@ -52,8 +75,13 @@ import Layout from '../layouts/Layout.astro';
               class="nothing-input mt-1.5 block w-full text-sm px-5 py-3" 
             />
           </div>
-          <div>
-            <label for="password" class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#000000] dark:text-[#F5F5F5]">Password</label>
+          <div id="password-field">
+            <div class="flex items-center justify-between">
+              <label for="password" id="password-label" class="block font-mono text-[11px] uppercase tracking-[0.05em] text-[#000000] dark:text-[#F5F5F5]">Password</label>
+              <button type="button" id="forgot-password-btn" class="font-mono text-[10px] uppercase tracking-[0.04em] text-[#002B5C] dark:text-[#E1FF00] hover:underline cursor-pointer">
+                Forgot password?
+              </button>
+            </div>
             <div class="relative mt-1.5">
               <input 
                 type="password" 
@@ -61,6 +89,7 @@ import Layout from '../layouts/Layout.astro';
                 id="password" 
                 placeholder="••••••••"
                 autocomplete="current-password"
+                minlength="6"
                 required
                 class="nothing-input block w-full text-sm px-5 py-3 pr-12" 
               />
@@ -93,6 +122,14 @@ import Layout from '../layouts/Layout.astro';
           >
             Sign In
           </button>
+
+          <button
+            type="button"
+            id="back-to-login-btn"
+            class="hidden nothing-btn-secondary w-full py-3 px-5 cursor-pointer"
+          >
+            &larr; Back to Sign In
+          </button>
         </form>
 
         <div id="magic-link-section" class="mt-6 text-center">
@@ -121,26 +158,47 @@ import Layout from '../layouts/Layout.astro';
   <script>
     import { supabase } from '../lib/supabase';
 
+    type AuthMode = 'login' | 'signup' | 'forgot' | 'recovery';
+
     const form = document.getElementById('auth-form') as HTMLFormElement;
     const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement;
     const magicLinkBtn = document.getElementById('magic-link-btn') as HTMLButtonElement;
     const magicLinkSection = document.getElementById('magic-link-section');
+    const oauthSection = document.getElementById('oauth-section');
+    const authTabs = document.getElementById('auth-tabs');
     const message = document.getElementById('auth-message');
     const errorMessage = document.getElementById('error-message');
-    
+
     const tabLogin = document.getElementById('tab-login') as HTMLButtonElement;
     const tabSignup = document.getElementById('tab-signup') as HTMLButtonElement;
-    
-    const title = document.getElementById('auth-title');
-    const subtitle = document.getElementById('auth-subtitle');
+
+    const title = document.getElementById('auth-title')!;
+    const subtitle = document.getElementById('auth-subtitle')!;
     const nameField = document.getElementById('name-field');
     const nameInput = document.getElementById('name') as HTMLInputElement;
+    const emailField = document.getElementById('email-field');
+    const emailInput = document.getElementById('email') as HTMLInputElement;
+    const passwordField = document.getElementById('password-field');
+    const passwordLabel = document.getElementById('password-label')!;
     const passwordInput = document.getElementById('password') as HTMLInputElement;
+    const forgotBtn = document.getElementById('forgot-password-btn') as HTMLButtonElement;
+    const backToLoginBtn = document.getElementById('back-to-login-btn') as HTMLButtonElement;
+
     const togglePasswordBtn = document.getElementById('toggle-password') as HTMLButtonElement;
     const eyeIcon = document.getElementById('eye-icon');
     const eyeOffIcon = document.getElementById('eye-off-icon');
 
-    let isLogin = true;
+    let mode: AuthMode = 'login';
+
+    function getSafeNextUrl(): string {
+      const params = new URLSearchParams(window.location.search);
+      const next = params.get('next') || params.get('redirect') || '/my-tools';
+      // Only allow relative internal paths (prevent open redirect)
+      if (next.startsWith('/') && !next.startsWith('//')) {
+        return next;
+      }
+      return '/my-tools';
+    }
 
     function setPasswordVisibility(visible: boolean) {
       passwordInput.type = visible ? 'text' : 'password';
@@ -153,53 +211,6 @@ import Layout from '../layouts/Layout.astro';
     togglePasswordBtn?.addEventListener('click', () => {
       setPasswordVisibility(passwordInput.type === 'password');
     });
-
-    // Check session on load
-    const init = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (session) {
-        window.location.href = '/my-tools';
-      }
-    };
-    init();
-
-    function updateUI() {
-      if (isLogin) {
-        tabLogin.classList.add('border-[#002B5C]', 'dark:border-[#E1FF00]', 'text-[#000000]', 'dark:text-[#FFFFFF]', 'font-semibold');
-        tabLogin.classList.remove('border-transparent', 'text-[#525252]', 'dark:text-[#A3A3A3]');
-        
-        tabSignup.classList.remove('border-[#002B5C]', 'dark:border-[#E1FF00]', 'text-[#000000]', 'dark:text-[#FFFFFF]', 'font-semibold');
-        tabSignup.classList.add('border-transparent', 'text-[#525252]', 'dark:text-[#A3A3A3]');
-        
-        title!.textContent = 'Welcome back';
-        subtitle!.textContent = 'Sign in to your personal workspace.';
-        submitBtn!.textContent = 'Sign In';
-        nameField?.classList.add('hidden');
-        nameInput.required = false;
-        passwordInput.autocomplete = 'current-password';
-        magicLinkSection?.classList.remove('hidden');
-      } else {
-        tabSignup.classList.add('border-[#002B5C]', 'dark:border-[#E1FF00]', 'text-[#000000]', 'dark:text-[#FFFFFF]', 'font-semibold');
-        tabSignup.classList.remove('border-transparent', 'text-[#525252]', 'dark:text-[#A3A3A3]');
-        
-        tabLogin.classList.remove('border-[#002B5C]', 'dark:border-[#E1FF00]', 'text-[#000000]', 'dark:text-[#FFFFFF]', 'font-semibold');
-        tabLogin.classList.add('border-transparent', 'text-[#525252]', 'dark:text-[#A3A3A3]');
-        
-        title!.textContent = 'Create an account';
-        subtitle!.textContent = 'Join yourtool.in and sync your collections.';
-        submitBtn!.textContent = 'Sign Up';
-        nameField?.classList.remove('hidden');
-        nameInput.required = true;
-        passwordInput.autocomplete = 'new-password';
-        magicLinkSection?.classList.add('hidden');
-      }
-      setPasswordVisibility(false);
-      errorMessage?.classList.add('hidden');
-      message?.classList.add('hidden');
-    }
-
-    tabLogin.onclick = () => { isLogin = true; updateUI(); };
-    tabSignup.onclick = () => { isLogin = false; updateUI(); };
 
     function showError(msg: string) {
       if (errorMessage) {
@@ -217,6 +228,135 @@ import Layout from '../layouts/Layout.astro';
       errorMessage?.classList.add('hidden');
     }
 
+    function updateUI() {
+      errorMessage?.classList.add('hidden');
+      message?.classList.add('hidden');
+      setPasswordVisibility(false);
+
+      const activeTabClasses = ['border-[#002B5C]', 'dark:border-[#E1FF00]', 'text-[#000000]', 'dark:text-[#FFFFFF]', 'font-semibold'];
+      const inactiveTabClasses = ['border-transparent', 'text-[#525252]', 'dark:text-[#A3A3A3]'];
+
+      if (mode === 'login' || mode === 'signup') {
+        authTabs?.classList.remove('hidden');
+        oauthSection?.classList.remove('hidden');
+        emailField?.classList.remove('hidden');
+        emailInput.required = true;
+        passwordField?.classList.remove('hidden');
+        passwordInput.required = true;
+        backToLoginBtn.classList.add('hidden');
+      }
+
+      if (mode === 'login') {
+        tabLogin.classList.add(...activeTabClasses);
+        tabLogin.classList.remove(...inactiveTabClasses);
+        tabSignup.classList.remove(...activeTabClasses);
+        tabSignup.classList.add(...inactiveTabClasses);
+
+        title.textContent = 'Welcome back';
+        subtitle.textContent = 'Sign in to your personal workspace.';
+        submitBtn.textContent = 'Sign In';
+        passwordLabel.textContent = 'Password';
+        nameField?.classList.add('hidden');
+        nameInput.required = false;
+        passwordInput.autocomplete = 'current-password';
+        forgotBtn.classList.remove('hidden');
+        magicLinkSection?.classList.remove('hidden');
+      } else if (mode === 'signup') {
+        tabSignup.classList.add(...activeTabClasses);
+        tabSignup.classList.remove(...inactiveTabClasses);
+        tabLogin.classList.remove(...activeTabClasses);
+        tabLogin.classList.add(...inactiveTabClasses);
+
+        title.textContent = 'Create an account';
+        subtitle.textContent = 'Join yourtool.in and sync your collections.';
+        submitBtn.textContent = 'Sign Up';
+        passwordLabel.textContent = 'Password (min 6 chars)';
+        nameField?.classList.remove('hidden');
+        nameInput.required = true;
+        passwordInput.autocomplete = 'new-password';
+        forgotBtn.classList.add('hidden');
+        magicLinkSection?.classList.add('hidden');
+      } else if (mode === 'forgot') {
+        authTabs?.classList.add('hidden');
+        oauthSection?.classList.add('hidden');
+        nameField?.classList.add('hidden');
+        nameInput.required = false;
+        emailField?.classList.remove('hidden');
+        emailInput.required = true;
+        passwordField?.classList.add('hidden');
+        passwordInput.required = false;
+        magicLinkSection?.classList.add('hidden');
+        backToLoginBtn.classList.remove('hidden');
+
+        title.textContent = 'Reset password';
+        subtitle.textContent = 'We will send a password recovery link to your email.';
+        submitBtn.textContent = 'Send Recovery Link';
+      } else if (mode === 'recovery') {
+        authTabs?.classList.add('hidden');
+        oauthSection?.classList.add('hidden');
+        nameField?.classList.add('hidden');
+        nameInput.required = false;
+        emailField?.classList.add('hidden');
+        emailInput.required = false;
+        passwordField?.classList.remove('hidden');
+        passwordInput.required = true;
+        passwordInput.autocomplete = 'new-password';
+        passwordLabel.textContent = 'New Password (min 6 chars)';
+        forgotBtn.classList.add('hidden');
+        magicLinkSection?.classList.add('hidden');
+        backToLoginBtn.classList.remove('hidden');
+
+        title.textContent = 'Set new password';
+        subtitle.textContent = 'Choose a strong password for your account.';
+        submitBtn.textContent = 'Update Password';
+      }
+    }
+
+    tabLogin.onclick = () => { mode = 'login'; updateUI(); };
+    tabSignup.onclick = () => { mode = 'signup'; updateUI(); };
+    forgotBtn.onclick = () => { mode = 'forgot'; updateUI(); };
+    backToLoginBtn.onclick = () => { mode = 'login'; updateUI(); };
+
+    // Handle OAuth login
+    async function signInWithProvider(provider: 'google' | 'github') {
+      const nextUrl = getSafeNextUrl();
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo: `${window.location.origin}${nextUrl}`,
+        },
+      });
+      if (error) showError(error.message);
+    }
+
+    document.getElementById('oauth-google')?.addEventListener('click', () => signInWithProvider('google'));
+    document.getElementById('oauth-github')?.addEventListener('click', () => signInWithProvider('github'));
+
+    // Listen for password recovery flow
+    supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        mode = 'recovery';
+        updateUI();
+      }
+    });
+
+    // Check session & recovery mode on load
+    const init = async () => {
+      const params = new URLSearchParams(window.location.search);
+      const isRecoveryHash = window.location.hash.includes('type=recovery');
+      if (params.get('mode') === 'recovery' || isRecoveryHash) {
+        mode = 'recovery';
+        updateUI();
+        return;
+      }
+
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        window.location.href = getSafeNextUrl();
+      }
+    };
+    init();
+
     form.onsubmit = async (e) => {
       e.preventDefault();
       submitBtn.disabled = true;
@@ -224,40 +364,47 @@ import Layout from '../layouts/Layout.astro';
       message?.classList.add('hidden');
 
       const formData = new FormData(form);
-      const email = formData.get('email') as string;
+      const email = (formData.get('email') as string || '').trim();
       const password = formData.get('password') as string;
-      const name = formData.get('name') as string;
+      const name = (formData.get('name') as string || '').trim();
+      const nextUrl = getSafeNextUrl();
 
       try {
-        if (isLogin) {
+        if (mode === 'login') {
           const { error } = await supabase.auth.signInWithPassword({ email, password });
           if (error) throw error;
-          window.location.href = '/my-tools';
-        } else {
-          const { data, error } = await supabase.auth.signUp({ 
-            email, 
+          window.location.href = nextUrl;
+        } else if (mode === 'signup') {
+          const { data, error } = await supabase.auth.signUp({
+            email,
             password,
             options: {
-              data: {
-                full_name: name,
-              },
-              emailRedirectTo: window.location.origin + '/my-tools',
-            }
+              data: { full_name: name },
+              emailRedirectTo: `${window.location.origin}${nextUrl}`,
+            },
           });
           if (error) throw error;
-          
+
           if (data.session) {
-            window.location.href = '/my-tools';
-          } else if (data.user) {
-            const { error: loginError } = await supabase.auth.signInWithPassword({ email, password });
-            if (!loginError) {
-              window.location.href = '/my-tools';
-            } else {
-              showMessage('Signup successful! You can now sign in.');
-              isLogin = true;
-              updateUI();
-            }
+            window.location.href = nextUrl;
+          } else {
+            showMessage('Account created! Check your email inbox to confirm your address before signing in.');
           }
+        } else if (mode === 'forgot') {
+          if (!email) throw new Error('Please enter your email address.');
+          const { error } = await supabase.auth.resetPasswordForEmail(email, {
+            redirectTo: `${window.location.origin}/login?mode=recovery`,
+          });
+          if (error) throw error;
+          showMessage('Password reset email sent! Check your inbox.');
+        } else if (mode === 'recovery') {
+          if (!password || password.length < 6) {
+            throw new Error('Password must be at least 6 characters.');
+          }
+          const { error } = await supabase.auth.updateUser({ password });
+          if (error) throw error;
+          showMessage('Password updated! Redirecting to your workspace...');
+          setTimeout(() => { window.location.href = nextUrl; }, 1200);
         }
       } catch (err: any) {
         showError(err.message || 'An unexpected error occurred');
@@ -267,9 +414,10 @@ import Layout from '../layouts/Layout.astro';
     };
 
     magicLinkBtn.onclick = async () => {
-      const email = (document.getElementById('email') as HTMLInputElement).value;
+      const email = emailInput.value.trim();
       if (!email) {
         showError('Please enter your email address first.');
+        emailInput.focus();
         return;
       }
 
@@ -278,14 +426,15 @@ import Layout from '../layouts/Layout.astro';
       message?.classList.add('hidden');
 
       try {
+        const nextUrl = getSafeNextUrl();
         const { error } = await supabase.auth.signInWithOtp({
           email,
           options: {
-            emailRedirectTo: window.location.origin + '/my-tools',
+            emailRedirectTo: `${window.location.origin}${nextUrl}`,
           },
         });
         if (error) throw error;
-        showMessage('Check your email for the magic link!');
+        showMessage('Check your email for the magic sign-in link!');
       } catch (err: any) {
         showError(err.message);
       } finally {

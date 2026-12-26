@@ -64,12 +64,37 @@
   }
 }
 
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   background-color: var(--nothing-canvas);
   color: var(--nothing-ink);
   font-family: var(--font-editorial);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+a, button, input, select, textarea {
+  touch-action: manipulation;
+}
+
+/* Prevent iOS auto-zoom on form focus while keeping desktop typography crisp */
+@media (max-width: 767px) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 h1, h2, .font-display {

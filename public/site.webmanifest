@@ -1,6 +1,8 @@
 {
   "name": "yourtool.in",
-  "short_name": "MySite",
+  "short_name": "YourTool",
+  "description": "Personal link workspace and curated directory of hidden tech tools.",
+  "start_url": "/my-tools",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -15,6 +17,29 @@
       "purpose": "maskable"
     }
   ],
+  "shortcuts": [
+    {
+      "name": "My Workspace",
+      "url": "/my-tools"
+    },
+    {
+      "name": "Hidden Gems Directory",
+      "url": "/directory"
+    },
+    {
+      "name": "Quick Save Link",
+      "url": "/save"
+    }
+  ],
+  "share_target": {
+    "action": "/save",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
   "theme_color": "#ffffff",
   "background_color": "#ffffff",
   "display": "standalone"
